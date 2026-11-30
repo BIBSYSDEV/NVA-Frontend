@@ -18,10 +18,13 @@ describe('renderApp', () => {
     expect(store.getState().resources['a-key']).toBe('a value');
   });
 
+  // NOTE: These read the store once the app is up rather than polling it. `App` dispatches the user before it stops
+  // showing the spinner, so the header being there means the store already holds whoever was signed in.
   test('signs the user in the way the app does when it starts, through the token', async () => {
     const { store } = await renderApp();
 
-    await expect.poll(() => store.getState().user?.givenName).toBe('Test');
+    await waitForAppToRender();
+    expect(store.getState().user?.givenName).toBe('Test');
     expect(store.getState().user?.isCreator).toBe(true);
   });
 
@@ -30,13 +33,15 @@ describe('renderApp', () => {
       user: { ...defaultUserAttributes, 'custom:firstName': 'Kari' },
     });
 
-    await expect.poll(() => store.getState().user?.givenName).toBe('Kari');
+    await waitForAppToRender();
+    expect(store.getState().user?.givenName).toBe('Kari');
   });
 
   test('gives the user the roles the test asks for', async () => {
     const { store } = await renderApp({ user: userWithRoles(RoleName.NviCurator) });
 
-    await expect.poll(() => store.getState().user?.isNviCurator).toBe(true);
+    await waitForAppToRender();
+    expect(store.getState().user?.isNviCurator).toBe(true);
     expect(store.getState().user?.isCreator).toBe(false);
   });
 
