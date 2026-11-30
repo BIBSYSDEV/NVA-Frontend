@@ -5,6 +5,7 @@ import { ProjectApproval } from '../../types/project.types';
 import { dataTestId } from '../../utils/dataTestIds';
 import { getLanguageString } from '../../utils/translation-helpers';
 import { getApprovalPath } from '../../utils/urlPaths';
+import { VerticalBox } from '../styled/Wrappers';
 
 type ListedApproval = Pick<ProjectApproval, 'authority' | 'identifier'> &
   Partial<Pick<ProjectApproval, 'authorityName'>>;
@@ -14,11 +15,11 @@ interface ProjectApprovalListProps {
 }
 
 export const ProjectApprovalList = ({ approvals }: ProjectApprovalListProps) => (
-  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+  <VerticalBox sx={{ gap: '1rem' }}>
     {approvals.map((approval) => (
       <ProjectApprovalItem key={`${approval.authority}-${approval.identifier}`} approval={approval} />
     ))}
-  </Box>
+  </VerticalBox>
 );
 
 interface ProjectApprovalItemProps {

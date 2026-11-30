@@ -64,7 +64,6 @@ export interface ApprovalTrialSite {
   investigator?: ApprovalInvestigator;
 }
 
-/** The view of the source of an approval. Only clinical trials from CTIS have a view */
 export interface ApprovalView {
   type: 'ClinicalTrialView';
   id: string;

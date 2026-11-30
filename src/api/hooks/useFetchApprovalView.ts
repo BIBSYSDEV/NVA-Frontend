@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { fetchApprovalView } from '../approvalApi';
+import { fetchApprovalView } from '../approval-api';
 
 export const useFetchApprovalView = (identifier = '') => {
   const { t } = useTranslation();

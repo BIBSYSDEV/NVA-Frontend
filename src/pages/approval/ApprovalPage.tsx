@@ -19,14 +19,16 @@ const ApprovalPage = () => {
   const approval = approvalQuery.data;
   const approvalView = approvalViewQuery.data;
 
+  if (!isPending && !approval && !approvalView) {
+    return <NotFound />;
+  }
+
   return (
     <StyledPageContent>
       {isPending ? (
         <PageSpinner aria-label={t('approval')} />
-      ) : approval || approvalView ? (
-        <ApprovalLandingPage approval={approval} approvalView={approvalView} />
       ) : (
-        <NotFound />
+        <ApprovalLandingPage approval={approval} approvalView={approvalView} />
       )}
     </StyledPageContent>
   );

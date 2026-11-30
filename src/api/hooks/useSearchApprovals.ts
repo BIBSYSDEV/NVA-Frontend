@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { searchApprovalsByQuery } from '../approvalApi';
+import { searchApprovalsByQuery } from '../approval-api';
 
 const minimumQueryLength = 2;
 

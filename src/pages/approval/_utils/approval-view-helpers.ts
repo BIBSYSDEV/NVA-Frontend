@@ -16,7 +16,7 @@ interface ApprovalPeriod {
   end?: string;
 }
 
-// NOTE: The region is lowercase in statuses ("norway") and capitalized in events ("Norway")
+//NOTE: The region is lowercase in statuses ("norway") and capitalized in events ("Norway")
 const isInRegion = (itemRegion: string | undefined, region: ApprovalRegion) => itemRegion?.toLowerCase() === region;
 
 const getEventDate = (events: ApprovalEvent[], type: ApprovalEventType, region: ApprovalRegion) =>

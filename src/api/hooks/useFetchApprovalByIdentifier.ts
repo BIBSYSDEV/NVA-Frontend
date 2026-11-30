@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { NewProjectApproval } from '../../types/project.types';
 import { getApprovalIdentifier } from '../../utils/approval-helpers';
-import { searchApprovalsByIdentifier } from '../approvalApi';
+import { searchApprovalsByIdentifier } from '../approval-api';
 
 /** Finds the approval in the approval API that a project approval was created from */
 export const useFetchApprovalByIdentifier = (

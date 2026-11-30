@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { ApprovalSearchResponse } from '../../types/approval.types';
 import { ApprovalApiPath } from '../apiPaths';
 import { apiRequest2 } from '../apiRequest';
-import { searchApprovalsByIdentifier, searchApprovalsByQuery } from '../approvalApi';
+import { searchApprovalsByIdentifier, searchApprovalsByQuery } from '../approval-api';
 
 vi.mock('../apiRequest', () => ({
   apiRequest2: vi.fn(),
