@@ -1,15 +1,21 @@
 import { describe, expect, test } from 'vitest';
-import { page } from 'vitest/browser';
 import { RoleName } from '../../../types/user.types';
 import { UrlPathTemplate } from '../../urlPaths';
 import { defaultUserAttributes, userWithRoles } from '../harness/auth';
 import { renderApp } from '../harness/renderApp';
+import { waitForAppToRender } from '../harness/waitForAppToRender';
 
 describe('renderApp', () => {
   test('renders the app itself, not the spinner it starts out as', async () => {
     await renderApp();
+    await waitForAppToRender();
+  });
 
-    await expect.element(page.getByRole('banner')).toBeVisible();
+  test('starts the store from the preloaded state', async () => {
+    const { store } = await renderApp({ preloadedState: { resources: { 'a-key': 'a value' } } });
+
+    await waitForAppToRender();
+    expect(store.getState().resources['a-key']).toBe('a value');
   });
 
   test('signs the user in the way the app does when it starts, through the token', async () => {
@@ -37,7 +43,7 @@ describe('renderApp', () => {
   test('renders for a visitor who is not signed in', async () => {
     const { store } = await renderApp({ user: null });
 
-    await expect.element(page.getByRole('banner')).toBeVisible();
+    await waitForAppToRender();
     expect(store.getState().user).toBeNull();
   });
 
@@ -47,14 +53,21 @@ describe('renderApp', () => {
   test('stays at the given url once the app has come up', async () => {
     await renderApp({ route: UrlPathTemplate.Search });
 
-    await expect.element(page.getByRole('banner')).toBeVisible();
+    await waitForAppToRender();
     expect(window.location.pathname).toBe(UrlPathTemplate.Search);
+  });
+
+  // NOTE: This one reads the url without rendering anything, and only means something directly after the test above,
+  // which left the browser at the search page. It is the test order that makes it an answer to whether a url outlives
+  // the test that set it.
+  test('puts the url back for the next test', () => {
+    expect(window.location.pathname).toBe(UrlPathTemplate.Root);
   });
 
   test('stays at the root when no url is given', async () => {
     await renderApp();
 
-    await expect.element(page.getByRole('banner')).toBeVisible();
+    await waitForAppToRender();
     expect(window.location.pathname).toBe(UrlPathTemplate.Root);
   });
 });

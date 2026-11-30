@@ -113,6 +113,7 @@ export default defineConfig({
             `${testUtilsFolder}/msw/browser-setup.ts`,
             `${testUtilsFolder}/harness/language-setup.ts`,
             `${testUtilsFolder}/harness/auth-setup.ts`,
+            `${testUtilsFolder}/harness/route-setup.ts`,
           ],
           browser: {
             enabled: true,

@@ -87,6 +87,14 @@ describe('renderWithProviders', () => {
     await expect.element(getValueOf('Oddny')).toBeVisible();
   });
 
+  // NOTE: This one only means something directly after the test above, which leaves a store holding 'Oddny' behind. It
+  // is the test order that makes it an answer to whether one test can reach the next.
+  test('starts from a fresh store, so the test before cannot be seen', async () => {
+    await renderWithProviders(<ProviderProbe />);
+
+    await expect.element(getValueOf('nobody')).toBeVisible();
+  });
+
   test('turns query retries off, so a failing request settles at once', async () => {
     await renderWithProviders(<ProviderProbe />);
 

@@ -36,6 +36,9 @@ export const makeUserAttributes = (overrides: Partial<CustomUserAttributes> = {}
  * Derives the `user` state from a token's claims by running the app's own reducer, so that the role flags are the ones
  * the app would have produced for that token.
  *
+ * NOTE: The cast is safe because `setUser` always builds a user. The slice is typed as nullable only because that is
+ * its state before anybody signs in, which is not a state this reducer can return.
+ *
  * @param attributes The custom claims of a token.
  * @returns The `user` state the app would hold for that token.
  */
@@ -54,7 +57,7 @@ export const makeUser = (overrides: Partial<User> = {}): User => {
   const roles = overrides.roles ?? [];
   const attributes = makeUserAttributes({
     'custom:roles': roles.join(','),
-    'custom:customerId': overrides.customerId,
+    'custom:customerId': overrides.customerId ?? '',
   });
 
   // NOTE: The reducer reads the roles off a comma separated claim, so an empty one leaves it holding [''] rather than
