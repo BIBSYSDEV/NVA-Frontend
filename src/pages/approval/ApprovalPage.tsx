@@ -5,6 +5,7 @@ import { useFetchApprovalView } from '../../api/hooks/useFetchApprovalView';
 import { PageSpinner } from '../../components/PageSpinner';
 import { StyledPageContent } from '../../components/styled/Wrappers';
 import { IdentifierParams } from '../../utils/urlPaths';
+import NotFound from '../errorpages/NotFound';
 import { ApprovalLandingPage } from './ApprovalLandingPage';
 
 const ApprovalPage = () => {
@@ -14,14 +15,18 @@ const ApprovalPage = () => {
   const approvalViewQuery = useFetchApprovalView(identifier);
   const approvalQuery = useFetchApproval(identifier);
 
+  const isPending = approvalQuery.isPending || approvalViewQuery.isPending;
+  const approval = approvalQuery.data;
+  const approvalView = approvalViewQuery.data;
+
   return (
     <StyledPageContent>
-      {approvalViewQuery.isPending ? (
+      {isPending ? (
         <PageSpinner aria-label={t('approval')} />
+      ) : approval || approvalView ? (
+        <ApprovalLandingPage approval={approval} approvalView={approvalView} />
       ) : (
-        approvalViewQuery.data && (
-          <ApprovalLandingPage approvalView={approvalViewQuery.data} approval={approvalQuery.data} />
-        )
+        <NotFound />
       )}
     </StyledPageContent>
   );

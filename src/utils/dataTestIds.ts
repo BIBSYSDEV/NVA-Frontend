@@ -334,7 +334,10 @@ export const dataTestId = {
   },
   approvalLandingPage: {
     generalInfoBox: 'approval-general-info',
+    handleLink: 'approval-handle-link',
+    membersAccordion: 'approval-members-accordion',
     membersList: 'approval-members-list',
+    researchProfileLink: 'approval-research-profile-link',
   },
   projectLandingPage: {
     approvalsAccordion: 'approvals-accordion',

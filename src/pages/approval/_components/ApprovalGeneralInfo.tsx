@@ -4,53 +4,58 @@ import { useTranslation } from 'react-i18next';
 import { StyledGeneralInfo } from '../../../components/styled/Wrappers';
 import { ApprovalDetails, ApprovalEventType, ApprovalRegion, ApprovalView } from '../../../types/approval.types';
 import { dataTestId } from '../../../utils/dataTestIds';
-import { toDateString, toDateStringWithTime } from '../../../utils/date-helpers';
-import { getApprovalPeriod, getRegionStatus } from '../_utils/approval-view-helpers';
+import { toDateStringWithTime } from '../../../utils/date-helpers';
+import { getFormattedApprovalPeriod, getRegionStatuses, getSponsorNames } from '../_utils/approval-view-helpers';
 
 const regions = [ApprovalRegion.Norway, ApprovalRegion.Eea];
 
 interface ApprovalGeneralInfoProps {
-  approvalView: ApprovalView;
   approval?: ApprovalDetails;
+  approvalView?: ApprovalView | null;
 }
 
-export const ApprovalGeneralInfo = ({ approvalView, approval }: ApprovalGeneralInfoProps) => {
+export const ApprovalGeneralInfo = ({ approval, approvalView }: ApprovalGeneralInfoProps) => {
   const { t } = useTranslation();
 
   const regionLabel = (label: string, region: ApprovalRegion) => `${label} (${t(region)})`;
 
-  const formatPeriod = (startType: ApprovalEventType, endType: ApprovalEventType, region: ApprovalRegion) => {
-    const period = getApprovalPeriod(approvalView.events, startType, endType, region);
-    if (!period) {
-      return null;
-    }
-    const start = period.start ? toDateString(period.start) : '';
-    const end = period.end ? toDateString(period.end) : '';
-    return `${start} - ${end}`.trim();
-  };
-
   const identifiers = approval?.identifiers ?? [];
-  const sponsorNames = (approvalView.sponsors ?? []).map((sponsor) => sponsor.name).filter(Boolean);
-  const regionStatuses = regions
-    .map((region) => ({ region, status: getRegionStatus(approvalView.statuses, region) }))
-    .filter(({ status }) => !!status);
+  const regionStatuses = getRegionStatuses(approvalView?.statuses, regions);
 
   return (
     <StyledGeneralInfo data-testid={dataTestId.approvalLandingPage.generalInfoBox}>
       <dl>
-        {regions.map((region) => (
-          <InfoItem key={region} label={regionLabel(t('study_period'), region)}>
-            {formatPeriod(ApprovalEventType.TrialStart, ApprovalEventType.TrialEnd, region)}
-          </InfoItem>
-        ))}
-        {regions.map((region) => (
-          <InfoItem key={region} label={regionLabel(t('recruitment_period'), region)}>
-            {formatPeriod(ApprovalEventType.RecruitmentStart, ApprovalEventType.RecruitmentEnd, region)}
-          </InfoItem>
-        ))}
+        {approvalView && (
+          <>
+            {regions.map((region) => (
+              <InfoItem key={region} label={regionLabel(t('study_period'), region)}>
+                {getFormattedApprovalPeriod(
+                  approvalView.events,
+                  ApprovalEventType.TrialStart,
+                  ApprovalEventType.TrialEnd,
+                  region
+                )}
+              </InfoItem>
+            ))}
+            {regions.map((region) => (
+              <InfoItem key={region} label={regionLabel(t('recruitment_period'), region)}>
+                {getFormattedApprovalPeriod(
+                  approvalView.events,
+                  ApprovalEventType.RecruitmentStart,
+                  ApprovalEventType.RecruitmentEnd,
+                  region
+                )}
+              </InfoItem>
+            ))}
+          </>
+        )}
         <InfoItem label={t('registration.public_page.handle')}>
           {approval?.handle && (
-            <MuiLink href={approval.handle} target="_blank" rel="noopener noreferrer">
+            <MuiLink
+              href={approval.handle}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={dataTestId.approvalLandingPage.handleLink}>
               {approval.handle}
             </MuiLink>
           )}
@@ -64,16 +69,20 @@ export const ApprovalGeneralInfo = ({ approvalView, approval }: ApprovalGeneralI
             </InfoItem>
           ))
         ) : (
-          <InfoItem label={t('common.id')}>{approvalView.identifier}</InfoItem>
+          <InfoItem label={t('common.id')}>{approvalView?.identifier}</InfoItem>
         )}
-        <InfoItem label={t('sponsor')}>{sponsorNames.length > 0 && sponsorNames.join(', ')}</InfoItem>
-        <InfoItem label={t('common.status')}>
-          {regionStatuses.length > 0 &&
-            regionStatuses.map(({ region, status }) => `${t(region)}: ${status}`).join(', ')}
-        </InfoItem>
-        <InfoItem label={t('last_updated')}>
-          {approvalView.modified && toDateStringWithTime(approvalView.modified)}
-        </InfoItem>
+        {approvalView && (
+          <>
+            <InfoItem label={t('sponsor')}>{getSponsorNames(approvalView.sponsors)}</InfoItem>
+            <InfoItem label={t('common.status')}>
+              {/* TODO: Translate the status when the list of CTIS statuses is known. It is shown as sent from the API, such as "Authorised" */}
+              {regionStatuses.map(({ region, status }) => `${t(region)}: ${status}`).join(', ')}
+            </InfoItem>
+            <InfoItem label={t('last_updated')}>
+              {approvalView.modified && toDateStringWithTime(approvalView.modified)}
+            </InfoItem>
+          </>
+        )}
       </dl>
     </StyledGeneralInfo>
   );
