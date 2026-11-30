@@ -2,7 +2,13 @@ import { Link as MuiLink, Typography } from '@mui/material';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyledGeneralInfo } from '../../../components/styled/Wrappers';
-import { ApprovalDetails, ApprovalEventType, ApprovalRegion, ApprovalView } from '../../../types/approval.types';
+import {
+  ApprovalDetails,
+  ApprovalEvent,
+  ApprovalEventType,
+  ApprovalRegion,
+  ApprovalView,
+} from '../../../types/approval.types';
 import { dataTestId } from '../../../utils/dataTestIds';
 import { toDateStringWithTime } from '../../../utils/date-helpers';
 import { getFormattedApprovalPeriod, getRegionStatuses, getSponsorNames } from '../_utils/approval-view-helpers';
@@ -17,8 +23,6 @@ interface ApprovalGeneralInfoProps {
 export const ApprovalGeneralInfo = ({ approval, approvalView }: ApprovalGeneralInfoProps) => {
   const { t } = useTranslation();
 
-  const regionLabel = (label: string, region: ApprovalRegion) => `${label} (${t(region)})`;
-
   const identifiers = approval?.identifiers ?? [];
   const regionStatuses = getRegionStatuses(approvalView?.statuses, regions);
 
@@ -27,26 +31,18 @@ export const ApprovalGeneralInfo = ({ approval, approvalView }: ApprovalGeneralI
       <dl>
         {approvalView && (
           <>
-            {regions.map((region) => (
-              <InfoItem key={region} label={regionLabel(t('study_period'), region)}>
-                {getFormattedApprovalPeriod(
-                  approvalView.events,
-                  ApprovalEventType.TrialStart,
-                  ApprovalEventType.TrialEnd,
-                  region
-                )}
-              </InfoItem>
-            ))}
-            {regions.map((region) => (
-              <InfoItem key={region} label={regionLabel(t('recruitment_period'), region)}>
-                {getFormattedApprovalPeriod(
-                  approvalView.events,
-                  ApprovalEventType.RecruitmentStart,
-                  ApprovalEventType.RecruitmentEnd,
-                  region
-                )}
-              </InfoItem>
-            ))}
+            <ApprovalPeriodItems
+              label={t('study_period')}
+              events={approvalView.events}
+              startType={ApprovalEventType.TrialStart}
+              endType={ApprovalEventType.TrialEnd}
+            />
+            <ApprovalPeriodItems
+              label={t('recruitment_period')}
+              events={approvalView.events}
+              startType={ApprovalEventType.RecruitmentStart}
+              endType={ApprovalEventType.RecruitmentEnd}
+            />
           </>
         )}
         <InfoItem label={t('registration.public_page.handle')}>
@@ -86,6 +82,24 @@ export const ApprovalGeneralInfo = ({ approval, approvalView }: ApprovalGeneralI
       </dl>
     </StyledGeneralInfo>
   );
+};
+
+interface ApprovalPeriodItemsProps {
+  label: string;
+  events?: ApprovalEvent[];
+  startType: ApprovalEventType;
+  endType: ApprovalEventType;
+}
+
+/** Shows the period in each region, such as "Studieperiode (Norge)" */
+const ApprovalPeriodItems = ({ label, events, startType, endType }: ApprovalPeriodItemsProps) => {
+  const { t } = useTranslation();
+
+  return regions.map((region) => (
+    <InfoItem key={region} label={`${label} (${t(region)})`}>
+      {getFormattedApprovalPeriod(events, startType, endType, region)}
+    </InfoItem>
+  ));
 };
 
 interface InfoItemProps {

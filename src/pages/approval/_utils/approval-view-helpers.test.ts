@@ -209,6 +209,12 @@ describe('getApprovalTitle()', () => {
     expect(getApprovalTitle(approval, null)).toBe('REK 123456');
   });
 
+  test('Returns the identifier of the view when neither the view nor the approval has a title or identifiers', () => {
+    expect(
+      getApprovalTitle({ ...approval, identifiers: [] }, { ...approvalView, title: undefined, identifier: '2023-501' })
+    ).toBe('2023-501');
+  });
+
   test('Returns an empty string when there is neither a view nor an identifier', () => {
     expect(getApprovalTitle(undefined, null)).toBe('');
   });

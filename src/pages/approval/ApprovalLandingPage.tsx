@@ -18,7 +18,7 @@ interface ApprovalLandingPageProps {
 
 export const ApprovalLandingPage = ({ approval, approvalView }: ApprovalLandingPageProps) => {
   const { t } = useTranslation();
-  const title = getApprovalTitle(approval, approvalView);
+  const title = getApprovalTitle(approval, approvalView) || t('approval');
   const trialSites = getTrialSitesWithInfo(approvalView?.trialSites);
 
   return (
