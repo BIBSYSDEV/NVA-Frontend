@@ -23,6 +23,16 @@ export const recordUnhandledRequest = ({ method, url }: Request) => {
 };
 
 /**
+ * Records the request and refuses it by throwing, for an `onUnhandledFrame` callback to call. This is what prevents an
+ * unhandled call to reach the internet.
+ */
+export const refuseUnhandledRequest = (request: Request): never => {
+  recordUnhandledRequest(request);
+
+  throw new Error(`No msw handler covers ${request.method} ${request.url}`);
+};
+
+/**
  * Lets the current test send requests no handler covers, for the tests of this policy itself.
  */
 export const expectUnhandledRequests = () => {
@@ -30,11 +40,7 @@ export const expectUnhandledRequests = () => {
 };
 
 /**
- * Fails if any request went unanswered, naming the test that made it, and forgets what it reported.
- *
- * A request that no handler covers leaves the page without the data it asked for. The test may still pass, or fail
- * somewhere that says nothing about the missing handler, which is why this is an error rather than a note in the
- * console.
+ * Fails a test if any request went unanswered, naming the test that made it, and forgets what it reported.
  */
 export const failForUnhandledRequests = () => {
   const toReport = unhandledRequests.filter(({ testName }) => testName !== testAllowedToLeaveRequestsUnhandled);

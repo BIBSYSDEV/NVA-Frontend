@@ -26,7 +26,9 @@ describe('the shared msw setup in the browser', () => {
     expectUnhandledRequests();
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    await expect(fetch(unhandledUrl)).rejects.toThrow();
+    const response = await fetch(unhandledUrl);
+
+    expect(response.status).toBe(500);
 
     expect(consoleError).toHaveBeenCalledWith(expect.stringContaining('without a matching request handler'));
   });
