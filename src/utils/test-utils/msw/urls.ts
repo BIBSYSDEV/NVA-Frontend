@@ -17,5 +17,8 @@ export const apiBaseUrl = API_URL.replace(/\/$/, '');
 /**
  * A url no handler covers, and none should: it is what the tests of the unhandled request policy ask for. Keeping it
  * here, rather than as a literal in each test, says that it is meant to stay unanswered.
+ *
+ * NOTE: It is on the same host as everything else the app calls, which is a `.test` domain and never resolves. A
+ * request that slipped past msw would fail on the host rather than reach anybody.
  */
-export const unhandledUrl = 'https://sikt.no/not-handled';
+export const unhandledUrl = `${apiBaseUrl}/not-handled`;

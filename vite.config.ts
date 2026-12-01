@@ -113,7 +113,13 @@ export default defineConfig({
         test: {
           name: 'browser',
           include: [browserTestFilesGlob],
-          setupFiles: [`${testFilesFolder}/browserSetup.ts`, `${testUtilsFolder}/msw/browser-setup.ts`],
+          setupFiles: [
+            `${testFilesFolder}/browserSetup.ts`,
+            `${testUtilsFolder}/msw/browser-setup.ts`,
+            `${testUtilsFolder}/harness/language-setup.ts`,
+            `${testUtilsFolder}/harness/auth-setup.ts`,
+            `${testUtilsFolder}/harness/route-setup.ts`,
+          ],
           browser: {
             enabled: true,
             headless: true,

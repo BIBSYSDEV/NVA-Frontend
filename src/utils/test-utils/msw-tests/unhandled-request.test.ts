@@ -1,17 +1,20 @@
 import axios from 'axios';
 import { describe, expect, test } from 'vitest';
+import { expectUnhandledRequests } from '../msw/unhandled-requests';
 import { unhandledUrl } from '../msw/urls';
 
 /**
- * The shared setup in msw/unit-setup.ts starts the server with `onUnhandledFrame: 'error'`, so that a request no
- * handler covers fails the test instead of going out to the real network.
+ * The shared setup in msw/unit-setup.ts fails a request no handler covers, instead of letting it go out to the real
+ * network.
  *
- * The assertion matches the message from MSW rather than accepting any rejection. A bare rejection would also happen if
- * the server were not running at all and the request reached the real host, which is the very thing this test exists to
- * rule out.
+ * The assertion is that the answer came from the server rather than from the network. The host in `unhandledUrl` does
+ * not resolve, so a reply at all is proof that msw answered, where a server that was not running would leave the
+ * request to fail on the name of the host.
  */
 describe('the shared msw setup', () => {
   test('refuses a request that no handler covers', async () => {
-    await expect(axios.get(unhandledUrl)).rejects.toThrow(/onUnhandledFrame/);
+    expectUnhandledRequests();
+
+    await expect(axios.get(unhandledUrl)).rejects.toThrow('status code 500');
   });
 });
