@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { institutionA } from '../msw/fixtures/organizations';
+import { expectUnhandledRequests } from '../msw/unhandled-requests';
 import { unhandledUrl } from '../msw/urls';
 
 /**
@@ -22,6 +23,7 @@ describe('the shared msw setup in the browser', () => {
   });
 
   test('refuses a request that no handler covers', async () => {
+    expectUnhandledRequests();
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     await expect(fetch(unhandledUrl)).rejects.toThrow();

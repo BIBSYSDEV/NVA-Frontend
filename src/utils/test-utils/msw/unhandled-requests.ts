@@ -1,0 +1,55 @@
+import { expect } from 'vitest';
+
+interface UnhandledRequest {
+  method: string;
+  url: string;
+  /** The test that was running when the request went out, which is not always the one that has to report it. */
+  testName: string;
+}
+
+let unhandledRequests: UnhandledRequest[] = [];
+let testAllowedToLeaveRequestsUnhandled: string | undefined;
+
+const currentTestName = () => expect.getState().currentTestName ?? 'no test';
+
+/**
+ * Remembers a request no handler answered, so that {@link failForUnhandledRequests} can report it.
+ *
+ * NOTE: The test name is taken here rather than when it is reported. A request made late in a test can arrive after it
+ * has finished, and would otherwise be blamed on whichever test came next.
+ */
+export const recordUnhandledRequest = ({ method, url }: Request) => {
+  unhandledRequests.push({ method, url, testName: currentTestName() });
+};
+
+/**
+ * Lets the current test send requests no handler covers, for the tests of this policy itself.
+ */
+export const expectUnhandledRequests = () => {
+  testAllowedToLeaveRequestsUnhandled = currentTestName();
+};
+
+/**
+ * Fails if any request went unanswered, naming the test that made it, and forgets what it reported.
+ *
+ * A request that no handler covers leaves the page without the data it asked for. The test may still pass, or fail
+ * somewhere that says nothing about the missing handler, which is why this is an error rather than a note in the
+ * console.
+ */
+export const failForUnhandledRequests = () => {
+  const toReport = unhandledRequests.filter(({ testName }) => testName !== testAllowedToLeaveRequestsUnhandled);
+
+  unhandledRequests = [];
+  testAllowedToLeaveRequestsUnhandled = undefined;
+
+  if (toReport.length === 0) {
+    return;
+  }
+
+  const lines = toReport.map(({ method, url, testName }) => `  ${method} ${url}\n    made by: ${testName}`);
+
+  throw new Error(
+    `No msw handler answered these requests:\n${lines.join('\n')}\n` +
+      'Add a handler for the endpoint, or call expectUnhandledRequests() in a test that means to leave one unanswered.'
+  );
+};
