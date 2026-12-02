@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  ApprovalDetails,
+  Approval,
   ApprovalEvent,
   ApprovalEventType,
   ApprovalRegion,
@@ -185,10 +185,11 @@ describe('getTrialSiteAffiliation()', () => {
 });
 
 describe('getApprovalTitle()', () => {
-  const approval: ApprovalDetails = {
+  const approval: Approval = {
     type: 'Approval',
     id: 'https://api.test.nva.aws.unit.no/approval/123',
     handle: '',
+    title: '',
     identifiers: [
       { type: 'Identifier', name: 'REK', value: '123456' },
       { type: 'Identifier', name: 'DMP', value: '789' },
@@ -205,7 +206,11 @@ describe('getApprovalTitle()', () => {
     expect(getApprovalTitle(approval, approvalView)).toBe('A clinical trial');
   });
 
-  test('Returns the first identifier when the approval has no view', () => {
+  test('Returns the title of the approval when the view has none', () => {
+    expect(getApprovalTitle({ ...approval, title: 'An approval' }, null)).toBe('An approval');
+  });
+
+  test('Returns the first identifier when neither the view nor the approval has a title', () => {
     expect(getApprovalTitle(approval, null)).toBe('REK 123456');
   });
 

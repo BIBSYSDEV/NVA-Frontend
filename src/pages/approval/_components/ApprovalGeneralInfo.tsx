@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyledGeneralInfo } from '../../../components/styled/Wrappers';
 import {
-  ApprovalDetails,
+  Approval,
   ApprovalEvent,
   ApprovalEventType,
   ApprovalRegion,
@@ -16,7 +16,7 @@ import { getFormattedApprovalPeriod, getRegionStatuses, getSponsorNames } from '
 const regions = [ApprovalRegion.Norway, ApprovalRegion.Eea];
 
 interface ApprovalGeneralInfoProps {
-  approval?: ApprovalDetails;
+  approval?: Approval | null;
   approvalView?: ApprovalView | null;
 }
 

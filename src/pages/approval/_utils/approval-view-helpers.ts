@@ -1,5 +1,5 @@
 import {
-  ApprovalDetails,
+  Approval,
   ApprovalEvent,
   ApprovalEventType,
   ApprovalInvestigator,
@@ -83,13 +83,14 @@ export const getTrialSitesWithInfo = (trialSites: ApprovalTrialSite[] = []) =>
   );
 
 /**
- * Returns the title of the approval. Only approvals with a view (clinical trials from CTIS) have a title,
- * so other approvals, such as from REK, get their first identifier as title, such as "REK 123456".
- * Falls back to the identifier of the view, and to an empty string when there is nothing to show
+ * Returns the title of the approval from the view or the approval. Approvals without a title, such as from REK,
+ * get their first identifier as title, such as "REK 123456". Falls back to the identifier of the view,
+ * and to an empty string when there is nothing to show
  */
-export const getApprovalTitle = (approval?: ApprovalDetails, approvalView?: ApprovalView | null) => {
-  if (approvalView?.title) {
-    return approvalView.title;
+export const getApprovalTitle = (approval?: Approval | null, approvalView?: ApprovalView | null) => {
+  const title = approvalView?.title || approval?.title;
+  if (title) {
+    return title;
   }
   const firstIdentifier = approval?.identifiers?.[0];
   if (firstIdentifier) {

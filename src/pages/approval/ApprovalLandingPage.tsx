@@ -5,14 +5,14 @@ import { LandingPageAccordion } from '../../components/landing_page/LandingPageA
 import { BackgroundDiv, VerticalBox } from '../../components/styled/Wrappers';
 import { TruncatableTypography } from '../../components/TruncatableTypography';
 import { PrimaryColoredBox } from '../../styles/header-styles';
-import { ApprovalDetails, ApprovalView } from '../../types/approval.types';
+import { Approval, ApprovalView } from '../../types/approval.types';
 import { dataTestId } from '../../utils/dataTestIds';
 import { ApprovalGeneralInfo } from './_components/ApprovalGeneralInfo';
 import { ApprovalMembers } from './_components/ApprovalMembers';
 import { getApprovalTitle, getTrialSitesWithInfo } from './_utils/approval-view-helpers';
 
 interface ApprovalLandingPageProps {
-  approval?: ApprovalDetails;
+  approval?: Approval | null;
   approvalView?: ApprovalView | null;
 }
 

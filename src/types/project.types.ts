@@ -1,4 +1,5 @@
 import { ProjectSearchParameter } from '../api/cristinApi';
+import { LinkedApproval } from './approval.types';
 import { AggregationValue, LanguageString } from './common.types';
 import { Organization } from './organization.types';
 import { Funding } from './registration.types';
@@ -76,17 +77,10 @@ export interface HealthProjectData {
 
 export type ProjectApprovalStatus = 'Approved' | 'Rejected';
 
-export interface NewProjectApproval {
-  type: 'Approval';
-  date: string;
-  authority: string;
-  applicationCode: string;
+export interface ProjectApproval {
+  authorityName: LanguageString;
   status: ProjectApprovalStatus;
   identifier: string;
-}
-
-export interface ProjectApproval extends NewProjectApproval {
-  authorityName: LanguageString;
 }
 
 export const emptyProjectFunding: ProjectFunding = {
@@ -110,7 +104,7 @@ export interface SaveCristinProject {
   keywords: TypedLabel[];
   relatedProjects: string[];
   funding: ProjectFunding[];
-  approvals?: NewProjectApproval[];
+  linkedApprovals?: LinkedApproval[];
 }
 
 export interface CristinProject extends SaveCristinProject {
@@ -196,6 +190,7 @@ export enum ProjectFieldName {
   PopularScientificSummaryEn = 'popularScientificSummary.en',
   Keywords = 'keywords',
   RelatedProjects = 'relatedProjects',
+  LinkedApprovals = 'linkedApprovals',
 }
 
 export enum ProjectContributorFieldName {

@@ -4,6 +4,7 @@ import { useFetchApproval } from '../../api/hooks/useFetchApproval';
 import { useFetchApprovalView } from '../../api/hooks/useFetchApprovalView';
 import { PageSpinner } from '../../components/PageSpinner';
 import { StyledPageContent } from '../../components/styled/Wrappers';
+import { getApprovalId } from '../../utils/approval-helpers';
 import { IdentifierParams } from '../../utils/urlPaths';
 import NotFound from '../errorpages/NotFound';
 import { ApprovalLandingPage } from './ApprovalLandingPage';
@@ -13,7 +14,7 @@ const ApprovalPage = () => {
   const { identifier } = useParams<IdentifierParams>();
 
   const approvalViewQuery = useFetchApprovalView(identifier);
-  const approvalQuery = useFetchApproval(identifier);
+  const approvalQuery = useFetchApproval(identifier ? getApprovalId(identifier) : undefined);
 
   const isPending = approvalQuery.isPending || approvalViewQuery.isPending;
   const approval = approvalQuery.data;

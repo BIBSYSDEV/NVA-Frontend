@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchApprovals } from '../../api/hooks/useSearchApprovals';
 import { Approval } from '../../types/approval.types';
 import { useDebounce } from '../../utils/hooks/useDebounce';
+import { ApprovalIdentifiers } from '../approval-identifiers/ApprovalIdentifiers';
 import { AutocompleteTextField } from '../AutocompleteTextField';
 
 interface ApprovalSearchProps {
@@ -61,10 +62,6 @@ interface ApprovalOptionProps {
 const ApprovalOption = ({ approval }: ApprovalOptionProps) => (
   <Box sx={{ display: 'flex', flexDirection: 'column' }}>
     <Typography variant="subtitle1">{approval.title}</Typography>
-    {approval.identifiers.map((identifier) => (
-      <Typography key={`${identifier.name}-${identifier.value}`}>
-        {identifier.name}: {identifier.value}
-      </Typography>
-    ))}
+    <ApprovalIdentifiers identifiers={approval.identifiers} />
   </Box>
 );

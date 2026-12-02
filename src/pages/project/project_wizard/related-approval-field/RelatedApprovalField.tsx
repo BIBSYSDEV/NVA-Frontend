@@ -2,25 +2,23 @@ import { Typography } from '@mui/material';
 import { useFormikContext } from 'formik';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useFetchApprovalByIdentifier } from '../../../../api/hooks/useFetchApprovalByIdentifier';
+import { useFetchApproval } from '../../../../api/hooks/useFetchApproval';
 import { ApprovalSearch } from '../../../../components/approval-search/ApprovalSearch';
 import { ProjectApprovalList } from '../../../../components/project-approval-list/ProjectApprovalList';
 import { Approval } from '../../../../types/approval.types';
-import { CristinProject, SaveCristinProject } from '../../../../types/project.types';
-import { getApprovedApprovals, toNewProjectApproval } from '../../../../utils/approval-helpers';
+import { CristinProject, ProjectFieldName, SaveCristinProject } from '../../../../types/project.types';
+import { toLinkedApproval } from '../../../../utils/approval-helpers';
 import { dataTestId } from '../../../../utils/dataTestIds';
 import { FormBox } from '../styles';
 
-const approvalsFieldName = 'approvals';
-
-// NOTE: Approvals can only be sent when the project is created, so they are read-only when editing a project
+// NOTE: Approvals can for now only be linked when the project is created, so they are read-only when editing a project
 export const RelatedApprovalField = () => {
   const { t } = useTranslation();
   const { values } = useFormikContext<SaveCristinProject | CristinProject>();
   const isNewProject = !('id' in values);
-  const approvedApprovals = getApprovedApprovals(values.approvals);
+  const linkedApprovals = values.linkedApprovals ?? [];
 
-  if (!isNewProject && approvedApprovals.length === 0) {
+  if (!isNewProject && linkedApprovals.length === 0) {
     return null;
   }
 
@@ -32,7 +30,7 @@ export const RelatedApprovalField = () => {
       ) : (
         <>
           <Typography>{t('approvals_cannot_be_changed')}</Typography>
-          <ProjectApprovalList approvals={approvedApprovals} />
+          <ProjectApprovalList linkedApprovals={linkedApprovals} />
         </>
       )}
     </FormBox>
@@ -40,28 +38,21 @@ export const RelatedApprovalField = () => {
 };
 
 const NewProjectApprovalSearch = () => {
+  const { t } = useTranslation();
   const { values, setFieldValue } = useFormikContext<SaveCristinProject>();
-  const storedApproval = values.approvals?.[0];
-  const approvalQuery = useFetchApprovalByIdentifier(storedApproval);
+  const linkedApprovalId = values.linkedApprovals?.[0]?.id;
+  const approvalQuery = useFetchApproval(linkedApprovalId);
   const [selectedApproval, setSelectedApproval] = useState<Approval | null>(null);
 
-  // NOTE: Shows the stored identifier when the approval cannot be found, so a saved approval is never hidden
-  const lookupFoundNothing = !approvalQuery.isFetching && !approvalQuery.data;
+  // NOTE: Shows a placeholder when the linked approval cannot be fetched, so a linked approval is never hidden
   const fallbackApproval: Approval | null =
-    storedApproval && lookupFoundNothing
-      ? {
-          type: 'Approval',
-          id: storedApproval.identifier,
-          handle: '',
-          title: storedApproval.identifier,
-          identifiers: [],
-        }
+    linkedApprovalId && !approvalQuery.isFetching && !approvalQuery.data
+      ? { type: 'Approval', id: linkedApprovalId, handle: '', title: t('approval'), identifiers: [] }
       : null;
 
   const changeApproval = (approval: Approval | null) => {
     setSelectedApproval(approval);
-    const projectApproval = approval ? toNewProjectApproval(approval) : null;
-    setFieldValue(approvalsFieldName, projectApproval ? [projectApproval] : []);
+    setFieldValue(ProjectFieldName.LinkedApprovals, approval ? [toLinkedApproval(approval)] : []);
   };
 
   return (

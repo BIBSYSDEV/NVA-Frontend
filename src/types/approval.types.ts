@@ -16,8 +16,11 @@ export interface Approval {
 
 export type ApprovalSearchResponse = SearchResponse2<Approval>;
 
-/** An approval fetched by its identifier, which has no title. The title is found in the view of the approval */
-export type ApprovalDetails = Omit<Approval, 'title'>;
+/** A link from a project to an approval in the approval API */
+export interface LinkedApproval {
+  type: 'Approval';
+  id: string;
+}
 
 export enum ApprovalRegion {
   Norway = 'norway',

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { searchApprovalsByQuery } from '../approval-api';
+import { searchApprovals } from '../approval-api';
 
 const minimumQueryLength = 2;
 
@@ -11,7 +11,7 @@ export const useSearchApprovals = (query: string) => {
   return useQuery({
     enabled: isQueryLongEnough,
     queryKey: ['approvalSearch', query],
-    queryFn: ({ signal }) => searchApprovalsByQuery(query, signal),
+    queryFn: ({ signal }) => searchApprovals(query, signal),
     meta: { errorMessage: t('feedback.error.search') },
     // NOTE: Keep showing the previous results while searching, but not after the query is cleared or too short
     placeholderData: (previousData) => (isQueryLongEnough ? previousData : undefined),

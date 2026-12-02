@@ -40,7 +40,7 @@ describe('createProjectFromApproval()', () => {
         ],
       },
     ]);
-    expect(project.approvals).toMatchObject([{ authority: 'RegionalEthicalCommittees', identifier: '123456' }]);
+    expect(project.linkedApprovals).toEqual([{ type: 'Approval', id: 'https://api.dev.nva.aws.unit.no/approval/1' }]);
   });
 
   test('Leaves the affiliation of the project manager empty when the institution has no id', () => {
@@ -50,8 +50,10 @@ describe('createProjectFromApproval()', () => {
     expect(project.contributors[0].roles).toEqual([{ type: 'ProjectManager', affiliation: undefined }]);
   });
 
-  test('Attaches no approval when the approval has no REK or DMP identifier', () => {
-    expect(createProjectFromApproval(emptyProject, makeApproval('Unknown'), user, institution).approvals).toEqual([]);
+  test('Links to approvals from any source', () => {
+    const project = createProjectFromApproval(emptyProject, makeApproval('Unknown'), user, institution);
+
+    expect(project.linkedApprovals).toEqual([{ type: 'Approval', id: 'https://api.dev.nva.aws.unit.no/approval/1' }]);
   });
 
   test.each([
