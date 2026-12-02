@@ -38,7 +38,7 @@ const ProjectPage = () => {
 
   if (betaEnabled && canSeeKbsPanel(user, project)) {
     return (
-      <Box sx={{ width: '100%', p: { xs: '0.5rem', md: '1rem' } }}>
+      <Box sx={{ width: '100%', p: '1rem' }}>
         <PageWithRightSideMenu
           main={landingPage}
           sidebar={

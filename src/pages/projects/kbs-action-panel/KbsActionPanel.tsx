@@ -1,6 +1,6 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HealthAndSafetyOutlinedIcon from '@mui/icons-material/HealthAndSafetyOutlined';
-import { Accordion, AccordionDetails, Skeleton } from '@mui/material';
+import { Accordion, AccordionDetails, Skeleton, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useFetchClinicalTrial } from '../../../api/hooks/useFetchClinicalTrial';
 import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTrial';
@@ -37,9 +37,11 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
         {t('kbs')}
       </TaskAccordionSummary>
       <AccordionDetails>
-        {clinicalTrialQuery.isPending ? (
-          <Skeleton variant="rectangular" height="10rem" />
-        ) : (
+        {clinicalTrialQuery.isPending && <Skeleton variant="rectangular" height="10rem" />}
+        {/* NOTE: The form is kept hidden when the lookup fails, to separate between "404 - never been answered"
+            and other errors which may hide that it has been answered before */}
+        {clinicalTrialQuery.isError && <Typography>{t('feedback.error.get_clinical_trial')}</Typography>}
+        {clinicalTrialQuery.isSuccess && (
           <KbsAssessmentForm
             key={savedAnswer ?? ''}
             savedAnswer={savedAnswer}
