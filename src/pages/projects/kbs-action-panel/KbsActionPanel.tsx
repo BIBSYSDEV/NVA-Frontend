@@ -34,9 +34,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
       }}>
       <TaskAccordionSummary sx={{ borderLeftColor: 'project.main' }} expandIcon={<ExpandMoreIcon fontSize="large" />}>
         <HealthAndSafetyOutlinedIcon aria-hidden="true" />
-        <Typography component="h2" sx={{ fontWeight: 'bold', flexGrow: 1 }}>
-          {t('kbs')}
-        </Typography>
+        <Typography sx={{ fontWeight: 'bold', flexGrow: 1 }}>{t('kbs')}</Typography>
       </TaskAccordionSummary>
       <AccordionDetails aria-busy={clinicalTrialQuery.isPending}>
         {clinicalTrialQuery.isPending && (
