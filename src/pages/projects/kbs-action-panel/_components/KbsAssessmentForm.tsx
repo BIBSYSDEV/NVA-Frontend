@@ -1,10 +1,8 @@
 import { Box, Button, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClinicalTrialReportable } from '../../../../types/clinical-trial.types';
 import { dataTestId } from '../../../../utils/dataTestIds';
-
-const answerLabelId = 'kbs-assessment-answer-label';
 
 interface KbsAssessmentFormProps {
   savedAnswer: ClinicalTrialReportable | null;
@@ -18,6 +16,7 @@ interface KbsAssessmentFormProps {
  */
 export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessmentFormProps) => {
   const { t } = useTranslation();
+  const answerLabelId = useId();
   const [answer, setAnswer] = useState(savedAnswer);
 
   return (

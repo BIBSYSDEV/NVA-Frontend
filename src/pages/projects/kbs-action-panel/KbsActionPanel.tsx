@@ -4,8 +4,8 @@ import { Accordion, AccordionDetails, Skeleton, Typography } from '@mui/material
 import { useTranslation } from 'react-i18next';
 import { useFetchClinicalTrial } from '../../../api/hooks/useFetchClinicalTrial';
 import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTrial';
+import { TaskAccordionSummary } from '../../../components/action-panels/styles';
 import { dataTestId } from '../../../utils/dataTestIds';
-import { TaskAccordionSummary } from '../../public_registration/action_accordions/styles';
 import { KbsAssessmentForm } from './_components/KbsAssessmentForm';
 
 interface KbsActionPanelProps {

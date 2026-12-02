@@ -5,10 +5,11 @@ import { authenticatedApiRequest2 } from './apiRequest';
 const getClinicalTrialPath = (projectIdentifier: string) =>
   `${CristinApiPath.Project}/${projectIdentifier}/clinical-trial`;
 
-export const fetchClinicalTrial = async (projectIdentifier: string) => {
+export const fetchClinicalTrial = async (projectIdentifier: string, signal?: AbortSignal) => {
   const fetchClinicalTrialResponse = await authenticatedApiRequest2<ClinicalTrial>({
     url: getClinicalTrialPath(projectIdentifier),
     headers: { Accept: 'application/json' },
+    signal,
   });
   return fetchClinicalTrialResponse.data;
 };

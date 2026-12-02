@@ -9,7 +9,8 @@ import { StyledPageContent } from '../../components/styled/Wrappers';
 import { useBetaFlag } from '../../utils/hooks/useBetaFlag';
 import { useLoggedInUser } from '../../utils/hooks/useLoggedInUser';
 import { IdentifierParams } from '../../utils/urlPaths';
-import { canSeeKbsPanel } from './kbs-action-panel/_utils/kbs-helpers';
+import NotFound from '../errorpages/NotFound';
+import { canSeeKbsPanel } from './_utils/kbs-helpers';
 import { KbsActionPanel } from './kbs-action-panel/KbsActionPanel';
 import { ProjectLandingPage } from './ProjectLandingPage';
 
@@ -31,7 +32,7 @@ const ProjectPage = () => {
   }
 
   if (!project) {
-    return null;
+    return <NotFound />;
   }
 
   const landingPage = <ProjectLandingPage project={project} refetchProject={projectQuery.refetch} />;

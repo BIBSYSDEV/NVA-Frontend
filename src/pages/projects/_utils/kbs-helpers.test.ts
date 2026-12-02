@@ -3,9 +3,9 @@ import {
   makeProject,
   makeProjectContributor,
   makeProjectContributorIdentity,
-} from '../../../../utils/test-utils/factories/project';
-import { makeUser } from '../../../../utils/test-utils/factories/user';
-import { apiBaseUrl } from '../../../../utils/test-utils/msw/urls';
+} from '../../../utils/test-utils/factories/project';
+import { makeUser } from '../../../utils/test-utils/factories/user';
+import { apiBaseUrl } from '../../../utils/test-utils/msw/urls';
 import { canSeeKbsPanel } from './kbs-helpers';
 
 const projectManagerId = `${apiBaseUrl}/cristin/person/1`;
@@ -13,6 +13,7 @@ const otherPersonId = `${apiBaseUrl}/cristin/person/2`;
 
 const projectManager = makeProjectContributor({
   identity: makeProjectContributorIdentity({ id: projectManagerId }),
+  roles: [{ type: 'ProjectManager', affiliation: undefined }],
 });
 
 const participant = makeProjectContributor({

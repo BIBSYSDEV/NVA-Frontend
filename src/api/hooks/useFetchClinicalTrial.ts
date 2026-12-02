@@ -11,9 +11,9 @@ export const useFetchClinicalTrial = (projectIdentifier = '') => {
   return useQuery({
     enabled: !!projectIdentifier,
     queryKey: [clinicalTrialQueryKey, projectIdentifier],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       try {
-        return await fetchClinicalTrial(projectIdentifier);
+        return await fetchClinicalTrial(projectIdentifier, signal);
       } catch (error) {
         // NOTE: A project that has not been assessed yet has no clinical trial, so 404 is an expected answer
         if (isAxiosError(error) && error.response?.status === 404) {
