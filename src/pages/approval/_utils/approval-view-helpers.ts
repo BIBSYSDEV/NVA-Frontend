@@ -7,7 +7,7 @@ import {
   ApprovalSponsor,
   ApprovalStatus,
   ApprovalTrialSite,
-  ApprovalView,
+  ClinicalTrialView,
 } from '../../../types/approval.types';
 import { toDateString } from '../../../utils/date-helpers';
 
@@ -87,8 +87,8 @@ export const getTrialSitesWithInfo = (trialSites: ApprovalTrialSite[] = []) =>
  * get their first identifier as title, such as "REK 123456". Falls back to the identifier of the view,
  * and to an empty string when there is nothing to show
  */
-export const getApprovalTitle = (approval?: Approval | null, approvalView?: ApprovalView | null) => {
-  const title = approvalView?.title || approval?.title;
+export const getApprovalTitle = (approval?: Approval | null, clinicalTrialView?: ClinicalTrialView | null) => {
+  const title = clinicalTrialView?.title || approval?.title;
   if (title) {
     return title;
   }
@@ -96,5 +96,5 @@ export const getApprovalTitle = (approval?: Approval | null, approvalView?: Appr
   if (firstIdentifier) {
     return `${firstIdentifier.name} ${firstIdentifier.value}`;
   }
-  return approvalView?.identifier ?? '';
+  return clinicalTrialView?.identifier ?? '';
 };

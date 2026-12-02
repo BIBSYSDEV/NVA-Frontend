@@ -19,8 +19,9 @@ const ApprovalPage = () => {
   const isPending = approvalQuery.isPending || approvalViewQuery.isPending;
   const approval = approvalQuery.data;
   const approvalView = approvalViewQuery.data;
+  const clinicalTrialView = approvalView?.type === 'ClinicalTrialView' ? approvalView : null;
 
-  if (!isPending && !approval && !approvalView) {
+  if (!isPending && !approval && !clinicalTrialView) {
     return <NotFound />;
   }
 
@@ -29,7 +30,7 @@ const ApprovalPage = () => {
       {isPending ? (
         <PageSpinner aria-label={t('approval')} />
       ) : (
-        <ApprovalLandingPage approval={approval} approvalView={approvalView} />
+        <ApprovalLandingPage approval={approval} clinicalTrialView={clinicalTrialView} />
       )}
     </StyledPageContent>
   );

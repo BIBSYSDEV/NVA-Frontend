@@ -13,11 +13,11 @@ export const useFetchApprovalView = (identifier = '') => {
         return await fetchApprovalView(identifier);
       } catch (error: any) {
         if (error.status === 404) {
-          return null; // Only clinical trials from CTIS have a view, so a missing view is not an error
+          return null; // Handled by the page, which shows "not found" when the approval does not exist either
         }
         throw error;
       }
     },
-    meta: { errorMessage: t('feedback.error.get_approval') },
+    meta: { errorMessage: t('feedback.error.fetch', { resource: t('approval').toLowerCase() }) },
   });
 };

@@ -67,7 +67,7 @@ export interface ApprovalTrialSite {
   investigator?: ApprovalInvestigator;
 }
 
-export interface ApprovalView {
+export interface ClinicalTrialView {
   type: 'ClinicalTrialView';
   id: string;
   wasDerivedFrom: string;
@@ -79,3 +79,15 @@ export interface ApprovalView {
   sponsors?: ApprovalSponsor[];
   trialSites?: ApprovalTrialSite[];
 }
+
+export interface BasicSourceView {
+  type: 'BasicSourceView';
+  id: string;
+  wasDerivedFrom: string;
+}
+
+/**
+ * The view of the source of an approval. Clinical trials from CTIS have a view with details of the trial,
+ * while other approvals, such as from REK, have a basic view without any
+ */
+export type ApprovalView = ClinicalTrialView | BasicSourceView;

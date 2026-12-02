@@ -5,7 +5,7 @@ import { LandingPageAccordion } from '../../components/landing_page/LandingPageA
 import { BackgroundDiv, VerticalBox } from '../../components/styled/Wrappers';
 import { TruncatableTypography } from '../../components/TruncatableTypography';
 import { PrimaryColoredBox } from '../../styles/header-styles';
-import { Approval, ApprovalView } from '../../types/approval.types';
+import { Approval, ClinicalTrialView } from '../../types/approval.types';
 import { dataTestId } from '../../utils/dataTestIds';
 import { ApprovalGeneralInfo } from './_components/ApprovalGeneralInfo';
 import { ApprovalMembers } from './_components/ApprovalMembers';
@@ -13,13 +13,13 @@ import { getApprovalTitle, getTrialSitesWithInfo } from './_utils/approval-view-
 
 interface ApprovalLandingPageProps {
   approval?: Approval | null;
-  approvalView?: ApprovalView | null;
+  clinicalTrialView?: ClinicalTrialView | null;
 }
 
-export const ApprovalLandingPage = ({ approval, approvalView }: ApprovalLandingPageProps) => {
+export const ApprovalLandingPage = ({ approval, clinicalTrialView }: ApprovalLandingPageProps) => {
   const { t } = useTranslation();
-  const title = getApprovalTitle(approval, approvalView) || t('approval');
-  const trialSites = getTrialSitesWithInfo(approvalView?.trialSites);
+  const title = getApprovalTitle(approval, clinicalTrialView) || t('approval');
+  const trialSites = getTrialSitesWithInfo(clinicalTrialView?.trialSites);
 
   return (
     <Paper elevation={0}>
@@ -33,7 +33,7 @@ export const ApprovalLandingPage = ({ approval, approvalView }: ApprovalLandingP
         </VerticalBox>
       </PrimaryColoredBox>
       <BackgroundDiv sx={{ bgcolor: 'white' }}>
-        <ApprovalGeneralInfo approval={approval} approvalView={approvalView} />
+        <ApprovalGeneralInfo approval={approval} clinicalTrialView={clinicalTrialView} />
         {trialSites.length > 0 && (
           <LandingPageAccordion
             dataTestId={dataTestId.approvalLandingPage.membersAccordion}

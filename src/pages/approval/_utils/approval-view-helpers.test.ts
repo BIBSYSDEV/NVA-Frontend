@@ -6,7 +6,7 @@ import {
   ApprovalRegion,
   ApprovalStatus,
   ApprovalTrialSite,
-  ApprovalView,
+  ClinicalTrialView,
 } from '../../../types/approval.types';
 import {
   getApprovalPeriod,
@@ -195,7 +195,7 @@ describe('getApprovalTitle()', () => {
       { type: 'Identifier', name: 'DMP', value: '789' },
     ],
   };
-  const approvalView: ApprovalView = {
+  const clinicalTrialView: ClinicalTrialView = {
     type: 'ClinicalTrialView',
     id: 'https://api.test.nva.aws.unit.no/approval/123/view',
     wasDerivedFrom: '',
@@ -203,7 +203,7 @@ describe('getApprovalTitle()', () => {
   };
 
   test('Returns the title of the view', () => {
-    expect(getApprovalTitle(approval, approvalView)).toBe('A clinical trial');
+    expect(getApprovalTitle(approval, clinicalTrialView)).toBe('A clinical trial');
   });
 
   test('Returns the title of the approval when the view has none', () => {
@@ -216,7 +216,10 @@ describe('getApprovalTitle()', () => {
 
   test('Returns the identifier of the view when neither the view nor the approval has a title or identifiers', () => {
     expect(
-      getApprovalTitle({ ...approval, identifiers: [] }, { ...approvalView, title: undefined, identifier: '2023-501' })
+      getApprovalTitle(
+        { ...approval, identifiers: [] },
+        { ...clinicalTrialView, title: undefined, identifier: '2023-501' }
+      )
     ).toBe('2023-501');
   });
 

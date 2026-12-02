@@ -7,7 +7,7 @@ import {
   ApprovalEvent,
   ApprovalEventType,
   ApprovalRegion,
-  ApprovalView,
+  ClinicalTrialView,
 } from '../../../types/approval.types';
 import { dataTestId } from '../../../utils/dataTestIds';
 import { toDateStringWithTime } from '../../../utils/date-helpers';
@@ -17,29 +17,29 @@ const regions = [ApprovalRegion.Norway, ApprovalRegion.Eea];
 
 interface ApprovalGeneralInfoProps {
   approval?: Approval | null;
-  approvalView?: ApprovalView | null;
+  clinicalTrialView?: ClinicalTrialView | null;
 }
 
-export const ApprovalGeneralInfo = ({ approval, approvalView }: ApprovalGeneralInfoProps) => {
+export const ApprovalGeneralInfo = ({ approval, clinicalTrialView }: ApprovalGeneralInfoProps) => {
   const { t } = useTranslation();
 
   const identifiers = approval?.identifiers ?? [];
-  const regionStatuses = getRegionStatuses(approvalView?.statuses, regions);
+  const regionStatuses = getRegionStatuses(clinicalTrialView?.statuses, regions);
 
   return (
     <StyledGeneralInfo data-testid={dataTestId.approvalLandingPage.generalInfoBox}>
       <dl>
-        {approvalView && (
+        {clinicalTrialView && (
           <>
             <ApprovalPeriodItems
               label={t('study_period')}
-              events={approvalView.events}
+              events={clinicalTrialView.events}
               startType={ApprovalEventType.TrialStart}
               endType={ApprovalEventType.TrialEnd}
             />
             <ApprovalPeriodItems
               label={t('recruitment_period')}
-              events={approvalView.events}
+              events={clinicalTrialView.events}
               startType={ApprovalEventType.RecruitmentStart}
               endType={ApprovalEventType.RecruitmentEnd}
             />
@@ -65,17 +65,17 @@ export const ApprovalGeneralInfo = ({ approval, approvalView }: ApprovalGeneralI
             </InfoItem>
           ))
         ) : (
-          <InfoItem label={t('common.id')}>{approvalView?.identifier}</InfoItem>
+          <InfoItem label={t('common.id')}>{clinicalTrialView?.identifier}</InfoItem>
         )}
-        {approvalView && (
+        {clinicalTrialView && (
           <>
-            <InfoItem label={t('sponsor')}>{getSponsorNames(approvalView.sponsors)}</InfoItem>
+            <InfoItem label={t('sponsor')}>{getSponsorNames(clinicalTrialView.sponsors)}</InfoItem>
             <InfoItem label={t('common.status')}>
               {/* TODO: Translate the status when the list of CTIS statuses is known. It is shown as sent from the API, such as "Authorised" */}
               {regionStatuses.map(({ region, status }) => `${t(region)}: ${status}`).join(', ')}
             </InfoItem>
             <InfoItem label={t('last_updated')}>
-              {approvalView.modified && toDateStringWithTime(approvalView.modified)}
+              {clinicalTrialView.modified && toDateStringWithTime(clinicalTrialView.modified)}
             </InfoItem>
           </>
         )}
