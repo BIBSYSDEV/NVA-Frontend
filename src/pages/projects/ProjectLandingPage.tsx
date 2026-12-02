@@ -12,7 +12,6 @@ import { TruncatableTypography } from '../../components/TruncatableTypography';
 import { RootState } from '../../redux/store';
 import { PrimaryColoredBox } from '../../styles/header-styles';
 import { CristinProject } from '../../types/project.types';
-import { getApprovedApprovals } from '../../utils/approval-helpers';
 import { dataTestId } from '../../utils/dataTestIds';
 import { getEditProjectPath } from '../../utils/urlPaths';
 import { ProjectIconHeader } from '../project/components/ProjectIconHeader';
@@ -32,7 +31,7 @@ export const ProjectLandingPage = ({ project }: ProjectLandingPageProps) => {
   const { t } = useTranslation();
   const user = useSelector((store: RootState) => store.user);
   const userCanEditProject = canEditProject(user, project);
-  const approvedApprovals = getApprovedApprovals(project.approvals);
+  const linkedApprovals = project.linkedApprovals ?? [];
 
   return (
     <Paper elevation={0}>
@@ -82,12 +81,12 @@ export const ProjectLandingPage = ({ project }: ProjectLandingPageProps) => {
           <RelatedProjects projectIds={project.relatedProjects} />
         </LandingPageAccordion>
 
-        {approvedApprovals.length > 0 && (
+        {linkedApprovals.length > 0 && (
           <BetaFunctionality>
             <LandingPageAccordion
               dataTestId={dataTestId.projectLandingPage.approvalsAccordion}
-              heading={`${t('approval')} (${approvedApprovals.length})`}>
-              <ProjectApprovalList approvals={approvedApprovals} />
+              heading={`${t('approval')} (${linkedApprovals.length})`}>
+              <ProjectApprovalList linkedApprovals={linkedApprovals} />
             </LandingPageAccordion>
           </BetaFunctionality>
         )}

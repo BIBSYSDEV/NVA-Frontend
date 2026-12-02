@@ -1,50 +1,47 @@
-import { Box, Link as MuiLink, Skeleton, Typography } from '@mui/material';
-import { useFetchApprovalByIdentifier } from '../../api/hooks/useFetchApprovalByIdentifier';
-import { ProjectApproval } from '../../types/project.types';
+import { Box, Link as MuiLink, Skeleton } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { useFetchApproval } from '../../api/hooks/useFetchApproval';
+import { ApprovalIdentifiers } from '../approval-identifiers/ApprovalIdentifiers';
+import { LinkedApproval } from '../../types/approval.types';
 import { getApprovalViewUrl } from '../../utils/approval-helpers';
 import { dataTestId } from '../../utils/dataTestIds';
-import { getLanguageString } from '../../utils/translation-helpers';
-
-type ListedApproval = Pick<ProjectApproval, 'authority' | 'identifier'> &
-  Partial<Pick<ProjectApproval, 'authorityName'>>;
 
 interface ProjectApprovalListProps {
-  approvals: ListedApproval[];
+  linkedApprovals: LinkedApproval[];
 }
 
-export const ProjectApprovalList = ({ approvals }: ProjectApprovalListProps) => (
+export const ProjectApprovalList = ({ linkedApprovals }: ProjectApprovalListProps) => (
   <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-    {approvals.map((approval) => (
-      <ProjectApprovalItem key={`${approval.authority}-${approval.identifier}`} approval={approval} />
+    {linkedApprovals.map((linkedApproval) => (
+      <ProjectApprovalItem key={linkedApproval.id} linkedApproval={linkedApproval} />
     ))}
   </Box>
 );
 
 interface ProjectApprovalItemProps {
-  approval: ListedApproval;
+  linkedApproval: LinkedApproval;
 }
 
-/** Shows the title from the approval API when the approval is found there, and the authority name otherwise */
-const ProjectApprovalItem = ({ approval }: ProjectApprovalItemProps) => {
-  const approvalQuery = useFetchApprovalByIdentifier(approval);
-  const foundApproval = approvalQuery.data;
+/** Links to the public view of the approval, titled with the approval title when it can be fetched */
+const ProjectApprovalItem = ({ linkedApproval }: ProjectApprovalItemProps) => {
+  const { t } = useTranslation();
+  const approvalQuery = useFetchApproval(linkedApproval.id);
+  const approval = approvalQuery.data;
+
+  if (approvalQuery.isPending) {
+    return <Skeleton width="60%" />;
+  }
 
   return (
     <Box>
-      {approvalQuery.isLoading ? (
-        <Skeleton width="60%" />
-      ) : foundApproval ? (
-        <MuiLink
-          href={getApprovalViewUrl(foundApproval.id)}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid={dataTestId.common.projectApprovalLink}>
-          {foundApproval.title}
-        </MuiLink>
-      ) : (
-        <Typography>{getLanguageString(approval.authorityName)}</Typography>
-      )}
-      <Typography>{approval.identifier}</Typography>
+      <MuiLink
+        href={getApprovalViewUrl(linkedApproval.id)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid={dataTestId.common.projectApprovalLink}>
+        {approval?.title ?? t('approval')}
+      </MuiLink>
+      {approval && <ApprovalIdentifiers identifiers={approval.identifiers} />}
     </Box>
   );
 };

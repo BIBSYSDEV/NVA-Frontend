@@ -15,3 +15,9 @@ export interface Approval {
 }
 
 export type ApprovalSearchResponse = SearchResponse2<Approval>;
+
+/** A link from a project to an approval in the approval API */
+export interface LinkedApproval {
+  type: 'Approval';
+  id: string;
+}

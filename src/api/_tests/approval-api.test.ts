@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { ApprovalSearchResponse } from '../../types/approval.types';
 import { ApprovalApiPath } from '../apiPaths';
 import { apiRequest2 } from '../apiRequest';
-import { searchApprovalsByIdentifier, searchApprovalsByQuery } from '../approvalApi';
+import { searchApprovals } from '../approval-api';
 
 vi.mock('../apiRequest', () => ({
   apiRequest2: vi.fn(),
@@ -18,20 +18,11 @@ beforeEach(() => {
   vi.mocked(apiRequest2).mockResolvedValue({ data: searchResponse } as AxiosResponse<ApprovalSearchResponse>);
 });
 
-describe('searchApprovalsByQuery()', () => {
+describe('searchApprovals()', () => {
   test('Sends the search term as the query parameter', async () => {
-    await searchApprovalsByQuery('brain');
+    await searchApprovals('brain');
 
     expect(requestConfig().url).toBe(ApprovalApiPath.Approval);
     expect(requestConfig().params).toEqual({ query: 'brain' });
-  });
-});
-
-describe('searchApprovalsByIdentifier()', () => {
-  test('Sends the identifier name and value separated by a colon as the identifier parameter', async () => {
-    await searchApprovalsByIdentifier({ name: 'REK', value: '123456' });
-
-    expect(requestConfig().url).toBe(ApprovalApiPath.Approval);
-    expect(requestConfig().params).toEqual({ identifier: 'REK:123456' });
   });
 });
