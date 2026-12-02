@@ -22,7 +22,7 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <FormControl component="fieldset" disabled={isSaving}>
-        <FormLabel component="legend" id={answerLabelId}>
+        <FormLabel component="legend" id={answerLabelId} sx={{ color: 'text.primary' }}>
           {t('kbs_requirement_question')}
         </FormLabel>
         <RadioGroup

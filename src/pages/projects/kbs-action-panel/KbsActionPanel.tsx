@@ -1,12 +1,13 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HealthAndSafetyOutlinedIcon from '@mui/icons-material/HealthAndSafetyOutlined';
-import { Accordion, AccordionDetails, Skeleton, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useFetchClinicalTrial } from '../../../api/hooks/useFetchClinicalTrial';
 import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTrial';
 import { TaskAccordionSummary } from '../../../components/action-panels/styles';
 import { dataTestId } from '../../../utils/dataTestIds';
 import { KbsAssessmentForm } from './_components/KbsAssessmentForm';
+import { KbsAssessmentFormSkeleton } from './_components/KbsAssessmentFormSkeleton';
 
 interface KbsActionPanelProps {
   projectIdentifier: string;
@@ -37,9 +38,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
         <Typography sx={{ fontWeight: 'bold', flexGrow: 1 }}>{t('kbs')}</Typography>
       </TaskAccordionSummary>
       <AccordionDetails aria-busy={clinicalTrialQuery.isPending}>
-        {clinicalTrialQuery.isPending && (
-          <Skeleton variant="rectangular" height="10rem" role="status" aria-label={t('loading_kbs_assessment')} />
-        )}
+        {clinicalTrialQuery.isPending && <KbsAssessmentFormSkeleton />}
         {/* NOTE: The form is kept hidden when the lookup fails, to separate between "404 - never been answered"
             and other errors which may hide that it has been answered before */}
         {clinicalTrialQuery.isError && <Typography>{t('feedback.error.get_clinical_trial')}</Typography>}
