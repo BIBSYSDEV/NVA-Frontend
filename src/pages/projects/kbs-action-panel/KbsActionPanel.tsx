@@ -34,10 +34,14 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
       }}>
       <TaskAccordionSummary sx={{ borderLeftColor: 'project.main' }} expandIcon={<ExpandMoreIcon fontSize="large" />}>
         <HealthAndSafetyOutlinedIcon aria-hidden="true" />
-        {t('kbs')}
+        <Typography component="h2" sx={{ fontWeight: 'bold', flexGrow: 1 }}>
+          {t('kbs')}
+        </Typography>
       </TaskAccordionSummary>
-      <AccordionDetails>
-        {clinicalTrialQuery.isPending && <Skeleton variant="rectangular" height="10rem" />}
+      <AccordionDetails aria-busy={clinicalTrialQuery.isPending}>
+        {clinicalTrialQuery.isPending && (
+          <Skeleton variant="rectangular" height="10rem" role="status" aria-label={t('loading_kbs_assessment')} />
+        )}
         {/* NOTE: The form is kept hidden when the lookup fails, to separate between "404 - never been answered"
             and other errors which may hide that it has been answered before */}
         {clinicalTrialQuery.isError && <Typography>{t('feedback.error.get_clinical_trial')}</Typography>}

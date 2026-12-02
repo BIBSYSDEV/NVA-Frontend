@@ -1,4 +1,4 @@
-import { Box, Button, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Typography } from '@mui/material';
+import { Box, Button, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClinicalTrialReportable } from '../../../../types/clinical-trial.types';
@@ -22,10 +22,10 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <Typography>{t('kbs_requirement_question')}</Typography>
-
-      <FormControl>
-        <FormLabel id={answerLabelId}>{t('choose_between')}</FormLabel>
+      <FormControl component="fieldset" disabled={isSaving}>
+        <FormLabel component="legend" id={answerLabelId}>
+          {t('kbs_requirement_question')}
+        </FormLabel>
         <RadioGroup
           aria-labelledby={answerLabelId}
           value={answer ?? ''}
