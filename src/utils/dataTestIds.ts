@@ -337,6 +337,13 @@ export const dataTestId = {
     nrfProjectSearchInput: 'nrf-project-search-input',
     startNfrProjectButton: 'start-nfr-project-button',
   },
+  approvalLandingPage: {
+    generalInfoBox: 'approval-general-info',
+    handleLink: 'approval-handle-link',
+    membersAccordion: 'approval-members-accordion',
+    membersList: 'approval-members-list',
+    researchProfileLink: 'approval-research-profile-link',
+  },
   projectLandingPage: {
     approvalsAccordion: 'approvals-accordion',
     editProjectButton: 'edit-project-button',

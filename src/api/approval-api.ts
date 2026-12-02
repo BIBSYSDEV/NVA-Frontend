@@ -1,4 +1,4 @@
-import { ApprovalSearchResponse } from '../types/approval.types';
+import { ApprovalSearchResponse, ApprovalView } from '../types/approval.types';
 import { ApprovalApiPath } from './apiPaths';
 import { apiRequest2 } from './apiRequest';
 
@@ -11,4 +11,12 @@ export const searchApprovals = async (query: string, signal?: AbortSignal) => {
     signal,
   });
   return searchApprovalsResponse.data;
+};
+
+export const fetchApprovalView = async (identifier: string) => {
+  const fetchApprovalViewResponse = await apiRequest2<ApprovalView>({
+    url: `${ApprovalApiPath.Approval}/${identifier}/view`,
+    headers: { Accept: 'application/json' },
+  });
+  return fetchApprovalViewResponse.data;
 };

@@ -1,28 +1,30 @@
 import { Box, Link as MuiLink, Skeleton } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { Link as RouterLink } from 'react-router';
 import { useFetchApproval } from '../../api/hooks/useFetchApproval';
-import { ApprovalIdentifiers } from '../approval-identifiers/ApprovalIdentifiers';
 import { LinkedApproval } from '../../types/approval.types';
-import { getApprovalViewUrl } from '../../utils/approval-helpers';
 import { dataTestId } from '../../utils/dataTestIds';
+import { getApprovalPath } from '../../utils/urlPaths';
+import { ApprovalIdentifiers } from '../approval-identifiers/ApprovalIdentifiers';
+import { VerticalBox } from '../styled/Wrappers';
 
 interface ProjectApprovalListProps {
   linkedApprovals: LinkedApproval[];
 }
 
 export const ProjectApprovalList = ({ linkedApprovals }: ProjectApprovalListProps) => (
-  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+  <VerticalBox sx={{ gap: '1rem' }}>
     {linkedApprovals.map((linkedApproval) => (
       <ProjectApprovalItem key={linkedApproval.id} linkedApproval={linkedApproval} />
     ))}
-  </Box>
+  </VerticalBox>
 );
 
 interface ProjectApprovalItemProps {
   linkedApproval: LinkedApproval;
 }
 
-/** Links to the public view of the approval, titled with the approval title when it can be fetched */
+/** Links to the landing page of the approval, titled with the approval title when it can be fetched */
 const ProjectApprovalItem = ({ linkedApproval }: ProjectApprovalItemProps) => {
   const { t } = useTranslation();
   const approvalQuery = useFetchApproval(linkedApproval.id);
@@ -35,9 +37,8 @@ const ProjectApprovalItem = ({ linkedApproval }: ProjectApprovalItemProps) => {
   return (
     <Box>
       <MuiLink
-        href={getApprovalViewUrl(linkedApproval.id)}
-        target="_blank"
-        rel="noopener noreferrer"
+        component={RouterLink}
+        to={getApprovalPath(linkedApproval.id)}
         data-testid={dataTestId.common.projectApprovalLink}>
         {approval?.title ?? t('approval')}
       </MuiLink>
