@@ -3,7 +3,9 @@ import { Box, IconButton, Paper, Tooltip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Link as RouterLink } from 'react-router';
+import { BetaFunctionality } from '../../components/BetaFunctionality';
 import { HeadTitle } from '../../components/HeadTitle';
+import { ProjectApprovalList } from '../../components/project-approval-list/ProjectApprovalList';
 import { LandingPageAccordion } from '../../components/landing_page/LandingPageAccordion';
 import { BackgroundDiv } from '../../components/styled/Wrappers';
 import { TruncatableTypography } from '../../components/TruncatableTypography';
@@ -29,6 +31,7 @@ export const ProjectLandingPage = ({ project }: ProjectLandingPageProps) => {
   const { t } = useTranslation();
   const user = useSelector((store: RootState) => store.user);
   const userCanEditProject = canEditProject(user, project);
+  const linkedApprovals = project.linkedApprovals ?? [];
 
   return (
     <Paper elevation={0}>
@@ -77,6 +80,16 @@ export const ProjectLandingPage = ({ project }: ProjectLandingPageProps) => {
           heading={`${t('project.form.related_projects')} (${project.relatedProjects.length})`}>
           <RelatedProjects projectIds={project.relatedProjects} />
         </LandingPageAccordion>
+
+        {linkedApprovals.length > 0 && (
+          <BetaFunctionality>
+            <LandingPageAccordion
+              dataTestId={dataTestId.projectLandingPage.approvalsAccordion}
+              heading={`${t('approval')} (${linkedApprovals.length})`}>
+              <ProjectApprovalList linkedApprovals={linkedApprovals} />
+            </LandingPageAccordion>
+          </BetaFunctionality>
+        )}
       </BackgroundDiv>
     </Paper>
   );
