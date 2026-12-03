@@ -4,23 +4,28 @@ import { useDispatch } from 'react-redux';
 import { setNotification } from '../../redux/notificationSlice';
 import { ClinicalTrial } from '../../types/clinical-trial.types';
 import { createClinicalTrial, updateClinicalTrial } from '../clinical-trial-api';
+import { WithEtag } from '../etag-helpers';
 import { clinicalTrialQueryKey } from './useFetchClinicalTrial';
 
 /**
  * Saves the clinical trial of a project, creating it the first time and updating it afterwards.
  *
  * @param projectIdentifier The identifier of the project the clinical trial belongs to
- * @param hasClinicalTrial Whether the project already has a saved clinical trial
+ * @param savedClinicalTrial The clinical trial the project has already, or null if it has not been assessed yet.
+ * Its ETag is sent as If-Match, so an update cannot overwrite an answer saved by someone else in the meantime
  */
-export const useUpdateClinicalTrial = (projectIdentifier: string, hasClinicalTrial: boolean) => {
+export const useUpdateClinicalTrial = (
+  projectIdentifier: string,
+  savedClinicalTrial: WithEtag<ClinicalTrial> | null
+) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (clinicalTrial: ClinicalTrial) =>
-      hasClinicalTrial
-        ? updateClinicalTrial(projectIdentifier, clinicalTrial)
+      savedClinicalTrial
+        ? updateClinicalTrial(projectIdentifier, { value: clinicalTrial, etag: savedClinicalTrial.etag })
         : createClinicalTrial(projectIdentifier, clinicalTrial),
     onSuccess: async () => {
       dispatch(setNotification({ message: t('feedback.success.update_clinical_trial'), variant: 'success' }));

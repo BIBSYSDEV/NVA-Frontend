@@ -21,8 +21,9 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
   const { t } = useTranslation();
 
   const clinicalTrialQuery = useFetchClinicalTrial(projectIdentifier);
-  const savedAnswer = clinicalTrialQuery.data?.reportable ?? null;
-  const clinicalTrialMutation = useUpdateClinicalTrial(projectIdentifier, !!clinicalTrialQuery.data);
+  const savedClinicalTrial = clinicalTrialQuery.data ?? null;
+  const savedAnswer = savedClinicalTrial?.value.reportable ?? null;
+  const clinicalTrialMutation = useUpdateClinicalTrial(projectIdentifier, savedClinicalTrial);
 
   return (
     <Accordion

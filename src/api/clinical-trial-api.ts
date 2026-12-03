@@ -1,6 +1,7 @@
 import { ClinicalTrial } from '../types/clinical-trial.types';
 import { CristinApiPath } from './apiPaths';
 import { authenticatedApiRequest2 } from './apiRequest';
+import { WithEtag, withEtag } from './etag-helpers';
 
 const getClinicalTrialPath = (projectIdentifier: string) =>
   `${CristinApiPath.Project}/${projectIdentifier}/clinical-trial`;
@@ -10,7 +11,7 @@ export const fetchClinicalTrial = async (projectIdentifier: string, signal?: Abo
     url: getClinicalTrialPath(projectIdentifier),
     signal,
   });
-  return fetchClinicalTrialResponse.data;
+  return withEtag(fetchClinicalTrialResponse);
 };
 
 export const createClinicalTrial = async (projectIdentifier: string, clinicalTrial: ClinicalTrial) => {
@@ -22,11 +23,12 @@ export const createClinicalTrial = async (projectIdentifier: string, clinicalTri
   return createClinicalTrialResponse.data;
 };
 
-export const updateClinicalTrial = async (projectIdentifier: string, clinicalTrial: ClinicalTrial) => {
+export const updateClinicalTrial = async (projectIdentifier: string, clinicalTrial: WithEtag<ClinicalTrial>) => {
   const updateClinicalTrialResponse = await authenticatedApiRequest2<ClinicalTrial>({
     url: getClinicalTrialPath(projectIdentifier),
     method: 'PUT',
-    data: clinicalTrial,
+    headers: clinicalTrial.etag ? { 'If-Match': clinicalTrial.etag } : undefined,
+    data: clinicalTrial.value,
   });
   return updateClinicalTrialResponse.data;
 };
