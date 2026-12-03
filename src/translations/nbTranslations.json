@@ -566,6 +566,7 @@
       "add_role": "Kunne ikke legge til rolle",
       "an_error_occurred": "En feil oppstod",
       "approve_doi_request": "Kunne ikke godkjenne DOI-forespørsel",
+      "clinical_trial_changed": "KBS-vurderingen ble lagret av noen andre i mellomtiden. Visningen er oppdatert med det nyeste svaret",
       "copy_reference": "Kunne ikke kopiere referanse",
       "create_customer": "Kunne ikke opprette institusjon",
       "create_doi_request": "Kunne ikke opprette DOI-forespørsel",

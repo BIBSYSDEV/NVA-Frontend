@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { setNotification } from '../../redux/notificationSlice';
@@ -31,6 +32,23 @@ export const useUpdateClinicalTrial = (
       dispatch(setNotification({ message: t('feedback.success.update_clinical_trial'), variant: 'success' }));
       await queryClient.invalidateQueries({ queryKey: [clinicalTrialQueryKey, projectIdentifier] });
     },
-    onError: () => dispatch(setNotification({ message: t('feedback.error.update_clinical_trial'), variant: 'error' })),
+    onError: async (error) => {
+      // NOTE: 409 means someone else answered first, so the create should have been an update, and 412 that they
+      // changed the answer after it was fetched, so the ETag is stale. Both mean the cached clinical trial is
+      // behind the server, and without replacing it the user would repeat the same failing request
+      const answerWasSavedByOther =
+        isAxiosError(error) && (error.response?.status === 409 || error.response?.status === 412);
+      dispatch(
+        setNotification({
+          message: answerWasSavedByOther
+            ? t('feedback.error.clinical_trial_changed')
+            : t('feedback.error.update_clinical_trial'),
+          variant: 'error',
+        })
+      );
+      if (answerWasSavedByOther) {
+        await queryClient.invalidateQueries({ queryKey: [clinicalTrialQueryKey, projectIdentifier] });
+      }
+    },
   });
 };
