@@ -34,8 +34,8 @@ export const useUpdateClinicalTrial = (
     },
     onError: async (error) => {
       // NOTE: 409 means someone else answered first, so the create should have been an update, and 412 that they
-      // changed the answer after it was fetched, so the ETag is stale. Both mean the cached clinical trial is
-      // behind the server, and without replacing it the user would repeat the same failing request
+      // changed the answer after it was fetched. Both are worth saying out loud, since the save did not fail for
+      // a technical reason
       const answerWasSavedByOther =
         isAxiosError(error) && (error.response?.status === 409 || error.response?.status === 412);
       dispatch(
@@ -46,9 +46,9 @@ export const useUpdateClinicalTrial = (
           variant: 'error',
         })
       );
-      if (answerWasSavedByOther) {
-        await queryClient.invalidateQueries({ queryKey: [clinicalTrialQueryKey, projectIdentifier] });
-      }
+      // NOTE: Any failed save can leave the cached answer and ETag behind the server, so they are replaced
+      // instead of letting the user repeat a request that cannot succeed
+      await queryClient.invalidateQueries({ queryKey: [clinicalTrialQueryKey, projectIdentifier] });
     },
   });
 };

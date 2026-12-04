@@ -21,6 +21,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
   const { t } = useTranslation();
 
   const clinicalTrialQuery = useFetchClinicalTrial(projectIdentifier);
+  const hasFetchedAnswer = clinicalTrialQuery.data !== undefined;
   const savedClinicalTrial = clinicalTrialQuery.data ?? null;
   const savedAnswer = savedClinicalTrial?.value.reportable ?? null;
   const clinicalTrialMutation = useUpdateClinicalTrial(projectIdentifier, savedClinicalTrial);
@@ -40,10 +41,10 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
       </TaskAccordionSummary>
       <AccordionDetails aria-busy={clinicalTrialQuery.isPending}>
         {clinicalTrialQuery.isPending && <KbsAssessmentFormSkeleton />}
-        {/* NOTE: The form is kept hidden when the lookup fails, to separate between "404 - never been answered"
-            and other errors which may hide that it has been answered before */}
-        {clinicalTrialQuery.isError && <Typography>{t('feedback.error.get_clinical_trial')}</Typography>}
-        {clinicalTrialQuery.isSuccess && (
+        {clinicalTrialQuery.isError && !hasFetchedAnswer && (
+          <Typography>{t('feedback.error.get_clinical_trial')}</Typography>
+        )}
+        {hasFetchedAnswer && (
           <KbsAssessmentForm
             key={savedAnswer ?? ''}
             savedAnswer={savedAnswer}

@@ -1,4 +1,5 @@
 import { Box } from '@mui/material';
+import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { useFetchProject } from '../../api/hooks/useFetchProject';
@@ -31,8 +32,14 @@ const ProjectPage = () => {
     );
   }
 
-  if (!project) {
+  if (isAxiosError(projectQuery.error) && projectQuery.error.response?.status === 404) {
     return <NotFound />;
+  }
+
+  if (!project) {
+    // NOTE: Other failures leave the page empty rather than claiming the project does not exist. The failure
+    // itself is reported by the query's errorMessage
+    return <StyledPageContent />;
   }
 
   const landingPage = <ProjectLandingPage project={project} refetchProject={projectQuery.refetch} />;
