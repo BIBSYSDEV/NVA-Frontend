@@ -48,7 +48,9 @@ export const NviCandidateActionPanel = ({
         gridArea: 'nvi',
         bgcolor: tabValue === TabValue.Dialogue ? 'nvi.light' : 'registration.light',
         height: 'fit-content',
-        minHeight: { sm: '85vh' },
+        // NOTE: Only from the breakpoint where PageWithRightSideMenu puts the panel beside the main content, since
+        // a tall panel stacked above it would push the content off the screen
+        minHeight: { md: '85vh' },
         display: 'flex',
         flexDirection: 'column',
       }}>
