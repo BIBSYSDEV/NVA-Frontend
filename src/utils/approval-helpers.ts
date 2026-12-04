@@ -3,7 +3,7 @@ import { Approval, LinkedApproval } from '../types/approval.types';
 import { API_URL } from './constants';
 import { getIdentifierFromId } from './general-helpers';
 
-/** Creates the link from a project to the given approval */
+/** Returns the reference to the approval that is stored on the project */
 export const toLinkedApproval = (approval: Pick<Approval, 'id'>): LinkedApproval => ({
   type: 'Approval',
   id: approval.id,

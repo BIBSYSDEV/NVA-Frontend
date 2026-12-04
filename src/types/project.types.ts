@@ -20,10 +20,10 @@ export interface ResearchProject {
   type: 'ResearchProject';
   id: string;
   name: string;
-  approvals?: Approval[];
+  approvals?: ResearchProjectApproval[];
 }
 
-interface Approval {
+interface ResearchProjectApproval {
   type: 'Approval';
   applicationCode: string;
   approvedBy: string;
@@ -75,11 +75,12 @@ export interface HealthProjectData {
   label: LanguageString;
 }
 
-export type ProjectApprovalStatus = 'Approved' | 'Rejected';
+export type CristinProjectApprovalStatus = 'Approved' | 'Rejected';
 
-export interface ProjectApproval {
+/** An approval registered on the project in Cristin, such as a REK approval. Not related to `LinkedApproval` */
+export interface CristinProjectApproval {
   authorityName: LanguageString;
-  status: ProjectApprovalStatus;
+  status: CristinProjectApprovalStatus;
   identifier: string;
 }
 
@@ -104,6 +105,7 @@ export interface SaveCristinProject {
   keywords: TypedLabel[];
   relatedProjects: string[];
   funding: ProjectFunding[];
+  /** Links to approvals in the NVA approval API. Not related to `approvals`, which come from Cristin */
   linkedApprovals?: LinkedApproval[];
 }
 
@@ -119,7 +121,8 @@ export interface CristinProject extends SaveCristinProject {
   };
   creator?: ProjectCreator;
   healthProjectData?: HealthProjectData;
-  approvals?: ProjectApproval[];
+  /** Approvals registered on the project in Cristin. Not related to `linkedApprovals` */
+  approvals?: CristinProjectApproval[];
 }
 
 export interface ProjectAggregations {
