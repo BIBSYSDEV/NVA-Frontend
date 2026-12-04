@@ -153,7 +153,7 @@ export const dataTestId = {
     exportButton: 'export-button',
     exportLink: 'export-link',
     pagination: 'pagination',
-    projectApprovalLink: 'project-approval-link',
+    projectApprovalLink: (approvalId: string) => `project-approval-link-${approvalId}`,
     save: 'save',
     showMoreButton: 'show-more-button',
     skeleton: 'skeleton',
