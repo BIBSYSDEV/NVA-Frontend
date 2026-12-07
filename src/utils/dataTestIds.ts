@@ -164,6 +164,11 @@ export const dataTestId = {
     acceptButton: 'accept-button',
     cancelButton: 'cancel-button',
   },
+  licenseDeedPage: {
+    creativeCommonsAttributionLink: 'creative-commons-attribution-link',
+    guidanceAttributionLink: 'guidance-attribution-link',
+    officialLicenseLink: 'official-license-link',
+  },
   organization: {
     searchField: 'organization-search-field',
     subSearchField: 'sub-organization-search-field',
@@ -326,6 +331,12 @@ export const dataTestId = {
     createNFRProjectAccordion: 'create-nfr-project-accordion',
     nrfProjectSearchInput: 'nrf-project-search-input',
     startNfrProjectButton: 'start-nfr-project-button',
+  },
+  kbsActionPanel: {
+    accordion: 'kbs-accordion',
+    notReportableRadio: 'kbs-not-reportable-radio',
+    reportableRadio: 'kbs-reportable-radio',
+    saveButton: 'kbs-save-button',
   },
   projectLandingPage: {
     editProjectButton: 'edit-project-button',
@@ -577,6 +588,7 @@ export const dataTestId = {
       licenseHelpButton: 'license-help-button',
       licenseItem: 'license-item',
       licenseItemShowOlderVersion: 'license-item-show-older-versions',
+      unavailableLicenseItem: 'unavailable-license-item',
       licenseModal: 'license-modal',
       linkField: 'link-field',
       linkToResourceField: 'link-to-resource-field',
