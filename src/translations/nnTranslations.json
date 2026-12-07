@@ -64,7 +64,7 @@
       "import": "Importer",
       "import_candidate": "Importkandidat",
       "import_completed": "Publikasjonen er importert.",
-      "import_not_applicable": "Publikasjonen er marka som mangelfull.",
+      "import_not_applicable": "Publikasjonen er markert som mangelfull.",
       "mark_as_not_applicable": "Marker som mangelfull.",
       "merge_candidate": {
         "merge": "Slå saman",
@@ -566,6 +566,7 @@
       "add_role": "Kunne ikkje leggje til rolle",
       "an_error_occurred": "Ein feil oppstod",
       "approve_doi_request": "Kunne ikkje godkjenne DOI-førespurnad",
+      "clinical_trial_changed": "",
       "copy_reference": "Kunne ikkje kopiere referanse",
       "create_customer": "Kunne ikkje opprette institusjon",
       "create_doi_request": "Kunne ikkje opprette DOI-førespurnad",
@@ -590,6 +591,7 @@
       "generate_nvi_report_timeout": "Tidsavbrot: rapporten vart ikkje ferdig generert innan {{seconds}} sekund. Prøv igjen seinare.",
       "get_affiliation_name": "Kunne ikkje hente namn på tilknyting for {{unitUri}}",
       "get_channel_claim": "Kunne ikkje hente kanaleigarskap",
+      "get_clinical_trial": "",
       "get_curators_for_institution": "Kunne ikkje hente kurator",
       "get_customer": "Kunne ikkje hente kundeinstitusjon",
       "get_customers": "Kunne ikkje hente kundeinstitusjonar",
@@ -648,6 +650,7 @@
       "set_channel_claim": "Kunne ikkje setje kanaleigarskap",
       "storing_orcid_credentials": "Kunne ikkje lagre orcid-data",
       "ticket_ownership_update_failed": "Flytting av oppgåve feila",
+      "update_clinical_trial": "",
       "update_customer": "Kunne ikkje oppdatere institusjon",
       "update_doi_agent": "Kunne ikkje oppdatere DOI-konfigurasjon",
       "update_import_status": "Kunne ikkje oppdatere importstatus",
@@ -700,6 +703,7 @@
       "send_message": "Melding sendt",
       "set_channel_claim": "Kanaleigarskap vart oppdatert",
       "ticket_ownership_updated": "Oppgåva blei flytta til ny institusjon",
+      "update_clinical_trial": "",
       "update_customer": "Institusjon er oppdatert",
       "update_institution_user": "Brukar er oppdatert",
       "update_nvi_period": "NVI-perioden vart oppdatert",
@@ -768,6 +772,8 @@
   "institution_support": "Intitusjonen si brukarstøtte",
   "institutions_service_support": "Institusjonane si brukarstøtte",
   "internal_file_info_description": "Vel «Open fil» for forskingsresultat som skal gjerast ope tilgjengelege. Hugs å velje korrekt lisens. Kurator kan bistå deg med dette. Vel «Intern fil» for dokument som berre skal delast med kurator, til dømes forfattaravtalar og liknande.",
+  "kbs": "",
+  "kbs_requirement_question": "",
   "keep_all_contributors": "Behald bidragsytarar frå både {{sourceType}} og publisert resultat",
   "keep_contributors_from_published_result": "Behald berre bidragsytarar frå publisert resultat",
   "keep_contributors_from_source_result": "Behald berre bidragsytarar frå {{sourceType}}",
@@ -775,7 +781,27 @@
     "additional_info": {
       "cc0": "<p>Sjå <link1>Åndsverksloven</link1> §3, §8, §11 og §14</p>"
     },
+    "deed": {
+      "attribution": "",
+      "conditions": "",
+      "disclaimer": "",
+      "limitations": "",
+      "official_license_text": "",
+      "permissions": "",
+      "summary": "",
+      "version_note": {
+        "agpl_3_0": "",
+        "gpl_2_0": "",
+        "gpl_3_0": "",
+        "lgpl_3_0": ""
+      },
+      "version_scope": ""
+    },
     "description": {
+      "agpl_3_0": "",
+      "apache_2_0": "",
+      "bsd_2_clause": "",
+      "bsd_3_clause": "",
       "cc0": "<p>Verket er frigitt til offentleg bruk, utan opphavsrettar, så langt lova tillèt.</p><p>Blir denne lisensen brukt, last opp eit dokument der du grunngjev kvifor.</p>",
       "cc_by": "<p>Brukaren kan: kopiere, dele og endre verket for alle typar bruk, også kommersielle.</p><p>Brukaren må: gi riktig kreditering og seie frå om endringar.</p>",
       "cc_by_nc": "<p>Brukaren kan: kopiere, dele og endre verket, men berre for ikkje-kommersielle formål.</p><p>Brukaren må: gi riktig kreditering og seie frå om endringar.</p>",
@@ -784,9 +810,21 @@
       "cc_by_nd": "<p>Brukaren kan: kopiere og dele verket for alle typar bruk, også kommersielle.</p><p>Brukaren kan ikkje: endre eller tilpasse verket.</p><p>Brukaren må: gi riktig kreditering.</p>",
       "cc_by_sa": "<p>Brukaren kan: kopiere, dele og endre verket for alle typar bruk, også kommersielle.</p><p>Brukaren må: gi riktig kreditering, seie frå om endringar, og bruke same lisens for det nye verket.</p>",
       "copyright_act": "<p>Dette materialet kan kun brukast innanfor dei rammene som lov om opphavsrett til åndsverk (åndsverkslova) gir:</p><ul><li>Brukaren kan lese og lenkje til materialet.</li><li>Brukaren kan sitere frå materialet i samsvar med god skikk, og så langt føremålet tilseier det.</li><li>Brukaren kan kopiere materialet til privat bruk, inkludert deling i privat krins og til personleg yrkesmessig bruk.</li></ul><p>Dersom brukaren ønskjer å nytte materialet på ein annan måte, til dømes til re-publisering, må brukaren innhente samtykke direkte frå rettshavar (den fysiske eller juridiske personen som har immateriell rett til materialet).</p>",
+      "eupl_1_2": "",
+      "gpl_2_0": "",
+      "gpl_3_0": "",
+      "lgpl_3_0": "",
+      "mit": "",
+      "mpl_2_0": "",
       "older_licenses": "Skal du registrere eit eldre forskingsresultat som blei publisert med ein tidlegare lisensversjon, trykk på \"Vis alle tidlegare versjonar\" i nedtrekksmenyen for å finne riktig lisens."
     },
     "labels": {
+      "agpl_3_0": "",
+      "agpl_3_0_only": "",
+      "agpl_3_0_or_later": "",
+      "apache_2_0": "",
+      "bsd_2_clause": "",
+      "bsd_3_clause": "",
       "cc0": "CC0 ({{version}})",
       "cc_by": "CC BY ({{version}})",
       "cc_by_nc": "CC BY-NC ({{version}})",
@@ -796,6 +834,17 @@
       "cc_by_nd_nc": "CC BY-ND-NC ({{version}})",
       "cc_by_sa": "CC BY-SA ({{version}})",
       "copyright_act": "Generelle bruksvilkår",
+      "eupl_1_2": "",
+      "gpl_2_0": "",
+      "gpl_2_0_only": "",
+      "gpl_2_0_or_later": "",
+      "gpl_3_0_only": "",
+      "gpl_3_0_or_later": "",
+      "lgpl_3_0": "",
+      "lgpl_3_0_only": "",
+      "lgpl_3_0_or_later": "",
+      "mit": "",
+      "mpl_2_0": "",
       "older_licenses": "Eldre lisensar"
     },
     "links": {
@@ -809,9 +858,107 @@
       "cc_by_sa": "https://creativecommons.org/licenses/by-sa/{{version}}/deed.no"
     },
     "read_more_about_license": "Les meir om {{license}}",
+    "rules": {
+      "commercial_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "disclose_source": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "disclose_source_for_file": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "disclose_source_for_library": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "distribution": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "document_changes": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "include_copyright": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "liability": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "modifications": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "network_use_disclose": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "non_endorsement": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "patent_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "private_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license_for_file": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license_for_library": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license_with_compatibility": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "trademark_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "warranty": {
+        "description": "",
+        "label": "",
+        "term": ""
+      }
+    },
     "terms_of_use_under_the_copyright_act": "<h1>$t(licenses.labels.copyright_act)</h1><p>Desse bruksvilkåra beskriv lovleg bruk av materiale som er gjort tilgjengeleg i Nasjonalt vitenarkiv og som er merka med «generelle bruksvilkår».</p><ul><li>Du kan fritt lese og lenkje til materialet.<ul><li>Du kan fritt lese materialet og dele lenkje til det, til dømes i e-post, eller på ei nettside.</li></ul></li><li>Du kan sitere frå materialet i tråd med god skikk og så langt føremålet tilseier det, jf. åndsverklova § 29.<ul><li>Sitatet må setjast inn i ein relevant samanheng og ikkje endre verkets karakter.</li><li>Oppgi alltid kjelde og opphavar, så langt det er praktisk mogleg, jf. § 5.</li></ul></li><li>Du kan lage kopiar til privat bruk, inkludert deling i nær personkrins og til personleg yrkesmessig bruk. Med «privat bruk» meinast at kopien berre skal brukast i ein avgrensa krins eller av deg sjølv, og altså ikkje delast med allmenta eller brukast kommersielt. Dette kan til dømes vere:<ul><li>Privat bruk: til dømes laste ned ein artikkel for å seinare bruke eller dele han med ein ven eller eit familiemedlem.</li><li>Privat yrkesmessig bruk: til dømes laste ned ein artikkel for å førebu ei førelesing, eller ta med eit dokument heim for sjølvstudium.</li></ul></li></ul><strong>Når må du ha løyve?</strong><p>Dersom du ønskjer å bruke materialet på annan måte – til dømes publisere det ein annan stad, bruke det i nye publikasjonar, eller gjere heile verket tilgjengeleg utanfor NVA – må du innhente løyve frå rettshavar. Slike handlingar er omfatta av opphavspersonens einerett etter åndsverklova § 3.</p><strong>Er du i tvil?</strong><p>Dersom du er usikker på om du har rett til å bruke materialet slik du planlegg, blir det tilrådd å kontakte rettshavar – eller din institusjon for rettleiing.</p><hr/><p>Dersom du er rettshavar til eit åndsverk som har fått denne lisensen og er ueinig i at materialet kan brukast som skildra over, må du ta kontakt med utgjevaren (institusjonen eller tidsskriftet) som har publisert det.</p><p>Dersom det ikkje er mogleg å kontakte utgjevaren, kan du ta kontakt med tenesteleverandøren for NVA, Sikt: <link1>Førespurnad om opphavsrett</link1>.</p>"
   },
   "linked_book_missing_isbn_description": "<p>Dette resultatet vil ikkje bli kandidat for rapportering til Norsk vitskapsindeks (NVI) sidan den tilknytte boka manglar ISBN.</p><p>Oppgi ISBN ved å velje «Gå til bok» og deretter redigere boka.</p>",
+  "loading_kbs_assessment": "",
   "log": {
     "hidden_file_added": "Skjult fil lagt til",
     "hidden_files_on_registration_one": "Registreringa har {{count}} skjult fil",
@@ -1350,6 +1497,7 @@
       "institution_prefers_cc_by": "Din institusjon har ein <0>rettigheitspolitikk</0> som anbefaler CC-BY.",
       "institution_rights_policy_opt_out_instructions": "Om du ønskjer å reservere deg frå institusjonen sin rettigheitspolitikk, må du sjekke om det er mogleg ved din institusjon. Kontakt kuratorstøtte.",
       "license": "Lisens",
+      "license_no_longer_valid": "",
       "licenses": "Lisensar",
       "link_to_resource": "Lenkje til ressurs",
       "mark_if_funder_requires_rrs": "Om denne publikasjonen er finansiert av ein aktør som pålegg deg å følgje RRS (jf. Plan S), markerer du det her.",
@@ -1365,6 +1513,8 @@
       "resource_has_no_files_or_links": "Ressursen har ingen filer eller lenkjer å publisere",
       "resource_is_a_reference": "Ressursen er ein referanse og har ingen filer eller lenkjer å publisere",
       "show_all_older_versions": "Vis alle tidlegare versjonar",
+      "show_full_license_list": "",
+      "source_code_license_info": "",
       "version_helper_text": "<p>Last opp akseptert versjon, dersom publisert versjon ikkje er ope publisert med <ccLink>Creative Commons-lisens</ccLink>.</p><heading>Akseptert versjon (authors accepted manuscript, AAM)</heading><p>Forfattars siste versjon etter fagfellevurdering, slik den er sendt til forlaget. Denne versjonen har ikkje forlagets sidetal og grafiske stil, eller eventuelle redaksjonelle omskrivingar, som den publiserte versjonen har.</p><heading>Publisert versjon (version of records, VOR)</heading> <p>Artikkelen slik den blir presentert i eit tidsskrift, i trykk og/eller online. Denne versjonen vil inkludere redaksjonelle forbetringar, og forlagets grafiske profil. Vanlegvis tilgjengeleg på ein utgjevar sitt nettstad, i PDF-format. Forlaget har bestemt lisens, du må velje den same som artikkelen er publisert med.</p>"
     },
     "heading": {
@@ -1753,6 +1903,7 @@
         },
         "web_link": "Lenkje"
       },
+      "cannot_select_category_when_file_license_is_locked": "",
       "cannot_select_degree_when_non_degree_has_open_file": "Du kan ikkje velje studentoppgåve når det er ei opa fil på resultatet fra før. Slett fila før du endrar kategori, hvis kategorien er feil.",
       "cannot_select_non_degree_when_degree_has_open_file": "Du kan ikkje velje anna enn studentoppgåve når det er ei opa fil på gjeldande studentoppgåve. Slett fila før du endrar kategori, hvis kategorien er feil.",
       "change_registration_type": "Byte registreringstype?",
@@ -2020,32 +2171,32 @@
   "show_only_unconfirmed_affiliations": "Vis berre uidentifiserte tilknytingar",
   "show_only_units_with_candidates": "Vis berre einingar med kandidatar",
   "sort_by": "Sorter på:",
-  "sort_by_candidates_approved_by_everybody_asc": "",
-  "sort_by_candidates_approved_by_everybody_desc": "",
-  "sort_by_candidates_approved_by_institution_asc": "",
-  "sort_by_candidates_approved_by_institution_desc": "",
-  "sort_by_institution_asc": "",
-  "sort_by_institution_desc": "",
-  "sort_by_number_of_approved_candidates_asc": "",
-  "sort_by_number_of_approved_candidates_desc": "",
-  "sort_by_number_of_candidates_asc": "",
-  "sort_by_number_of_candidates_desc": "",
-  "sort_by_number_of_rejected_candidates_asc": "",
-  "sort_by_number_of_rejected_candidates_desc": "",
-  "sort_by_points_asc": "",
-  "sort_by_points_desc": "",
-  "sort_by_sector_asc": "",
-  "sort_by_sector_desc": "",
-  "sort_by_total_number_asc": "",
-  "sort_by_total_number_desc": "",
+  "sort_by_candidates_approved_by_everybody_asc": "Kandidatar alle har godkjent (stigande)",
+  "sort_by_candidates_approved_by_everybody_desc": "Kandidatar alle har godkjent (fallande)",
+  "sort_by_candidates_approved_by_institution_asc": "Kandidatar institusjonen har godkjent (stigande)",
+  "sort_by_candidates_approved_by_institution_desc": "Kandidatar institusjonen har godkjent (fallande)",
+  "sort_by_institution_asc": "Institusjon (A–Å)",
+  "sort_by_institution_desc": "Institusjon (A–Å)",
+  "sort_by_number_of_approved_candidates_asc": "Tal godkjent (stigande)",
+  "sort_by_number_of_approved_candidates_desc": "Tal godkjent (fallande)",
+  "sort_by_number_of_candidates_asc": "Tal på kandidatar (stigande)",
+  "sort_by_number_of_candidates_desc": "Tal på kandidatar (fallande)",
+  "sort_by_number_of_rejected_candidates_asc": "Tal avviste (stigande)",
+  "sort_by_number_of_rejected_candidates_desc": "Tal avviste (fallande)",
+  "sort_by_points_asc": "Poeng til rapportering (stigande)",
+  "sort_by_points_desc": "Poeng til rapportering (fallande)",
+  "sort_by_sector_asc": "Sektor (A–Å)",
+  "sort_by_sector_desc": "Sektor (A–Å)",
+  "sort_by_total_number_asc": "Totalt tal (stigande)",
+  "sort_by_total_number_desc": "Totalt tal (fallande)",
   "start_merging": "Start samanslåing",
-  "status_for_period": "",
-  "status_on_nvi_period": "",
+  "status_for_period": "Status for periode",
+  "status_on_nvi_period": "Status på NVI-periode",
   "tasks": {
     "correction_list": "Retteliste",
     "dialogue": {
-      "next_ticket": "",
-      "previous_ticket": ""
+      "next_ticket": "Gå til neste oppgåve",
+      "previous_ticket": "Gå til førre oppgåve"
     },
     "display_options": "Visingsalternativ",
     "include_tasks_without_curator": "Inkluder oppgåver utan kurator",
@@ -2054,7 +2205,7 @@
       "approve_nvi_candidate": "Godkjenn resultat",
       "approve_nvi_candidate_description": "<p>Kontroll av forskingsresultat for NVI-rapportering.</p><p>Trykk på \"{{buttonText}}\" om publikasjonen kan rapporterast. Sjå <hyperlink>Rapporteringsinstruksen</hyperlink> for meir informasjon.</p>",
       "approve_rejected_nvi_candidate_description": "Trykk på \"{{buttonText}}\" om publikasjonen skal rapporterast. Då vert også grunngjevinga for avvisinga fjerna.",
-      "candidates": "",
+      "candidates": "Kandidatar",
       "candidates_approved_by_others": "Kandidatar andre har godkjend",
       "candidates_for_control": "Kandidatar til kontroll",
       "candidates_pending_verification_by_others": "Kandidatar andre må kontrollere",
@@ -2066,9 +2217,9 @@
         "applicable_category_in_non_applicable_channel": "Teljande kategoriar i ikkje-teljande kanalar",
         "book_with_less_than_50_pages": "Bøker med færre enn 50 sider",
         "books_without_npi_field": "Bøker utan NPI-fagfelt",
-        "chapter_and_book_year_mismatch": "",
+        "chapter_and_book_year_mismatch": "Årstal mellom kapittel og bok avvik",
         "non_applicable_category_in_applicable_channel": "Ikkje-teljande kategoriar i teljande kanalar",
-        "scientific_chapter_not_in_anthology": "",
+        "scientific_chapter_not_in_anthology": "Vitskapleg kapittel ikkje i antologi",
         "unidentified_contributor_with_identified_affiliation": "Uidentifisert bidragsytar med identifisert institusjon"
       },
       "delete_note": "Slett kommentar",
@@ -2090,15 +2241,15 @@
       "reject_nvi_candidate_modal_text": "<p>Gje ei grunngjeving for kvifor du avviser publikasjonen for NVI-rapportering.</p><p>Er du usikker på krava, sjå <hyperlink>Rapporteringsinstruksen</hyperlink>.</p><p>Grunngjevinga blir lagra i NVA, og vil vere synleg for NVI-kuratorar ved dei sampubliserande institusjonane.</p><p>Gje ei grunngjeving på kvifor du avviser denne publikasjonen for rapportering. Grunngjevinga må innehalde minst 10 teikn.</p>",
       "reporting_period_closed": "Rapporteringsperioden for dette resultatet er lukka.",
       "reporting_period_missing": "Rapporteringsperioden for dette resultatet er ikkje open.",
-      "reporting_status_for_publication_points_for_year": "",
+      "reporting_status_for_publication_points_for_year": "Status for publiseringspoeng {{year}}",
       "reset_approval": "Nullstill rapporteringsstatus",
       "reset_approval_description": "Er du sikker på at du vil nullstill rapporteringsstatusen? Nokon på din institusjon må då rapportere denne på nytt.",
       "save_note": "Lagre kommentar",
       "show_candidate_search": "Vis kandidatsøk",
-      "show_disputes": "",
+      "show_disputes": "Vis tvistar",
       "show_only_collaborative_publications": "Vis berre sampublikasjonar",
       "show_reporting_status": "Vis rapporteringsstatus",
-      "show_status_for_publication_points": "",
+      "show_status_for_publication_points": "Vis status for publiseringspoeng",
       "show_subunits": "Vis undereiningar",
       "status": {
         "Approved": "Godkjend",
@@ -2107,10 +2258,10 @@
         "Pending": "Blir kontrollert",
         "Rejected": "Avvist"
       },
-      "status_dispute_for": "",
+      "status_dispute_for": "Status tvistar for {{year}}",
       "unidentified_person_with_nvi_institution": "Uidentifisert person med tilknyting til NVI-institusjon",
-      "x_of_y_approved": "",
-      "x_of_y_controlled": ""
+      "x_of_y_approved": "{{approved}} av {{total}} godkjent",
+      "x_of_y_controlled": "{{controlled}} av {{total}} kontrollert"
     },
     "search_placeholder": "Søk etter tittel, bidragsytar, samandrag eller liknande",
     "select_other_unit_filter": "Vel andre",
@@ -2120,10 +2271,10 @@
     "user_dialog": "Brukardialog",
     "your_tasks": "Oppgåver du behandlar: {{count}}"
   },
-  "temporarily_disabled": "",
+  "temporarily_disabled": "Mellombels deaktivert",
   "time_format": {
     "hours": "TT:MM:SS",
-    "hours_minutes": "",
+    "hours_minutes": "TT:MM",
     "minutes": "MM:SS"
   },
   "unpublish_actions": {
@@ -2142,10 +2293,10 @@
     "unpublish_registration_reason": "Legg inn ei kort grunngjeving for at dette forskingsresultatet ikkje lenger skal vere publisert. Grunngjevinga vil vises på forskingsresultatet ved oppslag av referanse til forskingsresultatet."
   },
   "unpublished_result": "Avpublisert resultat",
-  "update_name": "",
+  "update_name": "Oppdater namn",
   "use_rerender": "{{value}}",
   "velg_subject_area": "Vel fagfelt",
-  "view_contact_point": "",
+  "view_contact_point": "Sjå kontaktpunkt",
   "view_the_reporting_instructions": "Sjå rapporteringsinstruksen",
   "visibility_of_units": "Visning av einingar",
   "vocabulary_missing": "Institusjonen har ikkje lagt til vokabular",
