@@ -44,6 +44,7 @@ export const makeUser = (overrides: Partial<User> = {}): User => {
     isCreator: hasRole(RoleName.Creator),
     isEditor: hasRole(RoleName.Editor),
     isNviCurator: hasRole(RoleName.NviCurator),
+    isClinicalTrialAdmin: hasRole(RoleName.ClinicalTrialAdmin),
     ...overrides,
   };
 };

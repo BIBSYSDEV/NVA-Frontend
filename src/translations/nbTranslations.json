@@ -1139,6 +1139,8 @@
     "roles": {
       "app_admin": "Systemadministrator",
       "app_admin_description": "Registrerer nye institusjoner i tjenesten og tildeler rollen Administrator.",
+      "clinical_trial_admin": "KBS-administrator",
+      "clinical_trial_admin_description": "Kan se og behandle KBS-vurderinger for alle prosjekter.",
       "creator": "Registrator",
       "creator_description": "Kan registrere publikasjoner og andre ressurser.",
       "curator": "Kurator",
