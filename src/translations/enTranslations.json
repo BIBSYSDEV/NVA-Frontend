@@ -82,7 +82,7 @@
       "search_again": "Search again",
       "search_for_duplicates": "Search for duplicates",
       "sort_newest_first": "Newest candidates first",
-      "sort_oldest_first": "Oldest candidates first",
+      "sort_oldest_first": "The oldest candidates first",
       "status": {
         "IMPORTED": "Imported",
         "NOT_APPLICABLE": "Incomplete",
@@ -566,6 +566,7 @@
       "add_role": "Failed to add role",
       "an_error_occurred": "An error occurred",
       "approve_doi_request": "Could not approve DOI request",
+      "clinical_trial_changed": "",
       "copy_reference": "Could not copy reference",
       "create_customer": "Failed to create institution",
       "create_doi_request": "Failed to create DOI request",
@@ -590,6 +591,7 @@
       "generate_nvi_report_timeout": "Timeout: the report was not fully generated within {{seconds}} seconds. Try again later.",
       "get_affiliation_name": "Failed to retrieve affiliation name for {{unitUri}}",
       "get_channel_claim": "Could not retrieve channel ownership",
+      "get_clinical_trial": "",
       "get_curators_for_institution": "Failed to retrieve curator",
       "get_customer": "Failed to retrieve customer institution",
       "get_customers": "Failed to retrieve customer institutions",
@@ -648,6 +650,7 @@
       "set_channel_claim": "Could not set channel ownership",
       "storing_orcid_credentials": "Failed to save ORCID data",
       "ticket_ownership_update_failed": "Failed to move task",
+      "update_clinical_trial": "",
       "update_customer": "Failed to update institution",
       "update_doi_agent": "Failed to update DOI configuration",
       "update_import_status": "Failed to update import status",
@@ -700,6 +703,7 @@
       "send_message": "Message sent",
       "set_channel_claim": "Channel ownership updated",
       "ticket_ownership_updated": "Task was moved to new institution",
+      "update_clinical_trial": "",
       "update_customer": "Institution updated successfully",
       "update_institution_user": "User updated successfully",
       "update_nvi_period": "NVI period was updated",
@@ -768,6 +772,8 @@
   "institution_support": "Institution's user support",
   "institutions_service_support": "Institutions' user support",
   "internal_file_info_description": "Select \"Open file\" for research results that are to be made openly available. Remember to select the correct licence. The curator can assist you with this. Select \"Internal file\" for documents that are only to be shared with the curator, for example author agreements and similar.",
+  "kbs": "",
+  "kbs_requirement_question": "",
   "keep_all_contributors": "Keep contributors from both {{sourceType}} and published result",
   "keep_contributors_from_published_result": "Keep only contributors from published result",
   "keep_contributors_from_source_result": "Keep only contributors from {{sourceType}}",
@@ -775,7 +781,27 @@
     "additional_info": {
       "cc0": "<p>See the <link1>Copyright Act</link1> §§3, 8, 11, and 14</p>"
     },
+    "deed": {
+      "attribution": "",
+      "conditions": "",
+      "disclaimer": "",
+      "limitations": "",
+      "official_license_text": "",
+      "permissions": "",
+      "summary": "",
+      "version_note": {
+        "agpl_3_0": "",
+        "gpl_2_0": "",
+        "gpl_3_0": "",
+        "lgpl_3_0": ""
+      },
+      "version_scope": ""
+    },
     "description": {
+      "agpl_3_0": "",
+      "apache_2_0": "",
+      "bsd_2_clause": "",
+      "bsd_3_clause": "",
       "cc0": "<p>The work is released for public use, without copyright, as far as the law allows.</p><p>If this licence is used, upload a document explaining why.</p>",
       "cc_by": "<p>The user may: copy, share, and modify the work for all types of use, including commercial.</p><p>The user must: provide appropriate credit and indicate changes.</p>",
       "cc_by_nc": "<p>The user may: copy, share, and modify the work, but only for non-commercial purposes.</p><p>The user must: provide appropriate credit and indicate changes.</p>",
@@ -784,9 +810,21 @@
       "cc_by_nd": "<p>The user may: copy and share the work for all types of use, including commercial.</p><p>The user may not: modify or adapt the work.</p><p>The user must: provide appropriate credit.</p>",
       "cc_by_sa": "<p>The user may: copy, share, and modify the work for all types of use, including commercial.</p><p>The user must: provide appropriate credit, indicate changes, and use the same licence for the new work.</p>",
       "copyright_act": "<p>This material can only be used within the framework provided by the Copyright Act (Intellectual Property Rights Act).</p><ul><li>The user is permitted to read and link to the material.</li><li>The user may quote from the material in accordance with fair practice and to the extent required by the purpose.</li><li>The user may copy the material for private use, including sharing within a private circle and for personal professional use.</li></ul><p>If the user wishes to utilize the material in another manner, for example, for re-publication, they must obtain consent directly from the rights holder (the individual or legal entity owning the intellectual property rights to the material).</p>",
+      "eupl_1_2": "",
+      "gpl_2_0": "",
+      "gpl_3_0": "",
+      "lgpl_3_0": "",
+      "mit": "",
+      "mpl_2_0": "",
       "older_licenses": "If you need to register an older research result that was published with a previous licence version, click on \"Show all previous versions\" in the dropdown menu to find the correct licence"
     },
     "labels": {
+      "agpl_3_0": "",
+      "agpl_3_0_only": "",
+      "agpl_3_0_or_later": "",
+      "apache_2_0": "",
+      "bsd_2_clause": "",
+      "bsd_3_clause": "",
       "cc0": "CC0 ({{version}})",
       "cc_by": "CC BY ({{version}})",
       "cc_by_nc": "CC BY-NC ({{version}})",
@@ -796,6 +834,17 @@
       "cc_by_nd_nc": "CC BY-ND-NC ({{version}})",
       "cc_by_sa": "CC BY-SA ({{version}})",
       "copyright_act": "General terms of use",
+      "eupl_1_2": "",
+      "gpl_2_0": "",
+      "gpl_2_0_only": "",
+      "gpl_2_0_or_later": "",
+      "gpl_3_0_only": "",
+      "gpl_3_0_or_later": "",
+      "lgpl_3_0": "",
+      "lgpl_3_0_only": "",
+      "lgpl_3_0_or_later": "",
+      "mit": "",
+      "mpl_2_0": "",
       "older_licenses": "Older licences"
     },
     "links": {
@@ -809,9 +858,107 @@
       "cc_by_sa": "https://creativecommons.org/licenses/by-sa/{{version}}"
     },
     "read_more_about_license": "Read more about {{license}}",
+    "rules": {
+      "commercial_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "disclose_source": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "disclose_source_for_file": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "disclose_source_for_library": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "distribution": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "document_changes": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "include_copyright": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "liability": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "modifications": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "network_use_disclose": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "non_endorsement": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "patent_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "private_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license_for_file": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license_for_library": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "same_license_with_compatibility": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "trademark_use": {
+        "description": "",
+        "label": "",
+        "term": ""
+      },
+      "warranty": {
+        "description": "",
+        "label": "",
+        "term": ""
+      }
+    },
     "terms_of_use_under_the_copyright_act": "<h1>$t(licenses.labels.copyright_act)</h1><p>These terms of use describe the lawful use of material made available in the Norwegian Research Information Repository (NVA) and labelled with \"general terms of use\".</p><ul><li>You are free to read and link to the material.<ul><li>You are free to read the material and share links to it, for example in an email or on a website.</li></ul></li><li>You may quote from the material in accordance with fair practice and to the extent required by the purpose, cf. Copyright Act § 29.<ul><li>The quote must be placed in a relevant context and must not alter the character of the work.</li><li>Always provide the source and author, as far as it is practically possible, cf. § 5.</li></ul></li><li>You may make copies for private use, including sharing within a close circle of acquaintances and for personal professional use. By \"private use,\" it is meant that the copy should only be used in a limited circle or by yourself, and therefore not shared with the public or used commercially. This could, for example, include:<ul><li>Private use: for example, downloading an article to later use or share it with a friend or family member.</li><li>Private professional use: for example, downloading an article to prepare a lecture or taking a document home for self-study.</li></ul></li></ul><strong>When do you need permission?</strong><p>If you wish to use the material in another way — for example, publish it elsewhere, use it in new publications, or make the entire work available outside NVA — you must obtain permission from the rights holder. Such actions are covered by the author's exclusive rights under Copyright Act § 3.</p><strong>Are you in doubt?</strong><p>If you are unsure whether you have the right to use the material as you intend, it is recommended to contact the rights holder — or your institution for guidance.</p><hr/><p>If you are the rights holder of an intellectual property work that has been given this licence and you disagree that the material can be used as described above, you must contact the publisher (the institution or journal) that has published it.</p><p>If it is not possible to contact the publisher, you can contact the service provider for NVA, Sikt: <link1>Inquiries about copyright</link1>.</p>"
   },
   "linked_book_missing_isbn_description": "<p>This result will not become a candidate for reporting to the Norwegian Scientific Index (NVI) because the associated book is missing an ISBN.</p><p>Provide the ISBN by selecting \"Go to book\" and then editing the book.</p>",
+  "loading_kbs_assessment": "",
   "log": {
     "hidden_file_added": "Hidden file added",
     "hidden_files_on_registration_one": "The registration has {{count}} hidden file",
@@ -1350,6 +1497,7 @@
       "institution_prefers_cc_by": "Your institution has a <0>rights policy</0> that recommends CC-BY.",
       "institution_rights_policy_opt_out_instructions": "If you wish to opt out of the institution's rights policy, you must check if this is possible at your institution. Contact curator support.",
       "license": "Licence",
+      "license_no_longer_valid": "",
       "licenses": "Licences",
       "link_to_resource": "Link to resource",
       "mark_if_funder_requires_rrs": "If this publication is funded by an actor who requires you to follow RRS (ref. Plan S), then you indicate that here.",
@@ -1365,6 +1513,8 @@
       "resource_has_no_files_or_links": "The resource does not have any files or links to publish",
       "resource_is_a_reference": "The resource is a reference and has no files or links to publish",
       "show_all_older_versions": "Show all previous versions",
+      "show_full_license_list": "",
+      "source_code_license_info": "",
       "version_helper_text": "<p>Upload the accepted version if the published version is not openly published with a <ccLink>Creative Commons licence</ccLink>. </p><heading>Accepted Version (Authors Accepted Manuscript, AAM)</heading><p>Author's final version after peer review, as submitted to the publisher. This version does not have the publisher's pagination and graphic style or any editorial rewrites that the published version includes.</p><heading>Published Version (Version of Records, VOR) </heading><p>The article as presented in a journal, in print and/or online. This version will include editorial improvements and the publisher's graphic profile. Usually available on a publisher's website, in PDF format. The publisher has determined the licence, and you must choose the same one with which the article is published.</p>"
     },
     "heading": {
@@ -1438,7 +1588,7 @@
       "result_not_published": "The result is not published",
       "scopus_id": "Scopus ID",
       "show_fewer_ids": "Show fewer IDs",
-      "show_more_ids": "Show fewer IDs",
+      "show_more_ids": "Show more IDs",
       "subject_and_classification": "Subject and classification",
       "tasks_panel": {
         "approve_publishing_request_description": "<0>As a curator, you can approve or reject the uploaded files.</0><0>\nIf you click on \"$t(registration.public_page.approve_publish_request)\" in this menu, all uploaded files will be approved with their current settings. This means that open files will be published in NVA and internal files will be archived and hidden.</0>",
@@ -1753,6 +1903,7 @@
         },
         "web_link": "Link"
       },
+      "cannot_select_category_when_file_license_is_locked": "",
       "cannot_select_degree_when_non_degree_has_open_file": "You cannot select student thesis when there is already an open file uploaded on the result. Delete the file before changing category, if the category is wrong.",
       "cannot_select_non_degree_when_degree_has_open_file": "You cannot select anything other than student theses when there is an open file on the current student thesis. Delete the file before you change category, if the category is wrong.",
       "change_registration_type": "Change registration type?",
@@ -2020,32 +2171,32 @@
   "show_only_unconfirmed_affiliations": "Show only unidentified affiliations",
   "show_only_units_with_candidates": "Show only units with candidates",
   "sort_by": "Sort by:",
-  "sort_by_candidates_approved_by_everybody_asc": "",
-  "sort_by_candidates_approved_by_everybody_desc": "",
-  "sort_by_candidates_approved_by_institution_asc": "",
-  "sort_by_candidates_approved_by_institution_desc": "",
-  "sort_by_institution_asc": "",
-  "sort_by_institution_desc": "",
-  "sort_by_number_of_approved_candidates_asc": "",
-  "sort_by_number_of_approved_candidates_desc": "",
-  "sort_by_number_of_candidates_asc": "",
-  "sort_by_number_of_candidates_desc": "",
-  "sort_by_number_of_rejected_candidates_asc": "",
-  "sort_by_number_of_rejected_candidates_desc": "",
-  "sort_by_points_asc": "",
-  "sort_by_points_desc": "",
-  "sort_by_sector_asc": "",
-  "sort_by_sector_desc": "",
-  "sort_by_total_number_asc": "",
-  "sort_by_total_number_desc": "",
+  "sort_by_candidates_approved_by_everybody_asc": "Candidates approved by all (ascending)",
+  "sort_by_candidates_approved_by_everybody_desc": "Candidates approved by all (descending)",
+  "sort_by_candidates_approved_by_institution_asc": "Candidates approved by the institution (ascending)",
+  "sort_by_candidates_approved_by_institution_desc": "Candidates approved by the institution (descending)",
+  "sort_by_institution_asc": "Institution (A–Z)",
+  "sort_by_institution_desc": "Institution (A–Z)",
+  "sort_by_number_of_approved_candidates_asc": "Number approved (ascending)",
+  "sort_by_number_of_approved_candidates_desc": "Number approved (descending)",
+  "sort_by_number_of_candidates_asc": "Number of candidates (ascending)",
+  "sort_by_number_of_candidates_desc": "Number of candidates (descending)",
+  "sort_by_number_of_rejected_candidates_asc": "Number rejected (ascending)",
+  "sort_by_number_of_rejected_candidates_desc": "Number rejected (descending)",
+  "sort_by_points_asc": "Points for reporting (ascending)",
+  "sort_by_points_desc": "Points for reporting (descending)",
+  "sort_by_sector_asc": "Sector (A–Z)",
+  "sort_by_sector_desc": "Sector (A–Z)",
+  "sort_by_total_number_asc": "Total number (ascending)",
+  "sort_by_total_number_desc": "Total number (descending)",
   "start_merging": "Start merging",
-  "status_for_period": "",
-  "status_on_nvi_period": "",
+  "status_for_period": "Period status",
+  "status_on_nvi_period": "NVI period status",
   "tasks": {
     "correction_list": "Correction list",
     "dialogue": {
-      "next_ticket": "",
-      "previous_ticket": ""
+      "next_ticket": "Go to next task",
+      "previous_ticket": "Go to previous task"
     },
     "display_options": "Display options",
     "include_tasks_without_curator": "Include tasks without a curator",
@@ -2054,7 +2205,7 @@
       "approve_nvi_candidate": "Approve result",
       "approve_nvi_candidate_description": "<p>Check of research result for Norwegian Publication Indicator (NVI) reporting.</p><p>Press \"{{buttonText}}\" if the publication can be reported. See the <hyperlink>Reporting Instruction</hyperlink> for more information.</p>",
       "approve_rejected_nvi_candidate_description": "Press \"{{buttonText}}\" if the publication is to be reported. The reason for the rejection will also be removed.",
-      "candidates": "",
+      "candidates": "Candidates",
       "candidates_approved_by_others": "Candidates others have approved",
       "candidates_for_control": "Candidates for control",
       "candidates_pending_verification_by_others": "Candidates others need to inspect",
@@ -2066,9 +2217,9 @@
         "applicable_category_in_non_applicable_channel": "Counting categories in non-counting channels",
         "book_with_less_than_50_pages": "Books with fewer than 50 pages",
         "books_without_npi_field": "Books without NPI scientific field",
-        "chapter_and_book_year_mismatch": "",
+        "chapter_and_book_year_mismatch": "Year differs between chapter and book",
         "non_applicable_category_in_applicable_channel": "Non-counting categories in counting channels",
-        "scientific_chapter_not_in_anthology": "",
+        "scientific_chapter_not_in_anthology": "Academic chapter not in anthology",
         "unidentified_contributor_with_identified_affiliation": "Unidentified contributor with identified institution"
       },
       "delete_note": "Delete comment",
@@ -2090,15 +2241,15 @@
       "reject_nvi_candidate_modal_text": "<p>Provide an explanation for why you are rejecting the publication for Norwegian Publication Indicator (NVI) reporting.</p><p>If you are unsure about the requirements, see the <hyperlink>Reporting Instruction</hyperlink>.</p><p>The explanation will be stored in NVA, and will be visible to NVI curators at the co-publishing institutions.</p><p>Provide an explanation for why you are rejecting this publication for reporting. The explanation must contain at least 10 characters.</p>",
       "reporting_period_closed": "The reporting period for this result is closed.",
       "reporting_period_missing": "The reporting period for this result is not open.",
-      "reporting_status_for_publication_points_for_year": "",
+      "reporting_status_for_publication_points_for_year": "Publication points status {{year}}",
       "reset_approval": "Reset reporting status",
       "reset_approval_description": "Are you sure you want to reset the reporting status? Someone at your institution will then have to report it again.",
       "save_note": "Save comment",
       "show_candidate_search": "Show candidate search",
-      "show_disputes": "",
+      "show_disputes": "Show disputes",
       "show_only_collaborative_publications": "Show only co-publications",
       "show_reporting_status": "Show reporting status",
-      "show_status_for_publication_points": "",
+      "show_status_for_publication_points": "Show publication points status",
       "show_subunits": "Show subunits",
       "status": {
         "Approved": "Approved",
@@ -2107,10 +2258,10 @@
         "Pending": "Being checked",
         "Rejected": "Rejected"
       },
-      "status_dispute_for": "",
+      "status_dispute_for": "Dispute status for {{year}}",
       "unidentified_person_with_nvi_institution": "Unidentified person with a connection to an NVI institution",
-      "x_of_y_approved": "",
-      "x_of_y_controlled": ""
+      "x_of_y_approved": "{{approved}} of {{total}} approved",
+      "x_of_y_controlled": "{{controlled}} of {{total}} checked"
     },
     "search_placeholder": "Search for title, contributor, abstract or similar",
     "select_other_unit_filter": "Select other",
@@ -2120,10 +2271,10 @@
     "user_dialog": "User dialogue",
     "your_tasks": "Tasks you own: {{count}}"
   },
-  "temporarily_disabled": "",
+  "temporarily_disabled": "Temporarily disabled",
   "time_format": {
     "hours": "HH:MM:SS",
-    "hours_minutes": "",
+    "hours_minutes": "HH:MM",
     "minutes": "MM:SS"
   },
   "unpublish_actions": {
@@ -2142,10 +2293,10 @@
     "unpublish_registration_reason": "Enter a brief explanation for why this research result should no longer be published. The explanation will be displayed on the research result when looking up the reference to the research result."
   },
   "unpublished_result": "Unpublished result",
-  "update_name": "",
+  "update_name": "Update name",
   "use_rerender": "{{value}}",
   "velg_subject_area": "Select subject area",
-  "view_contact_point": "",
+  "view_contact_point": "See contact point",
   "view_the_reporting_instructions": "See the reporting instructions",
   "visibility_of_units": "Display of units",
   "vocabulary_missing": "The institution has not added vocabulary",

@@ -9,8 +9,7 @@ import { doNotRedirectQueryParam } from '../utils/urlPaths';
 import { PublicationsApiPath } from './apiPaths';
 import { apiRequest2, authenticatedApiRequest, authenticatedApiRequest2 } from './apiRequest';
 import { userIsAuthenticated } from './authApi';
-
-export const getEtagFromResponse = (response: AxiosResponse) => response.headers['etag'] as string | undefined;
+import { getEtagFromResponse } from './etag-helpers';
 
 /**
  * Ensures that the registration returned from an update (PUT) carries a current ETag, in two steps:

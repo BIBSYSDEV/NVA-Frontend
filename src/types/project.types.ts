@@ -118,6 +118,7 @@ export interface CristinProject extends SaveCristinProject {
   creator?: ProjectCreator;
   healthProjectData?: HealthProjectData;
   approvals?: ProjectApproval[];
+  clinicalTrialEligible?: boolean;
 }
 
 export interface ProjectAggregations {
