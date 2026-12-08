@@ -106,6 +106,8 @@ export const isInstitutionAdmin = (user: User | null) => !!user && !!user.custom
 
 export const isAppAdmin = (user: User | null) => !!user && !!user.customerId && user.isAppAdmin;
 
+export const isClinicalTrialAdmin = (user: User | null) => !!user && !!user.customerId && user.isClinicalTrialAdmin;
+
 export const isInternalImporter = (user: User | null) => !!user && !!user.customerId && user.isInternalImporter;
 
 export const hasCuratorRole = (user: User | null) =>
@@ -133,6 +135,7 @@ export const checkUserRoles = (user: User | null) => {
     isInstitutionAdmin: isInstitutionAdmin(user),
     isAppAdmin: isAppAdmin(user),
     isInternalImporter: isInternalImporter(user),
+    isClinicalTrialAdmin: isClinicalTrialAdmin(user),
     isTicketCurator: hasTicketCuratorRole(user),
   };
 };

@@ -10,6 +10,7 @@ export interface IdentifierParams extends Record<string, string> {
 }
 
 export enum UrlPathTemplate {
+  ApprovalPage = '/approval/:identifier',
   BasicData = '/basic-data',
   BasicDataAddEmployee = '/basic-data/person-register/new',
   BasicDataCentralImport = '/basic-data/central-import',
@@ -122,6 +123,7 @@ const publicPageTemplates = [
   UrlPathTemplate.ProjectsRoot,
   UrlPathTemplate.ProjectPage,
   UrlPathTemplate.RegistrationLandingPage,
+  UrlPathTemplate.ApprovalPage,
   UrlPathTemplate.LicenseDeed,
 ];
 
@@ -214,6 +216,9 @@ export const getAdminInstitutionPath = (id: string) =>
 
 export const getProjectPath = (id: string) =>
   `${UrlPathTemplate.ProjectPage.replace(':identifier', encodeURIComponent(getIdentifierFromId(id)))}`;
+
+export const getApprovalPath = (id: string) =>
+  UrlPathTemplate.ApprovalPage.replace(':identifier', encodeURIComponent(getIdentifierFromId(id)));
 
 export const getEditProjectPath = (id: string) =>
   UrlPathTemplate.ProjectsEdit.replace(':identifier', encodeURIComponent(getIdentifierFromId(id)));
