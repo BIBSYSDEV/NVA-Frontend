@@ -8,7 +8,7 @@
   "add_file": "Legg til fil",
   "add_project": "Legg til prosjekt",
   "approval": "Godkjenning",
-  "approvals_cannot_be_changed": "Godkjenninger kan ikke endres etter at prosjektet er opprettet.",
+  "approval_of_rek_project_cannot_be_changed": "Godkjenningen kan foreløpig ikke endres for prosjekter fra REK.",
   "approved": "Godkjent",
   "authorization": {
     "about_terms": "Brukervilkår og personvernerklæring for Nasjonalt vitenarkiv",
@@ -1191,6 +1191,7 @@
   "nvi_year": "NVI-år",
   "only_academic_chapter_category_available": "Kun Vitenskapelig kapittel er tilgjengelig for denne listen",
   "only_book_and_report_categories_available": "Kun bok- og rapportkategorier er tilgjengelige for denne listen",
+  "only_project_manager_can_change_approval": "Bare prosjektleder kan legge til, bytte eller fjerne godkjenningen.",
   "overview_over_administrators": "Oversikt over administratorer",
   "overwrite": "Overskriv",
   "owner_institution": "Eierinstitusjon",
