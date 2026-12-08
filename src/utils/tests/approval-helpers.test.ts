@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { getApprovalId, toLinkedApproval } from '../approval-helpers';
+import { apiBaseUrl } from '../test-utils/msw/urls';
 
 describe('toLinkedApproval()', () => {
   test('Links to the approval by its id', () => {
-    const approvalId = 'https://api.dev.nva.aws.unit.no/approval/4e817046-cb31-4f9c-a16b-ea279b012257';
+    const approvalId = `${apiBaseUrl}/approval/1`;
 
     expect(toLinkedApproval({ id: approvalId })).toEqual({ type: 'Approval', id: approvalId });
   });

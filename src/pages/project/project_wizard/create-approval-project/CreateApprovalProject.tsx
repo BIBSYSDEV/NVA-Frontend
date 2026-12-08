@@ -3,12 +3,12 @@ import EastOutlinedIcon from '@mui/icons-material/EastOutlined';
 import { Box, Button } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
+import { useCacheApproval } from '../../../../api/hooks/useFetchApproval';
 import { ApprovalSearch } from '../../../../components/approval-search/ApprovalSearch';
-import { RootState } from '../../../../redux/store';
 import { Approval } from '../../../../types/approval.types';
 import { ProjectOrganization, SaveCristinProject } from '../../../../types/project.types';
 import { dataTestId } from '../../../../utils/dataTestIds';
+import { useLoggedInUser } from '../../../../utils/hooks/useLoggedInUser';
 import { CreateProjectAccordion } from '../CreateProjectAccordion';
 import { createProjectFromApproval } from './_utils/create-approval-project-helpers';
 
@@ -28,7 +28,8 @@ export const CreateApprovalProject = ({
   isLoadingCoordinatingInstitution,
 }: CreateApprovalProjectProps) => {
   const { t } = useTranslation();
-  const user = useSelector((store: RootState) => store.user);
+  const user = useLoggedInUser();
+  const cacheApproval = useCacheApproval();
   const [selectedApproval, setSelectedApproval] = useState<Approval | null>(null);
 
   const startApprovalProject = () => {
@@ -36,6 +37,7 @@ export const CreateApprovalProject = ({
       return;
     }
 
+    cacheApproval(selectedApproval);
     setNewProject(createProjectFromApproval(newProject, selectedApproval, user, coordinatingInstitution));
     setShowProjectForm(true);
   };

@@ -153,7 +153,7 @@ export const dataTestId = {
     exportButton: 'export-button',
     exportLink: 'export-link',
     pagination: 'pagination',
-    projectApprovalLink: 'project-approval-link',
+    projectApprovalLink: (approvalId: string) => `project-approval-link-${approvalId}`,
     save: 'save',
     showMoreButton: 'show-more-button',
     skeleton: 'skeleton',
@@ -343,6 +343,12 @@ export const dataTestId = {
     membersAccordion: 'approval-members-accordion',
     membersList: 'approval-members-list',
     researchProfileLink: 'approval-research-profile-link',
+  },
+  kbsActionPanel: {
+    accordion: 'kbs-accordion',
+    notReportableRadio: 'kbs-not-reportable-radio',
+    reportableRadio: 'kbs-reportable-radio',
+    saveButton: 'kbs-save-button',
   },
   projectLandingPage: {
     approvalsAccordion: 'approvals-accordion',
