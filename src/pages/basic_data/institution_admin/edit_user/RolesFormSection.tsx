@@ -159,6 +159,20 @@ export const RolesFormSection = ({ roles, personHasNin, updateRoles, disabled }:
                     />
                   }
                 />
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={roles.includes(RoleName.ClinicalTrialAdmin)}
+                      value={RoleName.ClinicalTrialAdmin}
+                    />
+                  }
+                  label={
+                    <RoleLabel
+                      title={t('my_page.roles.clinical_trial_admin')}
+                      description={t('my_page.roles.clinical_trial_admin_description')}
+                    />
+                  }
+                />
               </FormGroup>
             )}
           </FormGroup>

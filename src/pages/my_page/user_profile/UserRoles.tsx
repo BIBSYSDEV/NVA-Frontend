@@ -22,6 +22,7 @@ export const UserRoles = ({ user, hasActiveEmployment }: UserRolesProps) => {
     isNviCurator,
     isThesisCurator,
     isEmbargoThesisCurator,
+    isClinicalTrialAdmin,
   } = user;
 
   const hasAnyRole =
@@ -35,7 +36,8 @@ export const UserRoles = ({ user, hasActiveEmployment }: UserRolesProps) => {
     isInternalImporter ||
     isNviCurator ||
     isThesisCurator ||
-    isEmbargoThesisCurator;
+    isEmbargoThesisCurator ||
+    isClinicalTrialAdmin;
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -130,6 +132,13 @@ export const UserRoles = ({ user, hasActiveEmployment }: UserRolesProps) => {
           dataTestId="user-role-internal-importer"
           label={t('my_page.roles.internal_importer')}
           text={t('my_page.roles.internal_importer_description')}
+        />
+      )}
+      {isClinicalTrialAdmin && (
+        <RoleItem
+          dataTestId="user-role-clinical-trial-admin"
+          label={t('my_page.roles.clinical_trial_admin')}
+          text={t('my_page.roles.clinical_trial_admin_description')}
         />
       )}
     </Box>
