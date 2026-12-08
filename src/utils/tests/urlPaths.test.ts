@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LicenseDeedSlug } from '../../types/license.types';
-import { getLicenseDeedPath, isPublicPage, UrlPathTemplate } from '../urlPaths';
+import { getApprovalPath, getLicenseDeedPath, isPublicPage, UrlPathTemplate } from '../urlPaths';
 
 describe('isPublicPage', () => {
   it.each([
@@ -47,6 +47,16 @@ describe('isPublicPage', () => {
 
   it('does not treat unknown paths as public', () => {
     expect(isPublicPage('/some/unknown/path')).toBe(false);
+  });
+});
+
+describe('getApprovalPath', () => {
+  it('returns the path to the approval landing page from the id of the approval', () => {
+    expect(getApprovalPath('https://api.test.nva.aws.unit.no/approval/0190e5d0-1234')).toBe('/approval/0190e5d0-1234');
+  });
+
+  it('encodes special characters in the identifier', () => {
+    expect(getApprovalPath('https://api.test.nva.aws.unit.no/approval/a b?c')).toBe('/approval/a%20b%3Fc');
   });
 });
 
