@@ -337,6 +337,12 @@ export const dataTestId = {
     nrfProjectSearchInput: 'nrf-project-search-input',
     startNfrProjectButton: 'start-nfr-project-button',
   },
+  kbsActionPanel: {
+    accordion: 'kbs-accordion',
+    notReportableRadio: 'kbs-not-reportable-radio',
+    reportableRadio: 'kbs-reportable-radio',
+    saveButton: 'kbs-save-button',
+  },
   projectLandingPage: {
     approvalsAccordion: 'approvals-accordion',
     editProjectButton: 'edit-project-button',

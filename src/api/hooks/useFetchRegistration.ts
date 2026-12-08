@@ -5,7 +5,8 @@ import { useDispatch } from 'react-redux';
 import { setNotification } from '../../redux/notificationSlice';
 import { DeletedRegistrationProblem } from '../../types/error_responses';
 import { Registration } from '../../types/registration.types';
-import { fetchRegistration, getEtagFromResponse } from '../registrationApi';
+import { getEtagFromResponse } from '../etag-helpers';
+import { fetchRegistration } from '../registrationApi';
 
 interface FetchRegistrationConfig {
   enabled?: boolean;

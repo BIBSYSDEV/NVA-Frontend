@@ -123,6 +123,7 @@ export interface CristinProject extends SaveCristinProject {
   healthProjectData?: HealthProjectData;
   /** Approvals registered on the project in Cristin. Not related to `linkedApprovals` */
   approvals?: CristinProjectApproval[];
+  clinicalTrialEligible?: boolean;
 }
 
 export interface ProjectAggregations {

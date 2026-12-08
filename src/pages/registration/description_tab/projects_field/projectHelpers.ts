@@ -38,17 +38,25 @@ export const getNfrProjectUrl = (identifier: string) => {
   return projectIdentifier ? `https://prosjektbanken.forskningsradet.no/project/FORISS/${projectIdentifier}` : '';
 };
 
+/**
+ * Decides whether the user is registered as project manager on the project.
+ *
+ * @param user The signed in user, or null when nobody is signed in
+ * @param project The project to check
+ * @returns true when the user is one of the project managers
+ */
+export const userIsProjectManager = (user: User | null, project: CristinProject) =>
+  !!user?.cristinId &&
+  getProjectManagers(project.contributors).some((projectManager) => projectManager.identity.id === user.cristinId);
+
 export const canEditProject = (user: User | null, project?: CristinProject) => {
   if (!user?.cristinId || !project) {
     return false;
   }
 
-  const isProjectManager = getProjectManagers(project.contributors).some(
-    (projectManager) => projectManager.identity.id === user.cristinId
-  );
   const isProjectOwner = project.creator?.identity.id === user.cristinId;
 
-  return isProjectManager || isProjectOwner || user.isEditor;
+  return userIsProjectManager(user, project) || isProjectOwner || user.isEditor;
 };
 
 export const isRekProject = (project?: CristinProject) => project?.created.sourceShortName === 'REK';
