@@ -20,7 +20,8 @@ export const useFetchApproval = (approvalId?: string) => {
       const searchResponse = await searchApprovals(getIdentifierFromId(approvalId ?? ''), signal);
       return searchResponse.hits.find((approval) => approval.id === approvalId) ?? null;
     },
-    staleTime: Infinity,
+    // NOTE: A found approval does not change, but a miss is looked up again, since the search may not have indexed it yet
+    staleTime: (query) => (query.state.data ? Infinity : 0),
     meta: { errorMessage: t('feedback.error.fetch', { resource: t('approval').toLowerCase() }) },
   });
 };
