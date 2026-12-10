@@ -32,7 +32,7 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <FormControl component="fieldset" disabled={isSaving}>
-        <FormLabel component="legend" id={answerLabelId} sx={{ color: 'text.primary' }}>
+        <FormLabel component="legend" id={answerLabelId} sx={{ color: 'text.primary', mb: '0.5rem' }}>
           {t('kbs_requirement_question')}
         </FormLabel>
         <RadioGroup
@@ -48,10 +48,12 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
             <FormControlLabel
               key={value}
               value={value}
-              control={<Radio data-testid={testId} />}
+              // NOTE: The radio has padding of its own that would put it below the first line of the label
+              control={<Radio data-testid={testId} sx={{ pt: 0 }} />}
               label={label}
-              // NOTE: Keeps the radio beside the first line of an answer that wraps onto several lines
-              sx={{ alignItems: 'flex-start', '& .MuiRadio-root': { pt: '0.25rem' } }}
+              // NOTE: Lines the radio up with the first line of an answer that wraps onto several lines, instead
+              // of centering it on the whole label
+              sx={{ alignItems: 'flex-start' }}
             />
           ))}
         </RadioGroup>
