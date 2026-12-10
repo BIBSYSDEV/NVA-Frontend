@@ -19,6 +19,16 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
   const answerLabelId = useId();
   const [answer, setAnswer] = useState(savedAnswer);
 
+  const answerOptions = [
+    { value: ClinicalTrialReportable.No, label: t('common.no'), testId: dataTestId.kbsActionPanel.notReportableRadio },
+    {
+      value: ClinicalTrialReportable.Postponed,
+      label: t('kbs_postponed_answer'),
+      testId: dataTestId.kbsActionPanel.postponedRadio,
+    },
+    { value: ClinicalTrialReportable.Yes, label: t('common.yes'), testId: dataTestId.kbsActionPanel.reportableRadio },
+  ];
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <FormControl component="fieldset" disabled={isSaving}>
@@ -28,17 +38,22 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
         <RadioGroup
           aria-labelledby={answerLabelId}
           value={answer ?? ''}
-          onChange={(event) => setAnswer(event.target.value as ClinicalTrialReportable)}>
-          <FormControlLabel
-            value={ClinicalTrialReportable.No}
-            control={<Radio data-testid={dataTestId.kbsActionPanel.notReportableRadio} />}
-            label={t('common.no')}
-          />
-          <FormControlLabel
-            value={ClinicalTrialReportable.Yes}
-            control={<Radio data-testid={dataTestId.kbsActionPanel.reportableRadio} />}
-            label={t('common.yes')}
-          />
+          onChange={(event) => {
+            const selectedOption = answerOptions.find(({ value }) => value === event.target.value);
+            if (selectedOption) {
+              setAnswer(selectedOption.value);
+            }
+          }}>
+          {answerOptions.map(({ value, label, testId }) => (
+            <FormControlLabel
+              key={value}
+              value={value}
+              control={<Radio data-testid={testId} />}
+              label={label}
+              // NOTE: Keeps the radio beside the first line of an answer that wraps onto several lines
+              sx={{ alignItems: 'flex-start', '& .MuiRadio-root': { pt: '0.25rem' } }}
+            />
+          ))}
         </RadioGroup>
       </FormControl>
 
