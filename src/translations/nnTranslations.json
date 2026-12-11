@@ -8,6 +8,7 @@
   "add_file": "Legg til fil",
   "add_project": "Legg til prosjekt",
   "approval": "Godkjenning",
+  "approval_of_rek_project_cannot_be_changed": "",
   "approved": "Godkjend",
   "authorization": {
     "about_terms": "Bruksvilkår og personvernerklæring for Nasjonalt vitenarkiv",
@@ -549,6 +550,7 @@
       "disabled_description": "$t(editor.vocabulary_status.Disabled): Er ikkje tilgjengeleg"
     }
   },
+  "eea": "",
   "export_dataset_for_nvi_report": "Eksporter datagrunnlag for NVI-rapport",
   "export_dataset_for_nvi_report_description": "<p>Fila inneheld NVI-kandidatar som er godkjente eller framleis under kontroll.</p><p>Kandidatar som er avviste av ein eller fleire institusjonar, er ikkje med i oversikta.</p>",
   "export_limit_reached": "Berre dei første {{limit}} resultata vart eksporterte. Avgrens søket for å eksportere dei resterande resultata.",
@@ -773,10 +775,12 @@
   "institutions_service_support": "Institusjonane si brukarstøtte",
   "internal_file_info_description": "Vel «Open fil» for forskingsresultat som skal gjerast ope tilgjengelege. Hugs å velje korrekt lisens. Kurator kan bistå deg med dette. Vel «Intern fil» for dokument som berre skal delast med kurator, til dømes forfattaravtalar og liknande.",
   "kbs": "",
+  "kbs_postponed_answer": "",
   "kbs_requirement_question": "",
   "keep_all_contributors": "Behald bidragsytarar frå både {{sourceType}} og publisert resultat",
   "keep_contributors_from_published_result": "Behald berre bidragsytarar frå publisert resultat",
   "keep_contributors_from_source_result": "Behald berre bidragsytarar frå {{sourceType}}",
+  "last_updated": "",
   "licenses": {
     "additional_info": {
       "cc0": "<p>Sjå <link1>Åndsverksloven</link1> §3, §8, §11 og §14</p>"
@@ -1136,6 +1140,8 @@
     "roles": {
       "app_admin": "Systemadministrator",
       "app_admin_description": "Registrerer nye institusjonar i tenesta og tildeler rolla Administrator.",
+      "clinical_trial_admin": "",
+      "clinical_trial_admin_description": "",
       "creator": "Registrator",
       "creator_description": "Kan registrere publikasjonar og andre ressursar.",
       "curator": "Kurator",
@@ -1166,6 +1172,7 @@
   "no_search_results_found_with_search": "<span><icon /><heading>Ingen treff</heading></span><p>Vi fann dessverre ikkje noko som passar med søket ditt.</p>",
   "no_search_results_list_default": "<p>Tips til søk:</p><ul><li>Fjern ei eller fleire avgrensningar i søket</li><li>Sjekk at søkeordet er skrevet korrekt</li><li>Prøv ei anna skriveform av søkeordet</li><li>Prøv med eit synonym</li><li>Overset søkeordet til bokmål. nynorsk eller engelsk</li></ul>",
   "no_search_results_list_person": "<p>Tips til søk:</p><ul><li>Fjern ei eller fleire avgrensningar i søket</li><li>Sjekk at namnet er skrevet korrekt</li><li>Prøv ein annan skrivemåte</li><li>Prøv med eller utan mellomnamn</li></ul>",
+  "norway": "",
   "number_of_candidates": "Talet på kandidatar",
   "nvi_admin_publication_points_numbers": "<p><b>{{approvals}} resultat</b> er godkjente av alle, og dei gir <b>{{publication_points}} publiseringspoeng.</b><link></p>",
   "nvi_admin_reporting_status_numbers": "<p><b>{{num_results}} resultat</b> er kandidatar for rapportering. Det er <b>{{percentage}}%</b> av talet på resultat rapportert i {{previous_year}}.</p>",
@@ -1185,6 +1192,7 @@
   "nvi_year": "NVI-år",
   "only_academic_chapter_category_available": "Berre Vitskapleg kapittel er tilgjengeleg for denne lista",
   "only_book_and_report_categories_available": "Berre Vitskapleg kapittel er tilgjengeleg for denne lista",
+  "only_project_manager_can_change_approval": "",
   "overview_over_administrators": "Oversyn over administratorar",
   "overwrite": "Overskriv",
   "owner_institution": "Eigarinstitusjon",
@@ -1312,6 +1320,7 @@
   "publication_points_description": "Tabellen viser kandidatar ved kvar institusjon som er godkjende per no, og kva som manglar godkjenning frå samarbeidande institusjonar.",
   "publication_points_description_more": "Kandidatane er lagde på den eller dei einingane der dei er registrerte. Ein kandidat kan vere registrert på fleire einingar. Kandidatar i eventuell tvist vises ikkje.",
   "published_result": "Publisert resultat",
+  "recruitment_period": "",
   "reference": "Referanse",
   "reference_format": "Referanseformat",
   "reference_format_bibtex": "BibTeX",
@@ -2076,6 +2085,7 @@
     "year_published": "Publiseringsår"
   },
   "rejected": "Avvist",
+  "related_approval": "",
   "reporting_period_text": "<p>Start- og sluttdato styrer når perioden blir opna og lukka.</p><p>Når sluttdato er passert, blir perioden lukka, og NVI-kuratorar kan ikkje lenger kontrollere kandidatar.</p><p>Endre sluttdato for å opne perioden på nytt. Når sluttdato er passert, kan perioden rapporterast.</p>",
   "reporting_status": "Rapporteringsstatus",
   "reporting_status_description": "<p>Tabellen viser talet på kandidatar for din institusjon og behandlingsstatus på desse.</p><p>Kandidatane er lagde på den eller dei einingane der dei er registrerte. Ein kandidat kan vere registrert på fleire einingar. Kandidatar i eventuell tvist vises ikkje.</p>",
@@ -2160,6 +2170,7 @@
     "year_from": "Fra år",
     "year_to": "Til år"
   },
+  "search_for_approval_title_or_id": "",
   "search_in_national_research_publication": "Søk i over 2 millionar publikasjonar frå forskarar ved universitet, høgskular og forskingsinstitusjonar over heile landet.",
   "sector": "Sektor",
   "select_curator": "Vel kurator",
@@ -2189,9 +2200,13 @@
   "sort_by_sector_desc": "Sektor (A–Å)",
   "sort_by_total_number_asc": "Totalt tal (stigande)",
   "sort_by_total_number_desc": "Totalt tal (fallande)",
+  "sponsor": "",
   "start_merging": "Start samanslåing",
+  "start_with_approval": "",
+  "start_with_approval_description": "",
   "status_for_period": "Status for periode",
   "status_on_nvi_period": "Status på NVI-periode",
+  "study_period": "",
   "tasks": {
     "correction_list": "Retteliste",
     "dialogue": {
