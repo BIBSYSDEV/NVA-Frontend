@@ -7,7 +7,7 @@ import { ProjectFieldName, SaveCristinProject } from '../../../../../types/proje
 import { toLinkedApproval } from '../../../../../utils/approval-helpers';
 import { dataTestId } from '../../../../../utils/dataTestIds';
 
-export const NewProjectApprovalSearch = () => {
+export const LinkedApprovalSearch = () => {
   const { t } = useTranslation();
   const { values, setFieldValue } = useFormikContext<SaveCristinProject>();
   const linkedApprovalId = values.linkedApprovals?.[0]?.id;

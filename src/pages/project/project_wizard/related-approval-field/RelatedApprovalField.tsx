@@ -3,28 +3,36 @@ import { useFormikContext } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { ProjectApprovalList } from '../../../../components/project-approval-list/ProjectApprovalList';
 import { CristinProject, SaveCristinProject } from '../../../../types/project.types';
+import { useLoggedInUser } from '../../../../utils/hooks/useLoggedInUser';
 import { FormBox } from '../styles';
-import { NewProjectApprovalSearch } from './_components/NewProjectApprovalSearch';
+import { LinkedApprovalSearch } from './_components/LinkedApprovalSearch';
+import { getLinkedApprovalAccess, LinkedApprovalAccess } from './_utils/related-approval-helpers';
 
-// NOTE: Approvals can for now only be linked when the project is created, so they are read-only when editing a project
 export const RelatedApprovalField = () => {
   const { t } = useTranslation();
-  const { values } = useFormikContext<SaveCristinProject | CristinProject>();
-  const isNewProject = !('id' in values);
+  const user = useLoggedInUser();
+  const { values, initialValues } = useFormikContext<SaveCristinProject | CristinProject>();
+  const savedProject = 'id' in initialValues ? initialValues : undefined;
   const linkedApprovals = values.linkedApprovals ?? [];
+  const linkedApprovalAccess = getLinkedApprovalAccess(user, savedProject);
+  const canChangeApproval = linkedApprovalAccess === LinkedApprovalAccess.CanChange;
 
-  if (!isNewProject && linkedApprovals.length === 0) {
+  if (!canChangeApproval && linkedApprovals.length === 0) {
     return null;
   }
 
   return (
     <FormBox>
       <Typography variant="h2">{t('related_approval')}</Typography>
-      {isNewProject ? (
-        <NewProjectApprovalSearch />
+      {canChangeApproval ? (
+        <LinkedApprovalSearch />
       ) : (
         <>
-          <Typography>{t('approvals_cannot_be_changed')}</Typography>
+          <Typography>
+            {linkedApprovalAccess === LinkedApprovalAccess.LockedForRekProject
+              ? t('approval_of_rek_project_cannot_be_changed')
+              : t('only_project_manager_can_change_approval')}
+          </Typography>
           <ProjectApprovalList linkedApprovals={linkedApprovals} />
         </>
       )}
