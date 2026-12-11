@@ -7,6 +7,7 @@ import {
   emptyProject,
   ProjectContributor,
   ProjectContributorIdentity,
+  SaveCristinProject,
 } from '../../../types/project.types';
 
 export const makeProjectContributorIdentity = (
@@ -21,6 +22,12 @@ export const makeProjectContributorIdentity = (
 export const makeProjectContributor = (overrides: Partial<ProjectContributor> = {}): ProjectContributor => ({
   identity: makeProjectContributorIdentity(),
   roles: [{ type: 'ProjectManager', affiliation: undefined }],
+  ...overrides,
+});
+
+/** Builds a project that is being created, which is `emptyProject` without the fields a saved project has */
+export const makeNewProject = (overrides: Partial<SaveCristinProject> = {}): SaveCristinProject => ({
+  ...structuredClone(emptyProject),
   ...overrides,
 });
 

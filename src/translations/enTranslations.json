@@ -8,6 +8,7 @@
   "add_file": "Add file",
   "add_project": "Add project",
   "approval": "Approval",
+  "approval_of_rek_project_cannot_be_changed": "",
   "approved": "Approved",
   "authorization": {
     "about_terms": "Terms of Use and Privacy Policy for the Norwegian Research Information Repository",
@@ -549,6 +550,7 @@
       "disabled_description": "$t(editor.vocabulary_status.Disabled): Not available"
     }
   },
+  "eea": "",
   "export_dataset_for_nvi_report": "Export data for NVI report",
   "export_dataset_for_nvi_report_description": "<p>The file contains NVI candidates that are approved or still under review.</p><p>Candidates rejected by one or more institutions are not included in this overview.</p>",
   "export_limit_reached": "Only the first {{limit}} results were exported. Narrow your search to export the remaining results.",
@@ -773,10 +775,12 @@
   "institutions_service_support": "Institutions' user support",
   "internal_file_info_description": "Select \"Open file\" for research results that are to be made openly available. Remember to select the correct licence. The curator can assist you with this. Select \"Internal file\" for documents that are only to be shared with the curator, for example author agreements and similar.",
   "kbs": "",
+  "kbs_postponed_answer": "",
   "kbs_requirement_question": "",
   "keep_all_contributors": "Keep contributors from both {{sourceType}} and published result",
   "keep_contributors_from_published_result": "Keep only contributors from published result",
   "keep_contributors_from_source_result": "Keep only contributors from {{sourceType}}",
+  "last_updated": "",
   "licenses": {
     "additional_info": {
       "cc0": "<p>See the <link1>Copyright Act</link1> §§3, 8, 11, and 14</p>"
@@ -1136,6 +1140,8 @@
     "roles": {
       "app_admin": "System administrator",
       "app_admin_description": "Registers new institutions in the service and assigns the Administrator role.",
+      "clinical_trial_admin": "",
+      "clinical_trial_admin_description": "",
       "creator": "Registrar",
       "creator_description": "Can register publications and other resources.",
       "curator": "Curator",
@@ -1166,6 +1172,7 @@
   "no_search_results_found_with_search": "<span><icon /><heading>No results</heading></span><p>Unfortunately, we couldn't find anything that matches your search.</p>",
   "no_search_results_list_default": "<p>Suggestions for search:</p><ul><li>Remove one or more limitations in the search</li><li>Check that your search words are spelled correctly</li><li>Try a different spelling</li><li>Try a synonym</li><li>Translate the search word to Norwegian Bokmål (NB), Norwegian Nynorsk (NN), or English</li></ul>",
   "no_search_results_list_person": "<p>Suggestions for search:</p><ul><li>Remove one or more limitations in the search</li><li>Check that the name is spelled correctly</li><li>Try a different spelling</li><li>Try with or without the middle name</li></ul>",
+  "norway": "",
   "number_of_candidates": "Number of candidates",
   "nvi_admin_publication_points_numbers": "<p><b>{{approvals}} results</b> are approved by all, and give <b>{{publication_points}} publication points.</b><link></p>",
   "nvi_admin_reporting_status_numbers": "<p><b>{{num_results}} results</b> are candidates for reporting. This is <b>{{percentage}}%</b> of the number of results reported in {{previous_year}}.</p>",
@@ -1185,6 +1192,7 @@
   "nvi_year": "NVI year",
   "only_academic_chapter_category_available": "Only Academic chapter is available for this list",
   "only_book_and_report_categories_available": "Only Academic chapter is available for this list",
+  "only_project_manager_can_change_approval": "",
   "overview_over_administrators": "Overview of administrators",
   "overwrite": "Overwrite",
   "owner_institution": "Owner institution",
@@ -1312,6 +1320,7 @@
   "publication_points_description": "The table shows candidates at each institution that are approved as of now, and which ones are missing approval from collaborating institutions.",
   "publication_points_description_more": "Candidates are assigned to the unit or units where they are registered. A candidate can be registered at several units. Candidates in any dispute are not shown.",
   "published_result": "Published result",
+  "recruitment_period": "",
   "reference": "Reference",
   "reference_format": "Reference format",
   "reference_format_bibtex": "BibTeX",
@@ -2076,6 +2085,7 @@
     "year_published": "Publication year"
   },
   "rejected": "Rejected",
+  "related_approval": "",
   "reporting_period_text": "<p>The start and end dates control when the period opens and closes.</p><p>Once the end date has passed, the period closes, and NVI curators can no longer check candidates.</p><p>Change the end date to reopen the period. Once the end date has passed, the period can be reported.</p>",
   "reporting_status": "Reporting status",
   "reporting_status_description": "<p>The table shows the number of candidates for your institution and their processing status.</p><p>Candidates are assigned to the unit or units where they are registered. A candidate can be registered at several units. Candidates in any dispute are not shown.</p>",
@@ -2160,6 +2170,7 @@
     "year_from": "From year",
     "year_to": "To year"
   },
+  "search_for_approval_title_or_id": "",
   "search_in_national_research_publication": "Search over 2 million publications from researchers at universities, university colleges, and research institutions across the country.",
   "sector": "Sector",
   "select_curator": "Select curator",
@@ -2189,9 +2200,13 @@
   "sort_by_sector_desc": "Sector (A–Z)",
   "sort_by_total_number_asc": "Total number (ascending)",
   "sort_by_total_number_desc": "Total number (descending)",
+  "sponsor": "",
   "start_merging": "Start merging",
+  "start_with_approval": "",
+  "start_with_approval_description": "",
   "status_for_period": "Period status",
   "status_on_nvi_period": "NVI period status",
+  "study_period": "",
   "tasks": {
     "correction_list": "Correction list",
     "dialogue": {

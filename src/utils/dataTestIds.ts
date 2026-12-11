@@ -347,6 +347,7 @@ export const dataTestId = {
   kbsActionPanel: {
     accordion: 'kbs-accordion',
     notReportableRadio: 'kbs-not-reportable-radio',
+    postponedRadio: 'kbs-postponed-radio',
     reportableRadio: 'kbs-reportable-radio',
     saveButton: 'kbs-save-button',
   },

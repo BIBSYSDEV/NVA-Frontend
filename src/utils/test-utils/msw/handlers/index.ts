@@ -1,4 +1,5 @@
 import { RequestHandler } from 'msw';
+import { approvalHandlers } from './approval';
 import { customerInstitutionHandlers } from './customer-institution';
 import { organizationHandlers } from './organization';
 import { publicationChannelHandlers } from './publication-channel';
@@ -23,4 +24,5 @@ export const handlers: RequestHandler[] = [
   ...userHandlers,
   ...customerInstitutionHandlers,
   ...publicationChannelHandlers,
+  ...approvalHandlers,
 ];
