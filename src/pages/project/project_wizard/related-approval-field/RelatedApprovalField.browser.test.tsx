@@ -10,13 +10,14 @@ import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import userReducer from '../../../../redux/userSlice';
 import i18n from '../../../../translations/i18n';
-import { CristinProject, emptyProject, ProjectFieldName, SaveCristinProject } from '../../../../types/project.types';
+import { CristinProject, ProjectFieldName, SaveCristinProject } from '../../../../types/project.types';
 import { Approval } from '../../../../types/approval.types';
 import { RoleName, User } from '../../../../types/user.types';
 import { toLinkedApproval } from '../../../../utils/approval-helpers';
 import { dataTestId } from '../../../../utils/dataTestIds';
 import { getIdentifierFromId } from '../../../../utils/general-helpers';
 import {
+  makeNewProject,
   makeProject,
   makeProjectContributor,
   makeProjectContributorIdentity,
@@ -95,7 +96,7 @@ const renderField = async (project: SaveCristinProject | CristinProject, user: U
 
 describe('RelatedApprovalField', () => {
   test('Shows the search when the project is being created', async () => {
-    await renderField(emptyProject, editor);
+    await renderField(makeNewProject(), editor);
 
     await expect.element(getSearchField()).toBeVisible();
   });

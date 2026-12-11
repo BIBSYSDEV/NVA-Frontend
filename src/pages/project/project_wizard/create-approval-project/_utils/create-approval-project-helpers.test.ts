@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { emptyProject } from '../../../../../types/project.types';
 import { makeApproval } from '../../../../../utils/test-utils/factories/approval';
+import { makeNewProject } from '../../../../../utils/test-utils/factories/project';
 import { makeOrganization } from '../../../../../utils/test-utils/factories/organization';
 import { makeUser } from '../../../../../utils/test-utils/factories/user';
 import { apiBaseUrl } from '../../../../../utils/test-utils/msw/urls';
@@ -25,7 +25,7 @@ const approval = makeApproval({
 
 describe('createProjectFromApproval()', () => {
   test('Uses the approval title, attaches the approval and adds the user as project manager', () => {
-    const project = createProjectFromApproval(emptyProject, approval, user, institution);
+    const project = createProjectFromApproval(makeNewProject(), approval, user, institution);
 
     expect(project.title).toBe('A study of diabetes');
     expect(project.coordinatingInstitution).toEqual(institution);
@@ -44,14 +44,14 @@ describe('createProjectFromApproval()', () => {
   });
 
   test('Leaves the affiliation of the project manager empty when the institution has no id', () => {
-    const project = createProjectFromApproval(emptyProject, approval, user, makeOrganization());
+    const project = createProjectFromApproval(makeNewProject(), approval, user, makeOrganization());
 
     expect(project.contributors[0].roles).toEqual([{ type: 'ProjectManager', affiliation: undefined }]);
   });
 
   test('Links to approvals from any source', () => {
     const unknownSourceApproval = makeApproval({ identifiers: [{ type: 'Identifier', name: 'Unknown', value: '1' }] });
-    const project = createProjectFromApproval(emptyProject, unknownSourceApproval, user, institution);
+    const project = createProjectFromApproval(makeNewProject(), unknownSourceApproval, user, institution);
 
     expect(project.linkedApprovals).toEqual([{ type: 'Approval', id: unknownSourceApproval.id }]);
   });
@@ -60,8 +60,8 @@ describe('createProjectFromApproval()', () => {
     ['there is no user', null],
     ['the user has no Cristin id', makeUser({ ...user, cristinId: undefined })],
   ])('Keeps the existing contributors when %s', (_, projectUser) => {
-    const project = createProjectFromApproval(emptyProject, approval, projectUser, institution);
+    const project = createProjectFromApproval(makeNewProject(), approval, projectUser, institution);
 
-    expect(project.contributors).toEqual(emptyProject.contributors);
+    expect(project.contributors).toEqual(makeNewProject().contributors);
   });
 });
