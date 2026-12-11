@@ -5,6 +5,7 @@ import {
   makeProjectContributorIdentity,
 } from '../../../../../utils/test-utils/factories/project';
 import { makeUser } from '../../../../../utils/test-utils/factories/user';
+import { RoleName } from '../../../../../types/user.types';
 import { apiBaseUrl } from '../../../../../utils/test-utils/msw/urls';
 import { getLinkedApprovalAccess, LinkedApprovalAccess } from './related-approval-helpers';
 
@@ -25,7 +26,11 @@ describe('getLinkedApprovalAccess()', () => {
   });
 
   test('Does not let other users change the approval, not even editors', () => {
-    const editor = makeUser({ cristinId: `${apiBaseUrl}/cristin/person/2`, isEditor: true });
+    const editor = makeUser({
+      cristinId: `${apiBaseUrl}/cristin/person/2`,
+      customerId: `${apiBaseUrl}/customer/1`,
+      roles: [RoleName.Editor],
+    });
 
     expect(getLinkedApprovalAccess(editor, project)).toBe(LinkedApprovalAccess.LockedForNonProjectManager);
   });

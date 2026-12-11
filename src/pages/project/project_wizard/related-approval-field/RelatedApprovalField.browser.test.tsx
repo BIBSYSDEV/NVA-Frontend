@@ -12,7 +12,7 @@ import userReducer from '../../../../redux/userSlice';
 import i18n from '../../../../translations/i18n';
 import { CristinProject, emptyProject, ProjectFieldName, SaveCristinProject } from '../../../../types/project.types';
 import { Approval } from '../../../../types/approval.types';
-import { User } from '../../../../types/user.types';
+import { RoleName, User } from '../../../../types/user.types';
 import { toLinkedApproval } from '../../../../utils/approval-helpers';
 import { dataTestId } from '../../../../utils/dataTestIds';
 import { getIdentifierFromId } from '../../../../utils/general-helpers';
@@ -32,7 +32,8 @@ const otherApproval = makeSearchedApproval('a-42');
 
 const projectManagerId = `${apiBaseUrl}/cristin/person/1`;
 const projectManager = makeUser({ cristinId: projectManagerId });
-const otherUser = makeUser({ cristinId: `${apiBaseUrl}/cristin/person/2`, isEditor: true });
+const customerId = `${apiBaseUrl}/customer/1`;
+const editor = makeUser({ cristinId: `${apiBaseUrl}/cristin/person/2`, customerId, roles: [RoleName.Editor] });
 
 const projectManagedBy = (cristinId: string) => [
   makeProjectContributor({ identity: makeProjectContributorIdentity({ id: cristinId }) }),
@@ -94,7 +95,7 @@ const renderField = async (project: SaveCristinProject | CristinProject, user: U
 
 describe('RelatedApprovalField', () => {
   test('Shows the search when the project is being created', async () => {
-    await renderField(emptyProject, otherUser);
+    await renderField(emptyProject, editor);
 
     await expect.element(getSearchField()).toBeVisible();
   });
@@ -107,7 +108,7 @@ describe('RelatedApprovalField', () => {
   });
 
   test('Shows the linked approval read-only to other users', async () => {
-    await renderField(savedProject, otherUser);
+    await renderField(savedProject, editor);
 
     await expect.element(page.getByText(i18n.t('only_project_manager_can_change_approval'))).toBeVisible();
     await expect.element(getApprovalLink()).toHaveTextContent(linkedApproval.title);
@@ -123,7 +124,7 @@ describe('RelatedApprovalField', () => {
   });
 
   test('Hides the field when the user cannot change the approval and no approval is linked', async () => {
-    await renderField(makeProject({ ...savedProject, linkedApprovals: [] }), otherUser);
+    await renderField(makeProject({ ...savedProject, linkedApprovals: [] }), editor);
 
     await expect.element(getHeading()).not.toBeInTheDocument();
   });
@@ -159,7 +160,7 @@ describe('RelatedApprovalField', () => {
   });
 
   test('Decides from the saved project, so becoming project manager in the form does not unlock the approval', async () => {
-    await renderField(savedProject, otherUser, <MakeProjectManagerInForm cristinId={otherUser.cristinId ?? ''} />);
+    await renderField(savedProject, editor, <MakeProjectManagerInForm cristinId={editor.cristinId ?? ''} />);
 
     await expect.element(page.getByText(i18n.t('only_project_manager_can_change_approval'))).toBeVisible();
     await expect.element(getSearchField()).not.toBeInTheDocument();
