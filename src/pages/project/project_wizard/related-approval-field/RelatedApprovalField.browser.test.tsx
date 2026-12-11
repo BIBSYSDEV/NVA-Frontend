@@ -8,23 +8,27 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { ApprovalApiPath } from '../../../../api/apiPaths';
 import userReducer from '../../../../redux/userSlice';
 import i18n from '../../../../translations/i18n';
 import { CristinProject, emptyProject, ProjectFieldName, SaveCristinProject } from '../../../../types/project.types';
+import { Approval } from '../../../../types/approval.types';
 import { User } from '../../../../types/user.types';
+import { toLinkedApproval } from '../../../../utils/approval-helpers';
 import { dataTestId } from '../../../../utils/dataTestIds';
+import { getIdentifierFromId } from '../../../../utils/general-helpers';
 import {
   makeProject,
   makeProjectContributor,
   makeProjectContributorIdentity,
 } from '../../../../utils/test-utils/factories/project';
 import { makeUser } from '../../../../utils/test-utils/factories/user';
+import { makeSearchedApproval } from '../../../../utils/test-utils/msw/handlers/approval';
 import { apiBaseUrl } from '../../../../utils/test-utils/msw/urls';
 import { RelatedApprovalField } from './RelatedApprovalField';
 
 const linkedApprovalIdentifier = 'a-17';
-const linkedApprovals = [{ type: 'Approval' as const, id: `${apiBaseUrl}${ApprovalApiPath.Approval}/a-17` }];
+const linkedApproval = makeSearchedApproval(linkedApprovalIdentifier);
+const otherApproval = makeSearchedApproval('a-42');
 
 const projectManagerId = `${apiBaseUrl}/cristin/person/1`;
 const projectManager = makeUser({ cristinId: projectManagerId });
@@ -37,7 +41,7 @@ const projectManagedBy = (cristinId: string) => [
 const savedProject = makeProject({
   id: `${apiBaseUrl}/cristin/project/1`,
   contributors: projectManagedBy(projectManagerId),
-  linkedApprovals,
+  linkedApprovals: [toLinkedApproval(linkedApproval)],
 });
 
 const getSearchField = () => page.getByTestId(dataTestId.projectForm.relatedApprovalSearchField);
@@ -55,13 +59,13 @@ const MakeProjectManagerInForm = ({ cristinId }: { cristinId: string }) => {
   return null;
 };
 
-const getLinkedApprovalId = (identifier: string) => `${apiBaseUrl}${ApprovalApiPath.Approval}/${identifier}`;
-
-/** Searches for the approval with the given identifier and picks it, which the approval search handler answers */
-const pickApproval = async (identifier: string) => {
-  await page.getByRole('combobox').fill(identifier);
-  await page.getByRole('option', { name: `Approval ${identifier}` }).click();
+/** Searches for the approval by its identifier and picks it */
+const pickApproval = async (approval: Approval) => {
+  await page.getByRole('combobox').fill(getIdentifierFromId(approval.id));
+  await page.getByRole('option', { name: approval.title }).click();
 };
+
+// TODO: Use the shared render setup from the page-test harness (#8948) when it is merged
 
 const renderField = async (project: SaveCristinProject | CristinProject, user: User | null, formChange?: ReactNode) => {
   const formRef = createRef<FormikProps<SaveCristinProject | CristinProject>>();
@@ -99,14 +103,14 @@ describe('RelatedApprovalField', () => {
     await renderField(savedProject, projectManager);
 
     await expect.element(getSearchField()).toBeVisible();
-    await expect.element(page.getByRole('combobox')).toHaveValue(`Approval ${linkedApprovalIdentifier}`);
+    await expect.element(page.getByRole('combobox')).toHaveValue(linkedApproval.title);
   });
 
   test('Shows the linked approval read-only to other users', async () => {
     await renderField(savedProject, otherUser);
 
     await expect.element(page.getByText(i18n.t('only_project_manager_can_change_approval'))).toBeVisible();
-    await expect.element(getApprovalLink()).toHaveTextContent(`Approval ${linkedApprovalIdentifier}`);
+    await expect.element(getApprovalLink()).toHaveTextContent(linkedApproval.title);
     await expect.element(getSearchField()).not.toBeInTheDocument();
   });
 
@@ -130,23 +134,23 @@ describe('RelatedApprovalField', () => {
       projectManager
     );
 
-    await pickApproval('a-42');
+    await pickApproval(otherApproval);
 
-    await expect.poll(getLinkedApprovals).toEqual([{ type: 'Approval', id: getLinkedApprovalId('a-42') }]);
+    await expect.poll(getLinkedApprovals).toEqual([toLinkedApproval(otherApproval)]);
   });
 
   test('Lets the project manager replace the approval', async () => {
     const { getLinkedApprovals } = await renderField(savedProject, projectManager);
-    await expect.element(page.getByRole('combobox')).toHaveValue(`Approval ${linkedApprovalIdentifier}`);
+    await expect.element(page.getByRole('combobox')).toHaveValue(linkedApproval.title);
 
-    await pickApproval('a-42');
+    await pickApproval(otherApproval);
 
-    await expect.poll(getLinkedApprovals).toEqual([{ type: 'Approval', id: getLinkedApprovalId('a-42') }]);
+    await expect.poll(getLinkedApprovals).toEqual([toLinkedApproval(otherApproval)]);
   });
 
   test('Lets the project manager remove the approval', async () => {
     const { getLinkedApprovals } = await renderField(savedProject, projectManager);
-    await expect.element(page.getByRole('combobox')).toHaveValue(`Approval ${linkedApprovalIdentifier}`);
+    await expect.element(page.getByRole('combobox')).toHaveValue(linkedApproval.title);
 
     await page.getByRole('combobox').click();
     await page.getByRole('button', { name: 'Clear' }).click();
