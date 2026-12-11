@@ -775,7 +775,7 @@
   "institutions_service_support": "Institusjonenes brukerstøtte",
   "internal_file_info_description": "Velg “Åpen fil” for forskningsresultater som skal gjøres åpent tilgjengelige. Husk å velge korrekt lisens. Kurator kan bistå deg med dette. Velg “Intern fil” for dokumenter som kun skal deles med kurator, for eksempel forfatteravtaler og lignende.",
   "kbs": "KBS",
-  "kbs_postponed_answer": "Ja, men inklusjoner hos institusjoner starter ikke i år",
+  "kbs_postponed_answer": "Ja, men ingen inklusjoner denne perioden",
   "kbs_requirement_question": "Prosjektet oppfyller kravet til KBS-rapportering?",
   "keep_all_contributors": "Behold bidragsytere fra både {{sourceType}} og publisert resultat",
   "keep_contributors_from_published_result": "Behold kun bidragsytere fra publisert resultat",
