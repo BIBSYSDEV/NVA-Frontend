@@ -17,7 +17,7 @@ export const KbsAssessmentFormSkeleton = () => {
         <Skeleton />
         <Skeleton width="60%" />
       </Box>
-      <Skeleton variant="rounded" height="5rem" />
+      <Skeleton variant="rounded" height="9rem" />
       <Skeleton variant="rounded" width="6rem" height="2.25rem" sx={{ alignSelf: 'center' }} />
     </Box>
   );
