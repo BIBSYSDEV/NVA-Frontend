@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Formik, useFormikContext } from 'formik';
-import { ReactNode, useEffect } from 'react';
+import { Formik, FormikProps, useFormikContext } from 'formik';
+import { createRef, ReactNode, useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { Provider as ReduxProvider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
@@ -55,16 +55,25 @@ const MakeProjectManagerInForm = ({ cristinId }: { cristinId: string }) => {
   return null;
 };
 
-const renderField = (project: SaveCristinProject | CristinProject, user: User | null, formChange?: ReactNode) => {
+const getLinkedApprovalId = (identifier: string) => `${apiBaseUrl}${ApprovalApiPath.Approval}/${identifier}`;
+
+/** Searches for the approval with the given identifier and picks it, which the approval search handler answers */
+const pickApproval = async (identifier: string) => {
+  await page.getByRole('combobox').fill(identifier);
+  await page.getByRole('option', { name: `Approval ${identifier}` }).click();
+};
+
+const renderField = async (project: SaveCristinProject | CristinProject, user: User | null, formChange?: ReactNode) => {
+  const formRef = createRef<FormikProps<SaveCristinProject | CristinProject>>();
   const store = configureStore({ reducer: { user: userReducer }, preloadedState: { user } });
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
-  return render(
+  await render(
     <I18nextProvider i18n={i18n}>
       <ReduxProvider store={store}>
         <QueryClientProvider client={queryClient}>
           <MemoryRouter>
-            <Formik initialValues={project} onSubmit={() => {}}>
+            <Formik innerRef={formRef} initialValues={project} onSubmit={() => {}}>
               <>
                 {formChange}
                 <RelatedApprovalField />
@@ -75,6 +84,8 @@ const renderField = (project: SaveCristinProject | CristinProject, user: User | 
       </ReduxProvider>
     </I18nextProvider>
   );
+
+  return { getLinkedApprovals: () => formRef.current?.values.linkedApprovals };
 };
 
 describe('RelatedApprovalField', () => {
@@ -111,6 +122,36 @@ describe('RelatedApprovalField', () => {
     await renderField(makeProject({ ...savedProject, linkedApprovals: [] }), otherUser);
 
     await expect.element(getHeading()).not.toBeInTheDocument();
+  });
+
+  test('Lets the project manager add an approval', async () => {
+    const { getLinkedApprovals } = await renderField(
+      makeProject({ ...savedProject, linkedApprovals: [] }),
+      projectManager
+    );
+
+    await pickApproval('a-42');
+
+    await expect.poll(getLinkedApprovals).toEqual([{ type: 'Approval', id: getLinkedApprovalId('a-42') }]);
+  });
+
+  test('Lets the project manager replace the approval', async () => {
+    const { getLinkedApprovals } = await renderField(savedProject, projectManager);
+    await expect.element(page.getByRole('combobox')).toHaveValue(`Approval ${linkedApprovalIdentifier}`);
+
+    await pickApproval('a-42');
+
+    await expect.poll(getLinkedApprovals).toEqual([{ type: 'Approval', id: getLinkedApprovalId('a-42') }]);
+  });
+
+  test('Lets the project manager remove the approval', async () => {
+    const { getLinkedApprovals } = await renderField(savedProject, projectManager);
+    await expect.element(page.getByRole('combobox')).toHaveValue(`Approval ${linkedApprovalIdentifier}`);
+
+    await page.getByRole('combobox').click();
+    await page.getByRole('button', { name: 'Clear' }).click();
+
+    await expect.poll(getLinkedApprovals).toEqual([]);
   });
 
   test('Decides from the saved project, so becoming project manager in the form does not unlock the approval', async () => {
