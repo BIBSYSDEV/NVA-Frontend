@@ -17,6 +17,7 @@ export enum FileApiPath {
 }
 
 export enum CristinApiPath {
+  ClinicalTrialPeriod = '/cristin/clinical-trial/period',
   FundingSources = '/cristin/funding-sources',
   Keyword = '/cristin/keyword',
   Organization = '/cristin/organization',

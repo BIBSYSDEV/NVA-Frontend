@@ -569,6 +569,7 @@
       "an_error_occurred": "En feil oppstod",
       "approve_doi_request": "Kunne ikke godkjenne DOI-forespørsel",
       "clinical_trial_changed": "KBS-vurderingen ble lagret av noen andre i mellomtiden. Visningen er oppdatert med det nyeste svaret",
+      "clinical_trial_report_changed": "Pasienttallene ble lagret av noen andre i mellomtiden. Visningen er oppdatert med de nyeste tallene",
       "copy_reference": "Kunne ikke kopiere referanse",
       "create_customer": "Kunne ikke opprette institusjon",
       "create_doi_request": "Kunne ikke opprette DOI-forespørsel",
@@ -594,6 +595,8 @@
       "get_affiliation_name": "Kunne ikke hente navn på tilknytning for {{unitUri}}",
       "get_channel_claim": "Kunne ikke hente kanaleierskap",
       "get_clinical_trial": "Kunne ikke hente KBS-vurdering",
+      "get_clinical_trial_periods": "Kunne ikke hente KBS-perioder",
+      "get_clinical_trial_report": "Kunne ikke hente pasienttall",
       "get_curators_for_institution": "Kunne ikke hente kuratorer",
       "get_customer": "Kunne ikke hente kundeinstitusjon",
       "get_customers": "Kunne ikke hente kundeinstitusjoner",
@@ -653,6 +656,7 @@
       "storing_orcid_credentials": "Kunne ikke lagre orcid-data",
       "ticket_ownership_update_failed": "Flytting av oppgave feilet",
       "update_clinical_trial": "Kunne ikke lagre KBS-vurdering",
+      "update_clinical_trial_report": "Kunne ikke lagre pasienttall",
       "update_customer": "Kunne ikke oppdatere institusjon",
       "update_doi_agent": "Kunne ikke oppdatere DOI-konfigurasjon",
       "update_import_status": "Kunne ikke oppdatere importstatus",
@@ -670,7 +674,8 @@
       "update_rrs_and_file_import": "Kunne ikke oppdatere rettighetspolitikk og filimport",
       "update_ticket_assignee": "Kunne ikke sette kurator",
       "update_ticket_status": "Kunne ikke oppdatere status",
-      "update_vocabulary": "Oppdatering av {{vocabulary}} feilet"
+      "update_vocabulary": "Oppdatering av {{vocabulary}} feilet",
+      "withdraw_clinical_trial": "Kunne ikke fjerne prosjektet fra KBS-rapportering"
     },
     "success": {
       "add_employment": "Ansettelse lagt til",
@@ -706,6 +711,7 @@
       "set_channel_claim": "Kanaleierskap ble oppdatert",
       "ticket_ownership_updated": "Oppgaven ble flyttet til ny institusjon",
       "update_clinical_trial": "KBS-vurderingen ble lagret",
+      "update_clinical_trial_report": "Pasienttallene ble lagret",
       "update_customer": "Institusjon er oppdatert",
       "update_institution_user": "Bruker er oppdatert",
       "update_nvi_period": "NVI-perioden ble oppdatert",
