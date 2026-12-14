@@ -47,7 +47,7 @@
     "@mui/lab": "9.0.0-beta.11",
     "@mui/material": "9.6.0",
     "@mui/utils": "9.6.0",
-    "@mui/x-date-pickers": "9.18.0",
+    "@mui/x-date-pickers": "9.19.0",
     "@reduxjs/toolkit": "2.16.0",
     "@tanstack/react-query": "5.108.6",
     "@uppy/aws-s3": "5.1.0",
