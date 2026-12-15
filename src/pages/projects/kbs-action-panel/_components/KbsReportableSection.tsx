@@ -17,6 +17,7 @@ interface KbsReportableSectionProps {
   savedReport: WithEtag<ClinicalTrialSubmission> | null;
   onRemove: () => void;
 }
+
 export const KbsReportableSection = ({
   projectIdentifier,
   period,
@@ -34,7 +35,11 @@ export const KbsReportableSection = ({
       </Box>
 
       {period && (
+        // NOTE: The form reads the saved numbers into state of its own when it mounts, so it is keyed on the
+        // version it read them from. A save that failed because someone else wrote first replaces that version,
+        // and the form starts again from their numbers rather than keeping the ones that were refused
         <KbsInclusionsForm
+          key={savedReport?.etag ?? ''}
           projectIdentifier={projectIdentifier}
           periodIdentifier={period.identifier}
           organizations={organizations}

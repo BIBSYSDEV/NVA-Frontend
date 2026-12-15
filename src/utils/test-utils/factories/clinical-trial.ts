@@ -43,8 +43,10 @@ export const makeClinicalTrial = (overrides: Partial<ClinicalTrial> = {}): Clini
 /**
  * Builds the inclusions a project has submitted in one period.
  *
- * @param overrides Fields to override on the default submission, which has no inclusions. A `project` or `period`
- * given on its own also decides the `id`, so that the three cannot disagree.
+ * @param overrides Fields to override on the default submission, which has no inclusions and is `Submitted`.
+ * There is no status that means "not submitted yet" — a project with nothing to show has no submission at all —
+ * so a test about numbers that can still be changed has to say so by overriding the status. A `project` or
+ * `period` given on its own also decides the `id`, so that the three cannot disagree.
  * @returns A submission as the API would serve it.
  */
 export const makeClinicalTrialSubmission = (

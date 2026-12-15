@@ -25,6 +25,11 @@ export const useUpdateClinicalTrialReport = (
   const dispatch = useDispatch();
   const queryClient = useQueryClient();
 
+  // NOTE: Every outcome replaces the cached numbers and ETag, since a save that failed can leave them behind the
+  // server and let the user repeat a request that cannot succeed
+  const refetchSavedReport = () =>
+    queryClient.invalidateQueries({ queryKey: [clinicalTrialReportQueryKey, projectIdentifier, periodIdentifier] });
+
   return useMutation({
     mutationFn: (inclusions: ClinicalTrialInclusions) =>
       savedReport
@@ -35,9 +40,7 @@ export const useUpdateClinicalTrialReport = (
         : createClinicalTrialReport(projectIdentifier, periodIdentifier, inclusions),
     onSuccess: async () => {
       dispatch(setNotification({ message: t('feedback.success.update_clinical_trial_report'), variant: 'success' }));
-      await queryClient.invalidateQueries({
-        queryKey: [clinicalTrialReportQueryKey, projectIdentifier, periodIdentifier],
-      });
+      await refetchSavedReport();
     },
     onError: async (error) => {
       dispatch(
@@ -48,11 +51,7 @@ export const useUpdateClinicalTrialReport = (
           variant: 'error',
         })
       );
-      // NOTE: Any failed save can leave the cached numbers and ETag behind the server, so they are replaced instead
-      // of letting the user repeat a request that cannot succeed
-      await queryClient.invalidateQueries({
-        queryKey: [clinicalTrialReportQueryKey, projectIdentifier, periodIdentifier],
-      });
+      await refetchSavedReport();
     },
   });
 };

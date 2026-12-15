@@ -1,23 +1,25 @@
 import { describe, expect, test } from 'vitest';
-import { ClinicalTrialReportable, ClinicalTrialStatus } from '../types/clinical-trial.types';
+import { ClinicalTrialReportable, ClinicalTrialStatus } from '../../../types/clinical-trial.types';
+import {
+  makeClinicalTrial,
+  makeClinicalTrialPeriod,
+  makeClinicalTrialSubmission,
+} from '../../../utils/test-utils/factories/clinical-trial';
+import { makeOrganization } from '../../../utils/test-utils/factories/organization';
+import { organizationBaseUrl } from '../../../utils/test-utils/msw/fixtures/organizations';
 import {
   canEditClinicalTrialInclusions,
   ClinicalTrialTag,
   getClinicalTrialTag,
   getCurrentClinicalTrialPeriod,
   getInclusionCounts,
+  hasEmptyInclusionCount,
   isClinicalTrialAssessed,
+  isInclusionCount,
   sumInclusionCounts,
   toClinicalTrialInclusions,
   toInclusionCount,
 } from './clinical-trial-helpers';
-import {
-  makeClinicalTrial,
-  makeClinicalTrialPeriod,
-  makeClinicalTrialSubmission,
-} from './test-utils/factories/clinical-trial';
-import { makeOrganization } from './test-utils/factories/organization';
-import { organizationBaseUrl } from './test-utils/msw/fixtures/organizations';
 
 const osloHospital = makeOrganization({ id: `${organizationBaseUrl}/oslo` });
 const bergenHospital = makeOrganization({ id: `${organizationBaseUrl}/bergen` });
@@ -173,6 +175,27 @@ describe('toClinicalTrialInclusions()', () => {
   });
 });
 
+describe('isInclusionCount()', () => {
+  test('Accepts a whole number', () => {
+    expect(isInclusionCount('12')).toBe(true);
+  });
+
+  test('Accepts an empty field, since it is on its way to becoming a number', () => {
+    expect(isInclusionCount('')).toBe(true);
+  });
+
+  test('Rejects rather than corrects the values a number input would have let through', () => {
+    expect(isInclusionCount('-1')).toBe(false);
+    expect(isInclusionCount('2.5')).toBe(false);
+    expect(isInclusionCount('1e3')).toBe(false);
+  });
+
+  test('Rejects text', () => {
+    expect(isInclusionCount('abc')).toBe(false);
+    expect(isInclusionCount('1 2')).toBe(false);
+  });
+});
+
 describe('toInclusionCount()', () => {
   test('Reads a whole number', () => {
     expect(toInclusionCount('12')).toBe(12);
@@ -182,13 +205,21 @@ describe('toInclusionCount()', () => {
     expect(toInclusionCount('')).toBeNull();
   });
 
-  test('Drops the characters a number input would have accepted but a patient count cannot have', () => {
-    expect(toInclusionCount('-1')).toBe(1);
-    expect(toInclusionCount('2.5')).toBe(25);
-    expect(toInclusionCount('1e3')).toBe(13);
-  });
-
   test('Reads a zero as a zero rather than as an empty field', () => {
     expect(toInclusionCount('0')).toBe(0);
+  });
+
+  test('Drops leading zeroes, since it reads the digits as a number', () => {
+    expect(toInclusionCount('007')).toBe(7);
+  });
+});
+
+describe('hasEmptyInclusionCount()', () => {
+  test('Is true while an organization has no number, so that nothing can be submitted yet', () => {
+    expect(hasEmptyInclusionCount({ oslo: 12, bergen: null })).toBe(true);
+  });
+
+  test('Is false once every organization has one, counting a zero as an answer', () => {
+    expect(hasEmptyInclusionCount({ oslo: 12, bergen: 0 })).toBe(false);
   });
 });

@@ -6,12 +6,13 @@ import { WithEtag } from '../../../../api/etag-helpers';
 import { useUpdateClinicalTrialReport } from '../../../../api/hooks/useUpdateClinicalTrialReport';
 import { ConfirmDialog } from '../../../../components/ConfirmDialog';
 import { ClinicalTrialOrganization, ClinicalTrialSubmission } from '../../../../types/clinical-trial.types';
+import { dataTestId } from '../../../../utils/dataTestIds';
 import {
   canEditClinicalTrialInclusions,
   getInclusionCounts,
+  hasEmptyInclusionCount,
   toClinicalTrialInclusions,
-} from '../../../../utils/clinical-trial-helpers';
-import { dataTestId } from '../../../../utils/dataTestIds';
+} from '../../_utils/clinical-trial-helpers';
 import { KbsInclusionsTable } from './KbsInclusionsTable';
 
 interface KbsInclusionsFormProps {
@@ -57,6 +58,9 @@ export const KbsInclusionsForm = ({
           color="secondary"
           startIcon={<CheckIcon />}
           loading={reportMutation.isPending}
+          // NOTE: An organization cannot be left out of a submission, so every field has to be answered before
+          // anything can be sent, with a zero if that is what it is
+          disabled={hasEmptyInclusionCount(counts)}
           onClick={() => setConfirmSubmit(true)}
           data-testid={dataTestId.kbsActionPanel.submitInclusionsButton}
           sx={{ alignSelf: 'center' }}>

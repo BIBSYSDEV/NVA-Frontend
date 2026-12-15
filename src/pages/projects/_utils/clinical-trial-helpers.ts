@@ -4,9 +4,9 @@ import {
   ClinicalTrialOrganization,
   ClinicalTrialPeriod,
   ClinicalTrialReportable,
-  ClinicalTrialSubmission,
   ClinicalTrialStatus,
-} from '../types/clinical-trial.types';
+  ClinicalTrialSubmission,
+} from '../../../types/clinical-trial.types';
 
 /**
  * The number of patients reported for each organization, keyed by its id. A field that has not been filled in is
@@ -77,6 +77,16 @@ export const canEditClinicalTrialInclusions = (reportStatus: ClinicalTrialStatus
   reportStatus !== ClinicalTrialStatus.Submitted && reportStatus !== ClinicalTrialStatus.Reported;
 
 /**
+ * Tells whether every organization has been given a number, which is what submitting requires. An organization
+ * cannot be left out of the submission, so a field left empty has to be answered before anything can be sent.
+ *
+ * @param counts The counts of the form
+ * @returns Whether any of them is still empty
+ */
+export const hasEmptyInclusionCount = (counts: InclusionCounts) =>
+  Object.values(counts).some((count) => count === null);
+
+/**
  * Builds the counts the form starts with, one for every organization the project may report for.
  *
  * @param organizations The organizations the project may report for, which decide the rows
@@ -121,16 +131,23 @@ export const toClinicalTrialInclusions = (
 });
 
 /**
- * Reads what the user has typed as a patient count, dropping anything that is not a digit.
+ * Tells whether what the user has typed can become a patient count, so that the keystroke can be refused rather
+ * than its characters removed. Stripping would turn `2.5` into 25 and `-1` into 1, which is a different number
+ * than the one that was rejected, and the user has no way of telling that it happened.
  *
- * NOTE: The field is a text field rather than `type="number"` on purpose. A number input still accepts `-`, `.` and
- * `e` as keystrokes, and reports its value as an empty string when they make it invalid, so the field would show
- * something the state cannot see. Reading the text ourselves is what makes the invalid values preventable
+ * NOTE: The field is a text field rather than `type="number"` on purpose. A number input still accepts `-`, `.`
+ * and `e` as keystrokes, and reports its value as an empty string when they make it invalid, so the field would
+ * show something the state cannot see. Reading the text ourselves is what makes the invalid values preventable
  *
  * @param value What the user has typed
- * @returns The digits of it as a number, or null if there are none, which is an empty field
+ * @returns Whether it is digits, or empty
  */
-export const toInclusionCount = (value: string) => {
-  const digits = value.replace(/\D/g, '');
-  return digits === '' ? null : Number(digits);
-};
+export const isInclusionCount = (value: string) => /^\d*$/.test(value);
+
+/**
+ * Reads a patient count the user has typed. Only call it for a value {@link isInclusionCount} accepts.
+ *
+ * @param value What the user has typed
+ * @returns The number, or null for an empty field
+ */
+export const toInclusionCount = (value: string) => (value === '' ? null : Number(value));

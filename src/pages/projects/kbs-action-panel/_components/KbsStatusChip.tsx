@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StatusChip, StatusValue } from '../../../../components/_molecules/status-chip/StatusChip';
-import { ClinicalTrialTag } from '../../../../utils/clinical-trial-helpers';
+import { ClinicalTrialTag } from '../../_utils/clinical-trial-helpers';
 
 interface KbsStatusChipProps {
   tag: ClinicalTrialTag;

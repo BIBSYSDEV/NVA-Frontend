@@ -9,12 +9,12 @@ import { useFetchClinicalTrialReport } from '../../../api/hooks/useFetchClinical
 import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTrial';
 import { TaskAccordionSummary } from '../../../components/action-panels/styles';
 import { ClinicalTrialReportable } from '../../../types/clinical-trial.types';
+import { dataTestId } from '../../../utils/dataTestIds';
 import {
   getClinicalTrialTag,
   getCurrentClinicalTrialPeriod,
   isClinicalTrialAssessed,
-} from '../../../utils/clinical-trial-helpers';
-import { dataTestId } from '../../../utils/dataTestIds';
+} from '../_utils/clinical-trial-helpers';
 import { KbsAssessmentForm } from './_components/KbsAssessmentForm';
 import { KbsAssessmentFormSkeleton } from './_components/KbsAssessmentFormSkeleton';
 import { KbsAssessmentOutcome } from './_components/KbsAssessmentOutcome';
@@ -42,6 +42,9 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
     projectIdentifier,
     isReportable ? currentPeriod?.identifier : undefined
   );
+
+  const isLoadingInclusions = periodsQuery.isLoading || reportQuery.isLoading;
+  const hasInclusionsError = periodsQuery.isError || reportQuery.isError;
 
   const clinicalTrialMutation = useUpdateClinicalTrial(projectIdentifier, savedClinicalTrial);
 
@@ -88,19 +91,28 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
             onChangeAnswer={() => setIsAnsweringAgain(true)}
           />
         )}
-        {isReportable &&
-          !showQuestion &&
-          (reportQuery.isLoading ? (
-            <KbsAssessmentFormSkeleton />
-          ) : (
-            <KbsReportableSection
-              projectIdentifier={projectIdentifier}
-              period={currentPeriod}
-              organizations={clinicalTrial.organizations}
-              savedReport={reportQuery.data ?? null}
-              onRemove={() => setIsAnsweringAgain(true)}
-            />
-          ))}
+        {isReportable && !showQuestion && (
+          <>
+            {/* NOTE: The numbers wait for the periods as well as for themselves, since the period is what the
+                numbers are fetched for, and their own query does not count as loading while it has none */}
+            {isLoadingInclusions && <KbsAssessmentFormSkeleton />}
+
+            {/* NOTE: A failure here is reported in the panel rather than only as a toast, since the form would
+                otherwise either be missing without explanation, or look like a first submission while the
+                project already has numbers nobody can see */}
+            {hasInclusionsError && <Typography>{t('feedback.error.get_clinical_trial_report')}</Typography>}
+
+            {!isLoadingInclusions && !hasInclusionsError && (
+              <KbsReportableSection
+                projectIdentifier={projectIdentifier}
+                period={currentPeriod}
+                organizations={clinicalTrial.organizations}
+                savedReport={reportQuery.data ?? null}
+                onRemove={() => setIsAnsweringAgain(true)}
+              />
+            )}
+          </>
+        )}
       </AccordionDetails>
     </Accordion>
   );

@@ -1,9 +1,14 @@
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableRow, TextField } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { ClinicalTrialOrganization } from '../../../../types/clinical-trial.types';
-import { InclusionCounts, sumInclusionCounts, toInclusionCount } from '../../../../utils/clinical-trial-helpers';
 import { dataTestId } from '../../../../utils/dataTestIds';
 import { getLanguageString } from '../../../../utils/translation-helpers';
+import {
+  InclusionCounts,
+  isInclusionCount,
+  sumInclusionCounts,
+  toInclusionCount,
+} from '../../_utils/clinical-trial-helpers';
 
 interface KbsInclusionsTableProps {
   organizations: ClinicalTrialOrganization[];
@@ -49,9 +54,13 @@ export const KbsInclusionsTable = ({
                     size="small"
                     disabled={isSaving}
                     value={counts[organization.id] ?? ''}
-                    onChange={(event) =>
-                      onChange({ ...counts, [organization.id]: toInclusionCount(event.target.value) })
-                    }
+                    // NOTE: An invalid value is refused rather than corrected, so that the field keeps the number
+                    // the user last typed instead of a different one derived from what they just tried
+                    onChange={(event) => {
+                      if (isInclusionCount(event.target.value)) {
+                        onChange({ ...counts, [organization.id]: toInclusionCount(event.target.value) });
+                      }
+                    }}
                     slotProps={{
                       htmlInput: {
                         inputMode: 'numeric',
@@ -73,7 +82,11 @@ export const KbsInclusionsTable = ({
       <TableFooter>
         <TableRow sx={(theme) => ({ '& td': { fontSize: theme.typography.body2.fontSize, color: 'text.primary' } })}>
           <TableCell>{t('kbs_total')}</TableCell>
-          <TableCell align="right">{sumInclusionCounts(counts)}</TableCell>
+          {/* NOTE: The total changes as the fields are filled in, which is only visible to someone watching it,
+              so it is announced as well */}
+          <TableCell align="right" aria-live="polite">
+            {sumInclusionCounts(counts)}
+          </TableCell>
         </TableRow>
       </TableFooter>
     </Table>

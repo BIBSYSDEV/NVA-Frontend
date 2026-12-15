@@ -15,6 +15,12 @@ const getClinicalTrialPath = (projectIdentifier: string) =>
 const getClinicalTrialReportPath = (projectIdentifier: string, periodIdentifier: string) =>
   `${getClinicalTrialPath(projectIdentifier)}/${periodIdentifier}`;
 
+/**
+ * Builds the header that makes a write conditional on the version it was based on.
+ *
+ * @param etag The ETag of the value being written, if it came from a response that carried one
+ * @returns The If-Match header, or nothing when there is no version to be conditional on
+ */
 const ifMatch = (etag: string | undefined) => (etag ? { 'If-Match': etag } : undefined);
 
 export const fetchClinicalTrial = async (projectIdentifier: string, signal?: AbortSignal) => {
