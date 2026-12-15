@@ -2,6 +2,10 @@ export enum ApprovalApiPath {
   Approval = '/approval',
 }
 
+export enum ClinicalTrialApiPath {
+  Period = '/clinical-trial/period',
+}
+
 export enum CustomerInstitutionApiPath {
   ChannelClaims = '/customer/channel-claims',
   ChannelClaim = '/customer/channel-claim',
@@ -17,7 +21,6 @@ export enum FileApiPath {
 }
 
 export enum CristinApiPath {
-  ClinicalTrialPeriod = '/cristin/clinical-trial/period',
   FundingSources = '/cristin/funding-sources',
   Keyword = '/cristin/keyword',
   Organization = '/cristin/organization',

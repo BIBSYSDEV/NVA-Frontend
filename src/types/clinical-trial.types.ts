@@ -23,7 +23,7 @@ export enum ClinicalTrialStatus {
 export interface ClinicalTrial extends ClinicalTrialAssessment {
   status?: ClinicalTrialStatus;
   organizations: ClinicalTrialOrganization[];
-  submissions: ClinicalTrialSubmission[];
+  submissions: ClinicalTrialSubmissionSummary[];
 }
 
 /**
@@ -31,12 +31,6 @@ export interface ClinicalTrial extends ClinicalTrialAssessment {
  * organizations outside it, so the list is not filtered again here
  */
 export type ClinicalTrialOrganization = Omit<Organization, 'partOf' | 'hasPart'>;
-
-export interface ClinicalTrialSubmission {
-  type: 'Submission';
-  period: string;
-  status: ClinicalTrialStatus;
-}
 
 export interface ClinicalTrialPeriod {
   type: string;
@@ -61,10 +55,20 @@ export interface ClinicalTrialInclusions {
   inclusions: ClinicalTrialInclusion[];
 }
 
-/** The inclusions a project has reported in one period */
-export interface ClinicalTrialReport extends ClinicalTrialInclusions {
+/**
+ * The inclusions a project has submitted in one period. Writing them is what submits them, so the API decides the
+ * status rather than taking it from us
+ */
+export interface ClinicalTrialSubmission extends ClinicalTrialInclusions {
+  type: 'Submission';
   id: string;
   project: string;
   period: string;
-  status?: ClinicalTrialStatus;
+  status: ClinicalTrialStatus;
 }
+
+/**
+ * How a submission appears in the list on the assessment, which names the periods a project has submitted in
+ * without repeating their numbers
+ */
+export type ClinicalTrialSubmissionSummary = Omit<ClinicalTrialSubmission, 'id' | 'project' | 'inclusions'>;

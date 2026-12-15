@@ -346,10 +346,16 @@ export const dataTestId = {
   },
   kbsActionPanel: {
     accordion: 'kbs-accordion',
+    changeAnswerButton: 'kbs-change-answer-button',
+    inclusionCountField: (organizationId: string) => `kbs-inclusion-count-${organizationId}`,
     notReportableRadio: 'kbs-not-reportable-radio',
     postponedRadio: 'kbs-postponed-radio',
+    removeFromReportingButton: 'kbs-remove-from-reporting-button',
     reportableRadio: 'kbs-reportable-radio',
     saveButton: 'kbs-save-button',
+    submitInclusionsButton: 'kbs-submit-inclusions-button',
+    submitInclusionsDialog: 'kbs-submit-inclusions-dialog',
+    toggleMoreOptionsButton: 'kbs-toggle-more-options-button',
   },
   projectLandingPage: {
     approvalsAccordion: 'approvals-accordion',

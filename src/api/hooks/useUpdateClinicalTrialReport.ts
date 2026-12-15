@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { setNotification } from '../../redux/notificationSlice';
-import { ClinicalTrialInclusions, ClinicalTrialReport } from '../../types/clinical-trial.types';
+import { ClinicalTrialInclusions, ClinicalTrialSubmission } from '../../types/clinical-trial.types';
 import { createClinicalTrialReport, updateClinicalTrialReport } from '../clinical-trial-api';
 import { isConcurrentWriteError, WithEtag } from '../etag-helpers';
 import { clinicalTrialReportQueryKey } from './useFetchClinicalTrialReport';
@@ -19,7 +19,7 @@ import { clinicalTrialReportQueryKey } from './useFetchClinicalTrialReport';
 export const useUpdateClinicalTrialReport = (
   projectIdentifier: string,
   periodIdentifier: string,
-  savedReport: WithEtag<ClinicalTrialReport> | null
+  savedReport: WithEtag<ClinicalTrialSubmission> | null
 ) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();

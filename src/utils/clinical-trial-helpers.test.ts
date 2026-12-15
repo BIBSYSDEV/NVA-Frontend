@@ -5,9 +5,22 @@ import {
   ClinicalTrialTag,
   getClinicalTrialTag,
   getCurrentClinicalTrialPeriod,
+  getInclusionCounts,
   isClinicalTrialAssessed,
+  sumInclusionCounts,
+  toClinicalTrialInclusions,
+  toInclusionCount,
 } from './clinical-trial-helpers';
-import { makeClinicalTrial, makeClinicalTrialPeriod } from './test-utils/factories/clinical-trial';
+import {
+  makeClinicalTrial,
+  makeClinicalTrialPeriod,
+  makeClinicalTrialSubmission,
+} from './test-utils/factories/clinical-trial';
+import { makeOrganization } from './test-utils/factories/organization';
+import { organizationBaseUrl } from './test-utils/msw/fixtures/organizations';
+
+const osloHospital = makeOrganization({ id: `${organizationBaseUrl}/oslo` });
+const bergenHospital = makeOrganization({ id: `${organizationBaseUrl}/bergen` });
 
 describe('getCurrentClinicalTrialPeriod()', () => {
   test('Returns the last period, since the API serves them in order', () => {
@@ -87,5 +100,95 @@ describe('canEditClinicalTrialInclusions()', () => {
   test('Stops editing once the numbers have been submitted', () => {
     expect(canEditClinicalTrialInclusions(ClinicalTrialStatus.Submitted)).toBe(false);
     expect(canEditClinicalTrialInclusions(ClinicalTrialStatus.Reported)).toBe(false);
+  });
+});
+
+describe('getInclusionCounts()', () => {
+  test('Starts every organization empty when nothing has been reported yet', () => {
+    expect(getInclusionCounts([osloHospital, bergenHospital], null)).toEqual({
+      [osloHospital.id]: null,
+      [bergenHospital.id]: null,
+    });
+  });
+
+  test('Fills in the counts of the report, including a reported zero', () => {
+    const report = makeClinicalTrialSubmission({
+      inclusions: [
+        { organization: osloHospital.id, count: 12 },
+        { organization: bergenHospital.id, count: 0 },
+      ],
+    });
+
+    expect(getInclusionCounts([osloHospital, bergenHospital], report)).toEqual({
+      [osloHospital.id]: 12,
+      [bergenHospital.id]: 0,
+    });
+  });
+
+  test('Leaves an organization the report says nothing about empty', () => {
+    const report = makeClinicalTrialSubmission({ inclusions: [{ organization: osloHospital.id, count: 12 }] });
+
+    expect(getInclusionCounts([osloHospital, bergenHospital], report)[bergenHospital.id]).toBeNull();
+  });
+
+  test('Ignores an inclusion for an organization that is no longer reportable', () => {
+    const report = makeClinicalTrialSubmission({ inclusions: [{ organization: bergenHospital.id, count: 12 }] });
+
+    expect(getInclusionCounts([osloHospital], report)).toEqual({ [osloHospital.id]: null });
+  });
+});
+
+describe('sumInclusionCounts()', () => {
+  test('Adds the counts up', () => {
+    expect(sumInclusionCounts({ oslo: 12, bergen: 3 })).toBe(15);
+  });
+
+  test('Counts an empty field as nothing, so the total stays a number', () => {
+    expect(sumInclusionCounts({ oslo: 12, bergen: null })).toBe(12);
+  });
+
+  test('Is zero when nothing has been filled in', () => {
+    expect(sumInclusionCounts({ oslo: null, bergen: null })).toBe(0);
+  });
+});
+
+describe('toClinicalTrialInclusions()', () => {
+  test('Sends one inclusion per organization, in the order they are served in', () => {
+    const counts = { [osloHospital.id]: 12, [bergenHospital.id]: 3 };
+
+    expect(toClinicalTrialInclusions([osloHospital, bergenHospital], counts)).toEqual({
+      inclusions: [
+        { organization: osloHospital.id, count: 12 },
+        { organization: bergenHospital.id, count: 3 },
+      ],
+    });
+  });
+
+  test('Sends an empty field as zero, since the API rejects an organization without a count', () => {
+    const counts = { [osloHospital.id]: null };
+
+    expect(toClinicalTrialInclusions([osloHospital], counts)).toEqual({
+      inclusions: [{ organization: osloHospital.id, count: 0 }],
+    });
+  });
+});
+
+describe('toInclusionCount()', () => {
+  test('Reads a whole number', () => {
+    expect(toInclusionCount('12')).toBe(12);
+  });
+
+  test('Reads an emptied field as nothing, so it does not fill itself with a zero', () => {
+    expect(toInclusionCount('')).toBeNull();
+  });
+
+  test('Drops the characters a number input would have accepted but a patient count cannot have', () => {
+    expect(toInclusionCount('-1')).toBe(1);
+    expect(toInclusionCount('2.5')).toBe(25);
+    expect(toInclusionCount('1e3')).toBe(13);
+  });
+
+  test('Reads a zero as a zero rather than as an empty field', () => {
+    expect(toInclusionCount('0')).toBe(0);
   });
 });

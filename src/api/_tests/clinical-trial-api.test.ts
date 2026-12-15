@@ -17,7 +17,6 @@ import {
   fetchClinicalTrialReport,
   updateClinicalTrial,
   updateClinicalTrialReport,
-  withdrawClinicalTrial,
 } from '../clinical-trial-api';
 
 vi.mock('../apiRequest', () => ({
@@ -88,21 +87,6 @@ describe('createClinicalTrial()', () => {
     expect(requestConfig().method).toBe('POST');
     expect(requestConfig().data).toEqual(assessment);
     expect(requestConfig().headers).toBeUndefined();
-  });
-});
-
-describe('withdrawClinicalTrial()', () => {
-  test('Puts the withdrawn status, without the answer being withdrawn', async () => {
-    await withdrawClinicalTrial(projectIdentifier, '"v1"');
-
-    expect(requestConfig().method).toBe('PUT');
-    expect(requestConfig().data).toEqual({ status: 'Withdrawn' });
-  });
-
-  test('Sends the ETag as If-Match, so a newer answer is not withdrawn by mistake', async () => {
-    await withdrawClinicalTrial(projectIdentifier, '"v1"');
-
-    expect(requestConfig().headers).toEqual({ 'If-Match': '"v1"' });
   });
 });
 
