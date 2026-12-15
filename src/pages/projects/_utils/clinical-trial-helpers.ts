@@ -77,14 +77,17 @@ export const canEditClinicalTrialInclusions = (reportStatus: ClinicalTrialStatus
   reportStatus !== ClinicalTrialStatus.Submitted && reportStatus !== ClinicalTrialStatus.Reported;
 
 /**
- * Tells whether every organization has been given a number, which is what submitting requires. An organization
- * cannot be left out of the submission, so a field left empty has to be answered before anything can be sent.
+ * Tells whether the numbers can be submitted. An organization cannot be left out of a submission, so each one
+ * has to have been given a number first, a zero counting as an answer. There also has to be an organization to
+ * report for: submitting an empty list would close the period on a report that says nothing.
  *
- * @param counts The counts of the form
- * @returns Whether any of them is still empty
+ * @param counts The counts of the form, which has one per organization
+ * @returns Whether they are ready to be sent
  */
-export const hasEmptyInclusionCount = (counts: InclusionCounts) =>
-  Object.values(counts).some((count) => count === null);
+export const canSubmitInclusions = (counts: InclusionCounts) => {
+  const values = Object.values(counts);
+  return values.length > 0 && values.every((count) => count !== null);
+};
 
 /**
  * Builds the counts the form starts with, one for every organization the project may report for.

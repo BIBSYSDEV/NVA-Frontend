@@ -34,7 +34,7 @@ export const KbsReportableSection = ({
         <Typography>{t('kbs_reportable_description')}</Typography>
       </Box>
 
-      {period && (
+      {period ? (
         // NOTE: The form reads the saved numbers into state of its own when it mounts, so it is keyed on the
         // version it read them from. A save that failed because someone else wrote first replaces that version,
         // and the form starts again from their numbers rather than keeping the ones that were refused
@@ -45,6 +45,10 @@ export const KbsReportableSection = ({
           organizations={organizations}
           savedReport={savedReport}
         />
+      ) : (
+        // NOTE: Fetching the periods can succeed and still leave nothing to report in, which is a state of its
+        // own rather than a failure, so it is said out loud instead of leaving the panel without a form
+        <Typography>{t('kbs_no_period')}</Typography>
       )}
 
       <KbsRemoveFromReporting onRemove={onRemove} />

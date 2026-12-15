@@ -9,8 +9,8 @@ import { ClinicalTrialOrganization, ClinicalTrialSubmission } from '../../../../
 import { dataTestId } from '../../../../utils/dataTestIds';
 import {
   canEditClinicalTrialInclusions,
+  canSubmitInclusions,
   getInclusionCounts,
-  hasEmptyInclusionCount,
   toClinicalTrialInclusions,
 } from '../../_utils/clinical-trial-helpers';
 import { KbsInclusionsTable } from './KbsInclusionsTable';
@@ -60,7 +60,7 @@ export const KbsInclusionsForm = ({
           loading={reportMutation.isPending}
           // NOTE: An organization cannot be left out of a submission, so every field has to be answered before
           // anything can be sent, with a zero if that is what it is
-          disabled={hasEmptyInclusionCount(counts)}
+          disabled={!canSubmitInclusions(counts)}
           onClick={() => setConfirmSubmit(true)}
           data-testid={dataTestId.kbsActionPanel.submitInclusionsButton}
           sx={{ alignSelf: 'center' }}>

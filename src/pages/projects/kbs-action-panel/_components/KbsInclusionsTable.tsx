@@ -56,9 +56,9 @@ export const KbsInclusionsTable = ({
                     value={counts[organization.id] ?? ''}
                     // NOTE: An invalid value is refused rather than corrected, so that the field keeps the number
                     // the user last typed instead of a different one derived from what they just tried
-                    onChange={(event) => {
-                      if (isInclusionCount(event.target.value)) {
-                        onChange({ ...counts, [organization.id]: toInclusionCount(event.target.value) });
+                    onChange={({ target: { value } }) => {
+                      if (isInclusionCount(value)) {
+                        onChange({ ...counts, [organization.id]: toInclusionCount(value) });
                       }
                     }}
                     slotProps={{
@@ -80,13 +80,15 @@ export const KbsInclusionsTable = ({
         })}
       </TableBody>
       <TableFooter>
-        <TableRow sx={(theme) => ({ '& td': { fontSize: theme.typography.body2.fontSize, color: 'text.primary' } })}>
+        {/* NOTE: The total changes as the fields are filled in, which is only visible to someone watching it, so
+            it is announced as well. The whole row is the live region, and announced as one, so that the number is
+            read together with the word for what it counts rather than on its own */}
+        <TableRow
+          aria-live="polite"
+          aria-atomic="true"
+          sx={(theme) => ({ '& td': { fontSize: theme.typography.body2.fontSize, color: 'text.primary' } })}>
           <TableCell>{t('kbs_total')}</TableCell>
-          {/* NOTE: The total changes as the fields are filled in, which is only visible to someone watching it,
-              so it is announced as well */}
-          <TableCell align="right" aria-live="polite">
-            {sumInclusionCounts(counts)}
-          </TableCell>
+          <TableCell align="right">{sumInclusionCounts(counts)}</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

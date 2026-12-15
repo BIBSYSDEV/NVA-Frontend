@@ -12,8 +12,8 @@ import {
   ClinicalTrialTag,
   getClinicalTrialTag,
   getCurrentClinicalTrialPeriod,
+  canSubmitInclusions,
   getInclusionCounts,
-  hasEmptyInclusionCount,
   isClinicalTrialAssessed,
   isInclusionCount,
   sumInclusionCounts,
@@ -214,12 +214,16 @@ describe('toInclusionCount()', () => {
   });
 });
 
-describe('hasEmptyInclusionCount()', () => {
-  test('Is true while an organization has no number, so that nothing can be submitted yet', () => {
-    expect(hasEmptyInclusionCount({ oslo: 12, bergen: null })).toBe(true);
+describe('canSubmitInclusions()', () => {
+  test('Is false while an organization has no number', () => {
+    expect(canSubmitInclusions({ oslo: 12, bergen: null })).toBe(false);
   });
 
-  test('Is false once every organization has one, counting a zero as an answer', () => {
-    expect(hasEmptyInclusionCount({ oslo: 12, bergen: 0 })).toBe(false);
+  test('Is true once every organization has one, counting a zero as an answer', () => {
+    expect(canSubmitInclusions({ oslo: 12, bergen: 0 })).toBe(true);
+  });
+
+  test('Is false without organizations, so that a period is not closed on a report that says nothing', () => {
+    expect(canSubmitInclusions({})).toBe(false);
   });
 });
