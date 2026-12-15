@@ -25,11 +25,6 @@ interface KbsActionPanelProps {
   projectIdentifier: string;
 }
 
-/**
- * Side panel on the project landing page where the project manager assesses whether the project must be reported
- * to KBS, and reports how many patients each organization has included. The panel is only rendered for projects
- * and users that qualify, see {@link canSeeKbsPanel}
- */
 export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
   const { t } = useTranslation();
 
