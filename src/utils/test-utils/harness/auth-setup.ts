@@ -1,5 +1,5 @@
 import { beforeEach, vi } from 'vitest';
-import { signIn } from './auth';
+import { setSignedInUser } from './auth';
 
 /**
  * Keeps the app's dealings with Cognito inside the test, by replacing the three things it uses from Amplify's auth
@@ -20,14 +20,14 @@ vi.mock('aws-amplify/auth', async (importOriginal) => ({
 
 /**
  * Signs every browser test in as the default user. The mock above only replaces `fetchAuthSession` — it has no answer
- * of its own until {@link import('./auth') | signIn} gives it one, and an app that gets no answer finds nobody signed
- * in.
+ * of its own until {@link import('./auth') | setSignedInUser} gives it one, and an app that gets no answer finds
+ * nobody signed in.
  *
  * NOTE: The two lines undo different things. Clearing forgets the calls, so a test that counts them, like the one
- * reading `vi.mocked(signOut)`, does not count the previous test's too. `signIn` puts the answer back to the default
- * user, so the user one test signs in as does not carry over to the next.
+ * reading `vi.mocked(signOut)`, does not count the previous test's too. `setSignedInUser` puts the answer back to the
+ * default user, so the user one test signs in as does not carry over to the next.
  */
 beforeEach(() => {
   vi.clearAllMocks();
-  signIn();
+  setSignedInUser();
 });

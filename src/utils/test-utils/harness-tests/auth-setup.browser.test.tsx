@@ -4,7 +4,8 @@ import { page } from 'vitest/browser';
 import { dataTestId } from '../../dataTestIds';
 import { UrlPathTemplate } from '../../urlPaths';
 import { renderApp } from '../harness/renderApp';
-import { waitForAppToRender } from '../harness/waitForAppToRender';
+import { appStartTimeout } from '../harness/timeouts';
+import { waitForAppToRender } from '../harness/wait-for-app-to-render';
 
 /**
  * NOTE: The two tests cover one mocked call each, for the same reason: the app hands the page to Cognito by navigating
@@ -22,7 +23,7 @@ describe('auth-setup', () => {
     await page.getByTestId(dataTestId.header.menuButton).click();
     await page.getByTestId(dataTestId.header.logOutLink).click();
 
-    await expect.poll(() => vi.mocked(signOut).mock.calls.length).toBe(1);
+    await expect.poll(() => vi.mocked(signOut).mock.calls.length, { timeout: appStartTimeout }).toBe(1);
     await waitForAppToRender();
   });
 
@@ -30,7 +31,7 @@ describe('auth-setup', () => {
   test('keeps signing in inside the test instead of handing the page to Cognito', async () => {
     await renderApp({ user: null, route: UrlPathTemplate.Login });
 
-    await expect.poll(() => vi.mocked(signInWithRedirect).mock.calls.length).toBe(1);
+    await expect.poll(() => vi.mocked(signInWithRedirect).mock.calls.length, { timeout: appStartTimeout }).toBe(1);
     await waitForAppToRender();
   });
 });

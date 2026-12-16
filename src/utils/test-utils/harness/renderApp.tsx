@@ -3,7 +3,7 @@ import { App } from '../../../App';
 import { AppProviders } from '../../../AppProviders';
 import { createStore, RootState } from '../../../redux/store';
 import { CustomUserAttributes } from '../../../types/user.types';
-import { signIn, signOut } from './auth';
+import { setSignedInUser, setSignedOut } from './auth';
 import { testQueryOptions } from './query-options';
 
 interface RenderAppOptions {
@@ -21,8 +21,10 @@ interface RenderAppOptions {
    * Who the app renders for. Left out it is the default user, and `null` means not signed in.
    * `userWithRoles` builds the claims for a test about what a particular role may do.
    *
-   * NOTE: Sending `null` for user on a page that is not public sends the app to the signed out page. The navigation
-   * takes the test page with it, so the run halts instead of failing the test, and the rest of the file never runs.
+   * NOTE: On a page that is not public, `null` sends the app to the signed out page as soon as it asks the api for
+   * anything, since a request without a token is what triggers the redirect. The navigation takes the test page with
+   * it, so the run halts instead of failing the test — {@link import('./navigation-setup') | navigation-setup} is
+   * what names the cause in the output.
    */
   user?: CustomUserAttributes | null;
 }
@@ -52,9 +54,9 @@ export const renderApp = async ({ preloadedState, route = '/', user }: RenderApp
   // NOTE: Left out, the user stays the one the setup file signed in. Only an explicit `user` changes that, which is why
   // `null` is told apart from `undefined` here: `null` is the test saying it wants nobody signed in.
   if (user === null) {
-    signOut();
+    setSignedOut();
   } else if (user) {
-    signIn(user);
+    setSignedInUser(user);
   }
 
   window.history.pushState(null, '', route);
