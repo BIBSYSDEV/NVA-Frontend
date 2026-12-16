@@ -70,9 +70,6 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
           <Typography>{t('feedback.error.get_clinical_trial')}</Typography>
         )}
         {hasFetchedAnswer && showQuestion && (
-          // NOTE: The form reads the saved answer into state of its own when it mounts, so it is keyed on the
-          // version it read it from. A save that failed because someone else answered first replaces that
-          // version, and the question is asked again from their answer rather than the one that was refused
           <KbsAssessmentForm
             key={savedClinicalTrial?.etag ?? ''}
             savedAnswer={clinicalTrial?.reportable ?? null}
@@ -93,13 +90,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
         )}
         {isReportable && !showQuestion && (
           <>
-            {/* NOTE: The numbers wait for the periods as well as for themselves, since the period is what the
-                numbers are fetched for, and their own query does not count as loading while it has none */}
             {isLoadingInclusions && <KbsAssessmentFormSkeleton />}
-
-            {/* NOTE: A failure here is reported in the panel rather than only as a toast, since the form would
-                otherwise either be missing without explanation, or look like a first submission while the
-                project already has numbers nobody can see */}
             {hasInclusionsError && (
               <Typography>
                 {periodsQuery.isError
@@ -107,7 +98,6 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
                   : t('feedback.error.get_clinical_trial_report')}
               </Typography>
             )}
-
             {!isLoadingInclusions && !hasInclusionsError && (
               <KbsReportableSection
                 projectIdentifier={projectIdentifier}
