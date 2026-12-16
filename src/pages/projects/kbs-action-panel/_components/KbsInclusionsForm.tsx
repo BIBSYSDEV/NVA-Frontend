@@ -58,8 +58,6 @@ export const KbsInclusionsForm = ({
           color="secondary"
           startIcon={<CheckIcon />}
           loading={reportMutation.isPending}
-          // NOTE: An organization cannot be left out of a submission, so every field has to be answered before
-          // anything can be sent, with a zero if that is what it is
           disabled={!canSubmitInclusions(counts)}
           onClick={() => setConfirmSubmit(true)}
           data-testid={dataTestId.kbsActionPanel.submitInclusionsButton}

@@ -31,8 +31,6 @@ export const fetchClinicalTrial = async (projectIdentifier: string, signal?: Abo
   return withEtag(fetchClinicalTrialResponse);
 };
 
-// NOTE: The writes answer 204 with an empty body, and nothing reads their result anyway: the hooks invalidate the
-// query instead, so that the next GET is what the view and the next If-Match are built from
 export const createClinicalTrial = async (projectIdentifier: string, assessment: ClinicalTrialAssessment) => {
   await authenticatedApiRequest2<void>({
     url: getClinicalTrialPath(projectIdentifier),

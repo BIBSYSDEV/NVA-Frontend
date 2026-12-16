@@ -4,8 +4,8 @@ import { ClinicalTrialOrganization } from '../../../../types/clinical-trial.type
 import { dataTestId } from '../../../../utils/dataTestIds';
 import { getLanguageString } from '../../../../utils/translation-helpers';
 import {
-  InclusionCounts,
   canBeInclusionCount,
+  InclusionCounts,
   sumInclusionCounts,
   toInclusionCount,
 } from '../../_utils/clinical-trial-helpers';
@@ -54,8 +54,6 @@ export const KbsInclusionsTable = ({
                     size="small"
                     disabled={isSaving}
                     value={counts[organization.id] ?? ''}
-                    // NOTE: An invalid value is refused rather than corrected, so that the field keeps the number
-                    // the user last typed instead of a different one derived from what they just tried
                     onChange={({ target: { value } }) => {
                       if (canBeInclusionCount(value)) {
                         onChange({ ...counts, [organization.id]: toInclusionCount(value) });
@@ -80,9 +78,6 @@ export const KbsInclusionsTable = ({
         })}
       </TableBody>
       <TableFooter>
-        {/* NOTE: The total changes as the fields are filled in, which is only visible to someone watching it, so
-            it is announced as well. The whole row is the live region, and announced as one, so that the number is
-            read together with the word for what it counts rather than on its own */}
         <TableRow
           aria-live="polite"
           aria-atomic="true"
