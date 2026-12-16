@@ -1,11 +1,13 @@
 import { ClinicalTrialApiPath, CristinApiPath } from '../../../api/apiPaths';
 import {
   ClinicalTrial,
+  ClinicalTrialInclusion,
   ClinicalTrialPeriod,
   ClinicalTrialReportable,
   ClinicalTrialStatus,
   ClinicalTrialSubmission,
 } from '../../../types/clinical-trial.types';
+import { organizationBaseUrl } from '../msw/fixtures/organizations';
 import { apiBaseUrl } from '../msw/urls';
 
 /**
@@ -33,10 +35,32 @@ export const makeClinicalTrialPeriod = (overrides: Partial<ClinicalTrialPeriod> 
  * nothing submitted.
  * @returns An assessment as the API would serve it.
  */
-export const makeClinicalTrial = (overrides: Partial<ClinicalTrial> = {}): ClinicalTrial => ({
-  reportable: ClinicalTrialReportable.Yes,
-  organizations: [],
-  submissions: [],
+export const makeClinicalTrial = (overrides: Partial<ClinicalTrial> = {}): ClinicalTrial => {
+  const project = overrides.project ?? `${apiBaseUrl}${CristinApiPath.Project}/1`;
+
+  return {
+    type: 'ClinicalTrial',
+    id: `${project}/clinical-trial`,
+    project,
+    reportable: ClinicalTrialReportable.Yes,
+    organizations: [],
+    submissions: [],
+    ...overrides,
+  };
+};
+
+/**
+ * Builds one organization's inclusions, as they appear inside a submission.
+ *
+ * @param overrides Fields to override on the default inclusion, which counts no patients.
+ * @returns An inclusion as the API would serve it.
+ */
+export const makeClinicalTrialInclusion = (
+  overrides: Partial<ClinicalTrialInclusion> = {}
+): ClinicalTrialInclusion => ({
+  type: 'Inclusion',
+  organization: `${organizationBaseUrl}/185.90.0.0`,
+  count: 0,
   ...overrides,
 });
 

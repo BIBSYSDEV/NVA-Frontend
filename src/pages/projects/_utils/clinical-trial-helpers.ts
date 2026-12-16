@@ -33,13 +33,6 @@ export enum ClinicalTrialTag {
 export const getCurrentClinicalTrialPeriod = (periods: ClinicalTrialPeriod[] | undefined) => periods?.at(-1) ?? null;
 
 /**
- * Tells whether the project has an assessment to show. A withdrawn assessment is one the user has taken back, so the
- * question is asked again rather than the answer being shown
- */
-export const isClinicalTrialAssessed = (clinicalTrial: ClinicalTrial | null): clinicalTrial is ClinicalTrial =>
-  !!clinicalTrial && clinicalTrial.status !== ClinicalTrialStatus.Withdrawn;
-
-/**
  * Works out which tag the KBS panel shows, from the assessment and the status of the current period's report.
  *
  * @param clinicalTrial The assessment of the project, or null if it has not been assessed
@@ -49,7 +42,7 @@ export const getClinicalTrialTag = (
   clinicalTrial: ClinicalTrial | null,
   reportStatus: ClinicalTrialStatus | undefined
 ): ClinicalTrialTag => {
-  if (!isClinicalTrialAssessed(clinicalTrial)) {
+  if (!clinicalTrial) {
     return ClinicalTrialTag.Unanswered;
   }
 
@@ -61,20 +54,26 @@ export const getClinicalTrialTag = (
     return ClinicalTrialTag.InclusionsNotStarted;
   }
 
-  if (reportStatus === ClinicalTrialStatus.Reported) {
-    return ClinicalTrialTag.Reported;
+  switch (reportStatus) {
+    case ClinicalTrialStatus.Reported:
+      return ClinicalTrialTag.Reported;
+    case ClinicalTrialStatus.Submitted:
+      return ClinicalTrialTag.Submitted;
+    // NOTE: A withdrawn submission is one the API took back when the answer moved away from Yes, so the period is
+    // open again and reads the same as one that has never been submitted in
+    case ClinicalTrialStatus.Withdrawn:
+    case undefined:
+      return ClinicalTrialTag.InProgress;
   }
-
-  if (reportStatus === ClinicalTrialStatus.Submitted) {
-    return ClinicalTrialTag.Submitted;
-  }
-
-  return ClinicalTrialTag.InProgress;
 };
 
-/** Tells whether the numbers of a period can still be changed. Submitting them is final */
+/**
+ * Tells whether the numbers of a period can still be changed. Submitting them is final, so only two states are
+ * open: a period nothing has been submitted in, and one whose submission the API withdrew when the answer moved
+ * away from Yes. Naming the open states rather than the closed ones keeps a status we have yet to meet closed
+ */
 export const canEditClinicalTrialInclusions = (reportStatus: ClinicalTrialStatus | undefined) =>
-  reportStatus !== ClinicalTrialStatus.Submitted && reportStatus !== ClinicalTrialStatus.Reported;
+  reportStatus === undefined || reportStatus === ClinicalTrialStatus.Withdrawn;
 
 /**
  * Tells whether the numbers can be submitted. An organization cannot be left out of a submission, so each one

@@ -10,11 +10,7 @@ import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTria
 import { TaskAccordionSummary } from '../../../components/action-panels/styles';
 import { ClinicalTrialReportable } from '../../../types/clinical-trial.types';
 import { dataTestId } from '../../../utils/dataTestIds';
-import {
-  getClinicalTrialTag,
-  getCurrentClinicalTrialPeriod,
-  isClinicalTrialAssessed,
-} from '../_utils/clinical-trial-helpers';
+import { getClinicalTrialTag, getCurrentClinicalTrialPeriod } from '../_utils/clinical-trial-helpers';
 import { KbsAssessmentForm } from './_components/KbsAssessmentForm';
 import { KbsAssessmentFormSkeleton } from './_components/KbsAssessmentFormSkeleton';
 import { KbsAssessmentOutcome } from './_components/KbsAssessmentOutcome';
@@ -33,7 +29,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
   const hasFetchedAnswer = clinicalTrialQuery.data !== undefined;
   const savedClinicalTrial = clinicalTrialQuery.data ?? null;
   const clinicalTrial = savedClinicalTrial?.value ?? null;
-  const isAssessed = isClinicalTrialAssessed(clinicalTrial);
+  const isAssessed = clinicalTrial !== null;
   const isReportable = isAssessed && clinicalTrial.reportable === ClinicalTrialReportable.Yes;
 
   const periodsQuery = useFetchClinicalTrialPeriods(isReportable);

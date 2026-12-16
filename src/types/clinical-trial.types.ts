@@ -21,7 +21,9 @@ export enum ClinicalTrialStatus {
  * already reported in
  */
 export interface ClinicalTrial extends ClinicalTrialAssessment {
-  status?: ClinicalTrialStatus;
+  type: 'ClinicalTrial';
+  id: string;
+  project: string;
   organizations: ClinicalTrialOrganization[];
   submissions: ClinicalTrialSubmissionSummary[];
 }
@@ -33,42 +35,49 @@ export interface ClinicalTrial extends ClinicalTrialAssessment {
 export type ClinicalTrialOrganization = Omit<Organization, 'partOf' | 'hasPart'>;
 
 export interface ClinicalTrialPeriod {
-  type: string;
+  type: 'Period';
   id: string;
   identifier: string;
 }
 
 export interface ClinicalTrialPeriodsResponse {
+  type: 'PeriodList';
+  id: string;
   periods: ClinicalTrialPeriod[];
 }
 
+/** The patients one organization has included in a period, as the API serves it inside a submission */
 export interface ClinicalTrialInclusion {
+  type: 'Inclusion';
   organization: string;
   count: number;
 }
 
 /**
- * What the API accepts when inclusions are written. The status is decided by the API, so it is not part of the
- * payload
+ * What the API accepts when inclusions are written. It names each organization and its number and nothing else:
+ * the kind of each entry, and the status of the submission they make up, are the API's to decide
  */
 export interface ClinicalTrialInclusions {
-  inclusions: ClinicalTrialInclusion[];
+  inclusions: Omit<ClinicalTrialInclusion, 'type'>[];
 }
 
 /**
  * The inclusions a project has submitted in one period. Writing them is what submits them, so the API decides the
- * status rather than taking it from us
+ * status rather than taking it from us: it sets {@link ClinicalTrialStatus.Submitted} on a write, and
+ * {@link ClinicalTrialStatus.Withdrawn} by itself when the project's answer moves away from
+ * {@link ClinicalTrialReportable.Yes}, which opens the period again
  */
-export interface ClinicalTrialSubmission extends ClinicalTrialInclusions {
+export interface ClinicalTrialSubmission {
   type: 'Submission';
   id: string;
   project: string;
   period: string;
   status: ClinicalTrialStatus;
+  inclusions: ClinicalTrialInclusion[];
 }
 
 /**
  * How a submission appears in the list on the assessment, which names the periods a project has submitted in
  * without repeating their numbers
  */
-export type ClinicalTrialSubmissionSummary = Omit<ClinicalTrialSubmission, 'id' | 'project' | 'inclusions'>;
+export type ClinicalTrialSubmissionSummary = Omit<ClinicalTrialSubmission, 'project' | 'inclusions'>;

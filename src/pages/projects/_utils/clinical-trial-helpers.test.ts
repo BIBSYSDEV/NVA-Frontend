@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { ClinicalTrialReportable, ClinicalTrialStatus } from '../../../types/clinical-trial.types';
 import {
   makeClinicalTrial,
+  makeClinicalTrialInclusion,
   makeClinicalTrialPeriod,
   makeClinicalTrialSubmission,
 } from '../../../utils/test-utils/factories/clinical-trial';
@@ -14,7 +15,6 @@ import {
   getCurrentClinicalTrialPeriod,
   canSubmitInclusions,
   getInclusionCounts,
-  isClinicalTrialAssessed,
   isInclusionCount,
   sumInclusionCounts,
   toClinicalTrialInclusions,
@@ -41,29 +41,13 @@ describe('getCurrentClinicalTrialPeriod()', () => {
   });
 });
 
-describe('isClinicalTrialAssessed()', () => {
-  test('Is false when the project has no assessment', () => {
-    expect(isClinicalTrialAssessed(null)).toBe(false);
-  });
-
-  test('Is false when the assessment has been withdrawn, so that the question is asked again', () => {
-    expect(isClinicalTrialAssessed(makeClinicalTrial({ status: ClinicalTrialStatus.Withdrawn }))).toBe(false);
-  });
-
-  test('Is true when the project has an answer', () => {
-    expect(isClinicalTrialAssessed(makeClinicalTrial({ reportable: ClinicalTrialReportable.No }))).toBe(true);
-  });
-});
-
 describe('getClinicalTrialTag()', () => {
   test('Is unanswered when the project has no assessment', () => {
     expect(getClinicalTrialTag(null, undefined)).toBe(ClinicalTrialTag.Unanswered);
   });
 
-  test('Is unanswered when the assessment has been withdrawn', () => {
-    const withdrawn = makeClinicalTrial({ status: ClinicalTrialStatus.Withdrawn });
-
-    expect(getClinicalTrialTag(withdrawn, undefined)).toBe(ClinicalTrialTag.Unanswered);
+  test('Is in progress when the API withdrew the submission, since the period is open again', () => {
+    expect(getClinicalTrialTag(makeClinicalTrial(), ClinicalTrialStatus.Withdrawn)).toBe(ClinicalTrialTag.InProgress);
   });
 
   test('Is not KBS when the project does not meet the requirement', () => {
@@ -103,6 +87,10 @@ describe('canEditClinicalTrialInclusions()', () => {
     expect(canEditClinicalTrialInclusions(ClinicalTrialStatus.Submitted)).toBe(false);
     expect(canEditClinicalTrialInclusions(ClinicalTrialStatus.Reported)).toBe(false);
   });
+
+  test('Allows editing again once the API has withdrawn the submission', () => {
+    expect(canEditClinicalTrialInclusions(ClinicalTrialStatus.Withdrawn)).toBe(true);
+  });
 });
 
 describe('getInclusionCounts()', () => {
@@ -116,8 +104,8 @@ describe('getInclusionCounts()', () => {
   test('Fills in the counts of the report, including a reported zero', () => {
     const report = makeClinicalTrialSubmission({
       inclusions: [
-        { organization: osloHospital.id, count: 12 },
-        { organization: bergenHospital.id, count: 0 },
+        makeClinicalTrialInclusion({ organization: osloHospital.id, count: 12 }),
+        makeClinicalTrialInclusion({ organization: bergenHospital.id, count: 0 }),
       ],
     });
 
@@ -128,13 +116,17 @@ describe('getInclusionCounts()', () => {
   });
 
   test('Leaves an organization the report says nothing about empty', () => {
-    const report = makeClinicalTrialSubmission({ inclusions: [{ organization: osloHospital.id, count: 12 }] });
+    const report = makeClinicalTrialSubmission({
+      inclusions: [makeClinicalTrialInclusion({ organization: osloHospital.id, count: 12 })],
+    });
 
     expect(getInclusionCounts([osloHospital, bergenHospital], report)[bergenHospital.id]).toBeNull();
   });
 
   test('Ignores an inclusion for an organization that is no longer reportable', () => {
-    const report = makeClinicalTrialSubmission({ inclusions: [{ organization: bergenHospital.id, count: 12 }] });
+    const report = makeClinicalTrialSubmission({
+      inclusions: [makeClinicalTrialInclusion({ organization: bergenHospital.id, count: 12 })],
+    });
 
     expect(getInclusionCounts([osloHospital], report)).toEqual({ [osloHospital.id]: null });
   });

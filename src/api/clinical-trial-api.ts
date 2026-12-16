@@ -31,23 +31,23 @@ export const fetchClinicalTrial = async (projectIdentifier: string, signal?: Abo
   return withEtag(fetchClinicalTrialResponse);
 };
 
+// NOTE: The writes answer 204 with an empty body, and nothing reads their result anyway: the hooks invalidate the
+// query instead, so that the next GET is what the view and the next If-Match are built from
 export const createClinicalTrial = async (projectIdentifier: string, assessment: ClinicalTrialAssessment) => {
-  const createClinicalTrialResponse = await authenticatedApiRequest2<ClinicalTrial>({
+  await authenticatedApiRequest2<void>({
     url: getClinicalTrialPath(projectIdentifier),
     method: 'POST',
     data: assessment,
   });
-  return createClinicalTrialResponse.data;
 };
 
 export const updateClinicalTrial = async (projectIdentifier: string, assessment: WithEtag<ClinicalTrialAssessment>) => {
-  const updateClinicalTrialResponse = await authenticatedApiRequest2<ClinicalTrial>({
+  await authenticatedApiRequest2<void>({
     url: getClinicalTrialPath(projectIdentifier),
     method: 'PUT',
     headers: ifMatch(assessment.etag),
     data: assessment.value,
   });
-  return updateClinicalTrialResponse.data;
 };
 
 export const fetchClinicalTrialPeriods = async (signal?: AbortSignal) => {
@@ -75,12 +75,11 @@ export const createClinicalTrialReport = async (
   periodIdentifier: string,
   inclusions: ClinicalTrialInclusions
 ) => {
-  const createClinicalTrialReportResponse = await authenticatedApiRequest2<ClinicalTrialSubmission>({
+  await authenticatedApiRequest2<void>({
     url: getClinicalTrialReportPath(projectIdentifier, periodIdentifier),
     method: 'POST',
     data: inclusions,
   });
-  return createClinicalTrialReportResponse.data;
 };
 
 export const updateClinicalTrialReport = async (
@@ -88,11 +87,10 @@ export const updateClinicalTrialReport = async (
   periodIdentifier: string,
   inclusions: WithEtag<ClinicalTrialInclusions>
 ) => {
-  const updateClinicalTrialReportResponse = await authenticatedApiRequest2<ClinicalTrialSubmission>({
+  await authenticatedApiRequest2<void>({
     url: getClinicalTrialReportPath(projectIdentifier, periodIdentifier),
     method: 'PUT',
     headers: ifMatch(inclusions.etag),
     data: inclusions.value,
   });
-  return updateClinicalTrialReportResponse.data;
 };
