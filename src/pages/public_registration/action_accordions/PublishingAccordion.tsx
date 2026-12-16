@@ -40,7 +40,7 @@ import { DuplicateWarningDialog } from './DuplicateWarningDialog';
 import { MoreActionsCollapse } from './MoreActionsCollapse';
 import { PublishingAccordionLastTicketInfo } from './PublishingAccordionLastTicketInfo';
 import { RefreshPublishingRequestButton } from './RefreshPublishingRequestButton';
-import { TaskAccordionSummary } from './styles';
+import { TaskAccordionSummary } from '../../../components/action-panels/styles';
 import { TicketAssignee } from './TicketAssignee';
 
 const AWAITING_STATUS_SYNC_TIMEOUT_MS = 30 * 1000;

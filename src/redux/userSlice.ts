@@ -45,6 +45,7 @@ const userSlice = createSlice({
         isEmbargoThesisCurator: !!customerId && roles.includes(RoleName.CuratorThesisEmbargo),
         isEditor: !!customerId && roles.includes(RoleName.Editor),
         isNviCurator: !!customerId && roles.includes(RoleName.NviCurator),
+        isClinicalTrialAdmin: !!customerId && roles.includes(RoleName.ClinicalTrialAdmin),
       };
       state = user;
       return state;

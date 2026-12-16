@@ -3,6 +3,7 @@ import { Keywords, KeywordsOld } from './keywords.types';
 
 export enum RoleName {
   AppAdmin = 'App-admin',
+  ClinicalTrialAdmin = 'Clinical-trial-admin',
   DoiCurator = 'Doi-Curator',
   SupportCurator = 'Support-Curator',
   PublishingCurator = 'Publishing-Curator',
@@ -32,6 +33,7 @@ export interface User {
   isCreator: boolean;
   isEditor: boolean;
   isNviCurator: boolean;
+  isClinicalTrialAdmin: boolean;
   roles: RoleName[];
   nvaUsername: string;
   allowedCustomers: string[];

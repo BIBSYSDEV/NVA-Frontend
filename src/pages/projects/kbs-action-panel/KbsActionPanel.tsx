@@ -1,0 +1,58 @@
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import HealthAndSafetyOutlinedIcon from '@mui/icons-material/HealthAndSafetyOutlined';
+import { Accordion, AccordionDetails, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { useFetchClinicalTrial } from '../../../api/hooks/useFetchClinicalTrial';
+import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTrial';
+import { TaskAccordionSummary } from '../../../components/action-panels/styles';
+import { dataTestId } from '../../../utils/dataTestIds';
+import { KbsAssessmentForm } from './_components/KbsAssessmentForm';
+import { KbsAssessmentFormSkeleton } from './_components/KbsAssessmentFormSkeleton';
+
+interface KbsActionPanelProps {
+  projectIdentifier: string;
+}
+
+/**
+ * Side panel on the project landing page where the project manager answers whether the project must be reported
+ * to KBS. The panel is only rendered for projects and users that qualify, see {@link canSeeKbsPanel}
+ */
+export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
+  const { t } = useTranslation();
+
+  const clinicalTrialQuery = useFetchClinicalTrial(projectIdentifier);
+  const hasFetchedAnswer = clinicalTrialQuery.data !== undefined;
+  const savedClinicalTrial = clinicalTrialQuery.data ?? null;
+  const savedAnswer = savedClinicalTrial?.value.reportable ?? null;
+  const clinicalTrialMutation = useUpdateClinicalTrial(projectIdentifier, savedClinicalTrial);
+
+  return (
+    <Accordion
+      defaultExpanded
+      elevation={3}
+      data-testid={dataTestId.kbsActionPanel.accordion}
+      sx={{
+        bgcolor: 'background.paper',
+        '& .MuiAccordionSummary-content': { alignItems: 'center', gap: '0.5rem' },
+      }}>
+      <TaskAccordionSummary sx={{ borderLeftColor: 'project.main' }} expandIcon={<ExpandMoreIcon fontSize="large" />}>
+        <HealthAndSafetyOutlinedIcon aria-hidden="true" />
+        <Typography sx={{ fontWeight: 'bold', flexGrow: 1 }}>{t('kbs')}</Typography>
+      </TaskAccordionSummary>
+      <AccordionDetails aria-busy={clinicalTrialQuery.isPending}>
+        {clinicalTrialQuery.isPending && <KbsAssessmentFormSkeleton />}
+        {clinicalTrialQuery.isError && !hasFetchedAnswer && (
+          <Typography>{t('feedback.error.get_clinical_trial')}</Typography>
+        )}
+        {hasFetchedAnswer && (
+          <KbsAssessmentForm
+            key={savedAnswer ?? ''}
+            savedAnswer={savedAnswer}
+            isSaving={clinicalTrialMutation.isPending}
+            onSave={(reportable) => clinicalTrialMutation.mutate({ reportable })}
+          />
+        )}
+      </AccordionDetails>
+    </Accordion>
+  );
+};
