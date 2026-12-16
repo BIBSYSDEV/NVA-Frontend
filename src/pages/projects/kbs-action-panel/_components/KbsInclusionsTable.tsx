@@ -78,10 +78,7 @@ export const KbsInclusionsTable = ({
         })}
       </TableBody>
       <TableFooter>
-        <TableRow
-          aria-live="polite"
-          aria-atomic="true"
-          sx={(theme) => ({ '& td': { fontSize: theme.typography.body2.fontSize, color: 'text.primary' } })}>
+        <TableRow sx={(theme) => ({ '& td': { fontSize: theme.typography.body2.fontSize, color: 'text.primary' } })}>
           <TableCell>{t('kbs_total')}</TableCell>
           <TableCell align="right">{sumInclusionCounts(counts)}</TableCell>
         </TableRow>

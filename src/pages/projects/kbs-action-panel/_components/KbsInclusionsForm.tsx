@@ -20,6 +20,7 @@ interface KbsInclusionsFormProps {
   periodIdentifier: string;
   organizations: ClinicalTrialOrganization[];
   savedReport: WithEtag<ClinicalTrialSubmission> | null;
+  onSubmitted: () => void;
 }
 
 export const KbsInclusionsForm = ({
@@ -27,6 +28,7 @@ export const KbsInclusionsForm = ({
   periodIdentifier,
   organizations,
   savedReport,
+  onSubmitted,
 }: KbsInclusionsFormProps) => {
   const { t } = useTranslation();
   const [counts, setCounts] = useState(() => getInclusionCounts(organizations, savedReport?.value ?? null));
@@ -35,10 +37,18 @@ export const KbsInclusionsForm = ({
   const reportMutation = useUpdateClinicalTrialReport(projectIdentifier, periodIdentifier, savedReport);
   const isEditable = canEditClinicalTrialInclusions(savedReport?.value.status);
 
-  const submitInclusions = () =>
-    reportMutation.mutate(toClinicalTrialInclusions(organizations, counts), {
-      onSuccess: () => setConfirmSubmit(false),
-    });
+  // NOTE: The callbacks given to `mutate` are dropped if the component unmounts before the mutation settles, which
+  // this form does on success: saving refetches the numbers, and the new ETag gives the form a new key
+  const submitInclusions = async () => {
+    try {
+      await reportMutation.mutateAsync(toClinicalTrialInclusions(organizations, counts));
+      setConfirmSubmit(false);
+      onSubmitted();
+    } catch {
+      // NOTE: The mutation has already said what went wrong. Catching here only keeps the rejection from going
+      // unhandled, and leaves the dialog open so the user can try again
+    }
+  };
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

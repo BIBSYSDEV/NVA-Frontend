@@ -16,6 +16,7 @@ interface KbsReportableSectionProps {
   organizations: ClinicalTrialOrganization[];
   savedReport: WithEtag<ClinicalTrialSubmission> | null;
   onRemove: () => void;
+  onSubmitted: () => void;
 }
 
 export const KbsReportableSection = ({
@@ -24,6 +25,7 @@ export const KbsReportableSection = ({
   organizations,
   savedReport,
   onRemove,
+  onSubmitted,
 }: KbsReportableSectionProps) => {
   const { t } = useTranslation();
 
@@ -41,6 +43,7 @@ export const KbsReportableSection = ({
           periodIdentifier={period.identifier}
           organizations={organizations}
           savedReport={savedReport}
+          onSubmitted={onSubmitted}
         />
       ) : (
         <Typography>{t('kbs_no_period')}</Typography>
