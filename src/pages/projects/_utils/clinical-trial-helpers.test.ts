@@ -15,7 +15,7 @@ import {
   getCurrentClinicalTrialPeriod,
   canSubmitInclusions,
   getInclusionCounts,
-  isInclusionCount,
+  canBeInclusionCount,
   sumInclusionCounts,
   toClinicalTrialInclusions,
   toInclusionCount,
@@ -158,8 +158,16 @@ describe('toClinicalTrialInclusions()', () => {
     });
   });
 
-  test('Sends an empty field as zero, since the API rejects an organization without a count', () => {
-    const counts = { [osloHospital.id]: null };
+  test('Leaves out an organization with an empty field rather than claiming a zero for it', () => {
+    const counts = { [osloHospital.id]: 12, [bergenHospital.id]: null };
+
+    expect(toClinicalTrialInclusions([osloHospital, bergenHospital], counts)).toEqual({
+      inclusions: [{ organization: osloHospital.id, count: 12 }],
+    });
+  });
+
+  test('Sends a reported zero, which is an answer rather than an empty field', () => {
+    const counts = { [osloHospital.id]: 0 };
 
     expect(toClinicalTrialInclusions([osloHospital], counts)).toEqual({
       inclusions: [{ organization: osloHospital.id, count: 0 }],
@@ -167,24 +175,24 @@ describe('toClinicalTrialInclusions()', () => {
   });
 });
 
-describe('isInclusionCount()', () => {
+describe('canBeInclusionCount()', () => {
   test('Accepts a whole number', () => {
-    expect(isInclusionCount('12')).toBe(true);
+    expect(canBeInclusionCount('12')).toBe(true);
   });
 
-  test('Accepts an empty field, since it is on its way to becoming a number', () => {
-    expect(isInclusionCount('')).toBe(true);
+  test('Accepts an emptied field, so that the last digit can be deleted', () => {
+    expect(canBeInclusionCount('')).toBe(true);
   });
 
   test('Rejects rather than corrects the values a number input would have let through', () => {
-    expect(isInclusionCount('-1')).toBe(false);
-    expect(isInclusionCount('2.5')).toBe(false);
-    expect(isInclusionCount('1e3')).toBe(false);
+    expect(canBeInclusionCount('-1')).toBe(false);
+    expect(canBeInclusionCount('2.5')).toBe(false);
+    expect(canBeInclusionCount('1e3')).toBe(false);
   });
 
   test('Rejects text', () => {
-    expect(isInclusionCount('abc')).toBe(false);
-    expect(isInclusionCount('1 2')).toBe(false);
+    expect(canBeInclusionCount('abc')).toBe(false);
+    expect(canBeInclusionCount('1 2')).toBe(false);
   });
 });
 
@@ -203,6 +211,11 @@ describe('toInclusionCount()', () => {
 
   test('Drops leading zeroes, since it reads the digits as a number', () => {
     expect(toInclusionCount('007')).toBe(7);
+  });
+
+  test('Reads a value that is not a count as nothing, rather than as NaN', () => {
+    expect(toInclusionCount('abc')).toBeNull();
+    expect(toInclusionCount('2.5')).toBeNull();
   });
 });
 

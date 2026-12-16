@@ -14,7 +14,7 @@ import {
  */
 export type InclusionCounts = Record<string, number | null>;
 
-/** The state the KBS panel shows in its header. Each one has its own tag and its own content */
+/** The state the KBS panel shows in its header */
 export enum ClinicalTrialTag {
   Unanswered = 'Unanswered',
   NotKbs = 'NotKbs',
@@ -25,10 +25,7 @@ export enum ClinicalTrialTag {
 }
 
 /**
- * Picks the period being reported in. The API serves the periods in order, so the newest one is the last
- *
- * NOTE: Periods do not follow the calendar, and the API has no notion of one being open or closed yet, so the
- * newest period is treated as the current one
+ * Picks the period we are currently reporting for. The API serves the periods in order, so the newest one is the last.
  */
 export const getCurrentClinicalTrialPeriod = (periods: ClinicalTrialPeriod[] | undefined) => periods?.at(-1) ?? null;
 
@@ -59,8 +56,6 @@ export const getClinicalTrialTag = (
       return ClinicalTrialTag.Reported;
     case ClinicalTrialStatus.Submitted:
       return ClinicalTrialTag.Submitted;
-    // NOTE: A withdrawn submission is one the API took back when the answer moved away from Yes, so the period is
-    // open again and reads the same as one that has never been submitted in
     case ClinicalTrialStatus.Withdrawn:
     case undefined:
       return ClinicalTrialTag.InProgress;
@@ -70,15 +65,14 @@ export const getClinicalTrialTag = (
 /**
  * Tells whether the numbers of a period can still be changed. Submitting them is final, so only two states are
  * open: a period nothing has been submitted in, and one whose submission the API withdrew when the answer moved
- * away from Yes. Naming the open states rather than the closed ones keeps a status we have yet to meet closed
+ * away from Yes.
  */
 export const canEditClinicalTrialInclusions = (reportStatus: ClinicalTrialStatus | undefined) =>
   reportStatus === undefined || reportStatus === ClinicalTrialStatus.Withdrawn;
 
 /**
- * Tells whether the numbers can be submitted. An organization cannot be left out of a submission, so each one
- * has to have been given a number first, a zero counting as an answer. There also has to be an organization to
- * report for: submitting an empty list would close the period on a report that says nothing.
+ * Tells whether the numbers can be submitted. Every organization has to have been answered, a zero counting as an
+ * answer, and there has to be at least one organization to report for.
  *
  * @param counts The counts of the form, which has one per organization
  * @returns Whether they are ready to be sent
@@ -118,38 +112,38 @@ export const sumInclusionCounts = (counts: InclusionCounts) =>
 /**
  * Turns the counts of the form into the payload the API accepts.
  *
- * NOTE: An empty field is sent as 0, since the API stores 0 rather than nothing, and rejects an organization
- * without a count
- *
  * @param organizations The organizations the project may report for
  * @param counts The counts of the form
- * @returns One inclusion per organization, in the order the organizations are served in
+ * @returns One inclusion per answered organization, in the order the organizations are served in
  */
 export const toClinicalTrialInclusions = (
   organizations: ClinicalTrialOrganization[],
   counts: InclusionCounts
 ): ClinicalTrialInclusions => ({
-  inclusions: organizations.map(({ id }) => ({ organization: id, count: counts[id] ?? 0 })),
+  inclusions: organizations.flatMap(({ id }) => {
+    const count = counts[id];
+    return count === null ? [] : [{ organization: id, count }];
+  }),
 });
 
 /**
- * Tells whether what the user has typed can become a patient count, so that the keystroke can be refused rather
- * than its characters removed. Stripping would turn `2.5` into 25 and `-1` into 1, which is a different number
- * than the one that was rejected, and the user has no way of telling that it happened.
+ * Tells whether the field may hold what the user has typed, which is what decides whether the keystroke is taken.
+ * An empty field is allowed through even though it is not a count, since it is what a field being cleared looks
+ * like, and refusing it would leave the old number stuck there.
  *
  * NOTE: The field is a text field rather than `type="number"` on purpose. A number input still accepts `-`, `.`
  * and `e` as keystrokes, and reports its value as an empty string when they make it invalid, so the field would
- * show something the state cannot see. Reading the text ourselves is what makes the invalid values preventable
+ * show something the state cannot see. Reading the text ourselves is what makes the invalid values preventable.
  *
  * @param value What the user has typed
  * @returns Whether it is digits, or empty
  */
-export const isInclusionCount = (value: string) => /^\d*$/.test(value);
+export const canBeInclusionCount = (value: string) => /^\d*$/.test(value);
 
 /**
- * Reads a patient count the user has typed. Only call it for a value {@link isInclusionCount} accepts.
+ * Reads a patient count the user has typed.
  *
  * @param value What the user has typed
- * @returns The number, or null for an empty field
+ * @returns The number, or null for an empty field or anything that is not a count
  */
-export const toInclusionCount = (value: string) => (value === '' ? null : Number(value));
+export const toInclusionCount = (value: string) => (canBeInclusionCount(value) && value !== '' ? Number(value) : null);

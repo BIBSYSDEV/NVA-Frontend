@@ -5,7 +5,7 @@ import { dataTestId } from '../../../../utils/dataTestIds';
 import { getLanguageString } from '../../../../utils/translation-helpers';
 import {
   InclusionCounts,
-  isInclusionCount,
+  canBeInclusionCount,
   sumInclusionCounts,
   toInclusionCount,
 } from '../../_utils/clinical-trial-helpers';
@@ -57,7 +57,7 @@ export const KbsInclusionsTable = ({
                     // NOTE: An invalid value is refused rather than corrected, so that the field keeps the number
                     // the user last typed instead of a different one derived from what they just tried
                     onChange={({ target: { value } }) => {
-                      if (isInclusionCount(value)) {
+                      if (canBeInclusionCount(value)) {
                         onChange({ ...counts, [organization.id]: toInclusionCount(value) });
                       }
                     }}
