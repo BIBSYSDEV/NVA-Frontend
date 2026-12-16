@@ -46,7 +46,6 @@ export interface ClinicalTrialPeriodsResponse {
   periods: ClinicalTrialPeriod[];
 }
 
-/** The patients one organization has included in a period, as the API serves it inside a submission */
 export interface ClinicalTrialInclusion {
   type: 'Inclusion';
   organization: string;
@@ -54,18 +53,16 @@ export interface ClinicalTrialInclusion {
 }
 
 /**
- * What the API accepts when inclusions are written. It names each organization and its number and nothing else:
- * the kind of each entry, and the status of the submission they make up, are the API's to decide
+ * What the API accepts when inclusions are written. It names each organization and its number and nothing else
  */
 export interface ClinicalTrialInclusions {
   inclusions: Omit<ClinicalTrialInclusion, 'type'>[];
 }
 
 /**
- * The inclusions a project has submitted in one period. Writing them is what submits them, so the API decides the
- * status rather than taking it from us: it sets {@link ClinicalTrialStatus.Submitted} on a write, and
- * {@link ClinicalTrialStatus.Withdrawn} by itself when the project's answer moves away from
- * {@link ClinicalTrialReportable.Yes}, which opens the period again
+ * The inclusions a project has submitted in one period. The API decides the status: it sets
+ * {@link ClinicalTrialStatus.Submitted} on a write, and {@link ClinicalTrialStatus.Withdrawn} by itself when the
+ *  project's answer moves away from {@link ClinicalTrialReportable.Yes}, which opens the period again
  */
 export interface ClinicalTrialSubmission {
   type: 'Submission';
@@ -77,7 +74,6 @@ export interface ClinicalTrialSubmission {
 }
 
 /**
- * How a submission appears in the list on the assessment, which names the periods a project has submitted in
- * without repeating their numbers
+ * How a submission appears in the list on the assessments
  */
 export type ClinicalTrialSubmissionSummary = Omit<ClinicalTrialSubmission, 'project' | 'inclusions'>;
