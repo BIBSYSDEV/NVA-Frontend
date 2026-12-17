@@ -3,7 +3,7 @@ import { RoleName } from '../../../types/user.types';
 import { UrlPathTemplate } from '../../urlPaths';
 import { defaultUserAttributes, userWithRoles } from '../harness/auth';
 import { renderApp } from '../harness/renderApp';
-import { waitForAppToRender } from '../harness/waitForAppToRender';
+import { waitForAppToRender } from '../harness/wait-for-app-to-render';
 
 describe('renderApp', () => {
   test('renders the app itself, not the spinner it starts out as', async () => {

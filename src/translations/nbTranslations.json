@@ -8,6 +8,7 @@
   "add_file": "Legg til fil",
   "add_project": "Legg til prosjekt",
   "approval": "Godkjenning",
+  "approval_of_rek_project_cannot_be_changed": "Godkjenningen kan foreløpig ikke endres for prosjekter fra REK.",
   "approved": "Godkjent",
   "authorization": {
     "about_terms": "Brukervilkår og personvernerklæring for Nasjonalt vitenarkiv",
@@ -549,6 +550,7 @@
       "disabled_description": "$t(editor.vocabulary_status.Disabled): Er ikke tilgjengelig"
     }
   },
+  "eea": "EØS",
   "export_dataset_for_nvi_report": "Eksporter datagrunnlag for NVI-rapport",
   "export_dataset_for_nvi_report_description": "<p>Filen inneholder NVI-kandidater som er godkjent eller fortsatt under kontroll. </p><p>Kandidater som er avvist av en eller flere institusjoner er ikke med i oversikten.</p>",
   "export_limit_reached": "Bare de første {{limit}} resultatene ble eksportert. Avgrens søket for å eksportere de resterende resultatene.",
@@ -566,6 +568,8 @@
       "add_role": "Kunne ikke legge til rolle",
       "an_error_occurred": "En feil oppstod",
       "approve_doi_request": "Kunne ikke godkjenne DOI-forespørsel",
+      "clinical_trial_changed": "KBS-vurderingen ble lagret av noen andre i mellomtiden. Visningen er oppdatert med det nyeste svaret",
+      "clinical_trial_report_changed": "Pasienttallene ble lagret av noen andre i mellomtiden. Visningen er oppdatert med de nyeste tallene",
       "copy_reference": "Kunne ikke kopiere referanse",
       "create_customer": "Kunne ikke opprette institusjon",
       "create_doi_request": "Kunne ikke opprette DOI-forespørsel",
@@ -590,6 +594,9 @@
       "generate_nvi_report_timeout": "Tidsavbrudd: rapporten ble ikke ferdig generert innen {{seconds}} sekunder. Prøv igjen senere.",
       "get_affiliation_name": "Kunne ikke hente navn på tilknytning for {{unitUri}}",
       "get_channel_claim": "Kunne ikke hente kanaleierskap",
+      "get_clinical_trial": "Kunne ikke hente KBS-vurdering",
+      "get_clinical_trial_periods": "Kunne ikke hente KBS-perioder",
+      "get_clinical_trial_report": "Kunne ikke hente pasienttall",
       "get_curators_for_institution": "Kunne ikke hente kuratorer",
       "get_customer": "Kunne ikke hente kundeinstitusjon",
       "get_customers": "Kunne ikke hente kundeinstitusjoner",
@@ -648,6 +655,8 @@
       "set_channel_claim": "Kunne ikke sette kanaleierskap",
       "storing_orcid_credentials": "Kunne ikke lagre orcid-data",
       "ticket_ownership_update_failed": "Flytting av oppgave feilet",
+      "update_clinical_trial": "Kunne ikke lagre KBS-vurdering",
+      "update_clinical_trial_report": "Kunne ikke lagre pasienttall",
       "update_customer": "Kunne ikke oppdatere institusjon",
       "update_doi_agent": "Kunne ikke oppdatere DOI-konfigurasjon",
       "update_import_status": "Kunne ikke oppdatere importstatus",
@@ -700,6 +709,8 @@
       "send_message": "Melding sendt",
       "set_channel_claim": "Kanaleierskap ble oppdatert",
       "ticket_ownership_updated": "Oppgaven ble flyttet til ny institusjon",
+      "update_clinical_trial": "KBS-vurderingen ble lagret",
+      "update_clinical_trial_report": "Pasienttallene ble lagret",
       "update_customer": "Institusjon er oppdatert",
       "update_institution_user": "Bruker er oppdatert",
       "update_nvi_period": "NVI-perioden ble oppdatert",
@@ -768,14 +779,58 @@
   "institution_support": "Institusjonens brukerstøtte",
   "institutions_service_support": "Institusjonenes brukerstøtte",
   "internal_file_info_description": "Velg “Åpen fil” for forskningsresultater som skal gjøres åpent tilgjengelige. Husk å velge korrekt lisens. Kurator kan bistå deg med dette. Velg “Intern fil” for dokumenter som kun skal deles med kurator, for eksempel forfatteravtaler og lignende.",
+  "kbs": "KBS",
+  "kbs_change_answer": "Endre svar",
+  "kbs_inclusions_not_started_description": "Prosjektet oppfyller kravet til KBS-rapportering, men skal ikke rapporteres i denne KBS-perioden",
+  "kbs_new_patients_for_period": "Nye pasienter for {{period}}",
+  "kbs_no_period": "Det finnes ingen KBS-periode å rapportere pasienttall i",
+  "kbs_not_kbs_description": "Prosjektet oppfyller ikke kravet til KBS-rapportering, og skal ikke rapporteres",
+  "kbs_patients": "Pasienter",
+  "kbs_postponed_answer": "Ja, men ingen inklusjoner denne perioden",
+  "kbs_remove_from_reporting": "Fjern fra KBS-rapportering",
+  "kbs_remove_from_reporting_description": "Trykk på «Fjern fra KBS-rapportering» om prosjektet ikke skal rapporteres",
+  "kbs_reportable_description": "Prosjektet oppfyller kravet til KBS-rapportering",
+  "kbs_reporting": "KBS-rapportering",
+  "kbs_requirement_question": "Prosjektet oppfyller kravet til KBS-rapportering?",
+  "kbs_submit": "Lever",
+  "kbs_submit_inclusions_description": "Når du leverer pasienttallene, kan de ikke endres senere. Er du sikker på at du vil levere?",
+  "kbs_submit_inclusions_title": "Lever pasienttall for {{period}}?",
+  "kbs_tag_in_progress": "Pågår",
+  "kbs_tag_inclusions_not_started": "Ikke startet inklusjoner",
+  "kbs_tag_not_kbs": "Ikke KBS",
+  "kbs_tag_reported": "Rapportert",
+  "kbs_tag_submitted": "Levert",
+  "kbs_tag_unanswered": "Ubesvart",
+  "kbs_total": "Totalt",
   "keep_all_contributors": "Behold bidragsytere fra både {{sourceType}} og publisert resultat",
   "keep_contributors_from_published_result": "Behold kun bidragsytere fra publisert resultat",
   "keep_contributors_from_source_result": "Behold kun bidragsytere fra {{sourceType}}",
+  "last_updated": "Sist oppdatert",
   "licenses": {
     "additional_info": {
       "cc0": "<p>Se <link1>åndsverksloven</link1> §3, §8, §11 og §14</p>"
     },
+    "deed": {
+      "attribution": "<p>Veiledningspunktene er basert på <chooseALicenseLink>choosealicense.com</chooseALicenseLink> (GitHub), lisensiert <ccLink>CC BY 3.0</ccLink> — bearbeidet og oversatt for NVA.</p>",
+      "conditions": "Vilkår",
+      "disclaimer": "Denne siden er en uoffisiell norsk veiledning. Den er ikke en oversettelse av lisensen og har ingen juridisk gyldighet. Kun den engelske originalteksten, lenket øverst på siden, er juridisk bindende. Siden finnes utelukkende for å hjelpe deg med å finne rett lisens.",
+      "limitations": "Begrensninger",
+      "official_license_text": "Offisiell lisenstekst",
+      "permissions": "Tillatelser",
+      "summary": "Kort forklart",
+      "version_note": {
+        "agpl_3_0": "To varianter i full liste: AGPL-3.0-or-later («versjon 3 eller enhver senere versjon») og AGPL-3.0-only. Velg den varianten koden faktisk erklærer.",
+        "gpl_2_0": "To varianter i full liste: GPL-2.0-or-later («versjon 2 eller enhver senere versjon» — CRAN-konvensjonen «GPL (>= 2)») og GPL-2.0-only (kun versjon 2, f.eks. Linux-kjernen). Velg den varianten koden faktisk erklærer.",
+        "gpl_3_0": "I NVAs meny: Valget «GNU GPL v3» i kortlista tilsvarer «versjon 3 eller enhver senere versjon» (SPDX: GPL-3.0-or-later). Står det ikke «or any later version» i koden? Velg GPL-3.0-only fra full liste.",
+        "lgpl_3_0": "To varianter i full liste: LGPL-3.0-or-later («versjon 3 eller enhver senere versjon») og LGPL-3.0-only. Velg den varianten koden faktisk erklærer."
+      },
+      "version_scope": "Versjon"
+    },
     "description": {
+      "agpl_3_0": "<p>GPL v3 med én tilleggsklausul: også brukere som samhandler med koden over nettverk (f.eks. en webtjeneste), har rett til kildekoden. Vanlig for forskningsverktøy som kjøres som tjeneste.</p>",
+      "apache_2_0": "<p>Permissiv som MIT, men med uttrykkelig patentlisens fra bidragsyterne — derfor foretrukket i større prosjekter og industrisamarbeid.</p>",
+      "bsd_2_clause": "<p>Som BSD 3-Clause, men uten markedsføringsklausulen — funksjonelt svært lik MIT. Kjent som «FreeBSD-lisensen».</p>",
+      "bsd_3_clause": "<p>Permissiv, med én tilleggsklausul: bidragsyternes navn kan ikke brukes i markedsføring av avledede produkter. Standardlisensen i det vitenskapelige Python-økosystemet (NumPy, SciPy, pandas).</p>",
       "cc0": "<p>Verket er frigitt til offentlig bruk, uten opphavsrettigheter, så langt loven tillater.</p><p>Brukes denne lisensen, last opp et dokument der du begrunner hvorfor.</p>",
       "cc_by": "<p>Brukeren kan: kopiere, dele og endre verket for alle typer bruk, også kommersielle.</p><p>Brukeren må: gi riktig kreditering og si fra om endringer.</p>",
       "cc_by_nc": "<p>Brukeren kan: kopiere, dele og endre verket, men kun for ikke-kommersielle formål.</p><p>Brukeren må: gi riktig kreditering og si fra om endringer.</p>",
@@ -784,9 +839,21 @@
       "cc_by_nd": "<p>Brukeren kan: kopiere og dele verket for alle typer bruk, også kommersielle.</p><p>Brukeren kan ikke: endre eller tilpasse verket.</p><p>Brukeren må: gi riktig kreditering.</p>",
       "cc_by_sa": "<p>Brukeren kan: kopiere, dele og endre verket for alle typer bruk, også kommersielle.</p><p>Brukeren må: gi riktig kreditering, si fra om endringer, og bruke samme lisens for det nye verket.</p>",
       "copyright_act": "<p>Dette materialet kan kun brukes innenfor de rammene som lov om opphavsrett til åndsverk (åndsverksloven) gir:</p><ul><li>Brukeren kan lese og lenke til materialet.</li><li>Brukeren kan sitere fra materialet i samsvar med god skikk, og så langt formålet tilsier det.</li><li>Brukeren kan kopiere materialet til privat bruk, inkludert deling i privat krets og til personlig yrkesmessig bruk.</li></ul><p>Dersom brukeren ønsker å benytte materialet på en annen måte, for eksempel til re-publisering, må brukeren innhente samtykke direkte fra rettighetshaver (den fysiske eller juridiske personen som har immateriell rettighet til materiale).</p>",
+      "eupl_1_2": "<p>EU-kommisjonens lisens for offentlig sektor: copyleft med en kompatibilitetsliste som tillater videredistribusjon under bl.a. GPL. Offisiell i 23 likestilte EU-språkversjoner — norsk er ikke blant dem; for norske brukere er den engelske versjonen naturlig referanse.</p>",
+      "gpl_2_0": "<p>Eldre versjon av GPL, fortsatt svært utbredt. Uten den uttrykkelige patentlisensen fra v3. R-pakkenes vanlige erklæring «GPL (>= 2)» tilsvarer or-later-varianten; Linux-kjernen er det kjente eksemplet på only.</p>",
+      "gpl_3_0": "<p>Sterk copyleft: all avledet kode må også være GPL, og kildekoden må deles ved distribusjon. Inkluderer patentlisens. GNU-prosjektets hovedlisens, utbredt i akademisk programvare.</p>",
+      "lgpl_3_0": "<p>Svak copyleft, laget for biblioteker: endringer i selve biblioteket må deles under samme lisens, men programmer som bare bruker biblioteket, kan ha hvilken som helst lisens.</p>",
+      "mit": "<p>Kort og permissiv: alt er tillatt så lenge lisens- og opphavsrettsmerknaden følger med. Den mest brukte programvarelisensen — over halvparten av all lisensiert kode på GitHub.</p>",
+      "mpl_2_0": "<p>Copyleft på filnivå — en mellomting mellom permissive lisenser og GPL: endrede MPL-filer forblir åpne, men kan inngå i større verk med annen lisens.</p>",
       "older_licenses": "Skal du registrere et eldre forskningsresultat som ble publisert med en tidligere lisensversjon, trykk på \"Vis alle tidligere versjoner\" i nedtrekksmenyen for å finne riktig lisens"
     },
     "labels": {
+      "agpl_3_0": "GNU AGPL v3",
+      "agpl_3_0_only": "GNU AGPL v3 (kun denne versjonen)",
+      "agpl_3_0_or_later": "GNU AGPL v3 eller senere",
+      "apache_2_0": "Apache License 2.0",
+      "bsd_2_clause": "BSD 2-Clause",
+      "bsd_3_clause": "BSD 3-Clause",
       "cc0": "CC0 ({{version}})",
       "cc_by": "CC BY ({{version}})",
       "cc_by_nc": "CC BY-NC ({{version}})",
@@ -796,6 +863,17 @@
       "cc_by_nd_nc": "CC BY-ND-NC ({{version}})",
       "cc_by_sa": "CC BY-SA ({{version}})",
       "copyright_act": "Generelle bruksvilkår",
+      "eupl_1_2": "EUPL 1.2",
+      "gpl_2_0": "GNU GPL v2",
+      "gpl_2_0_only": "GNU GPL v2 (kun denne versjonen)",
+      "gpl_2_0_or_later": "GNU GPL v2 eller senere",
+      "gpl_3_0_only": "GNU GPL v3 (kun denne versjonen)",
+      "gpl_3_0_or_later": "GNU GPL v3",
+      "lgpl_3_0": "GNU LGPL v3",
+      "lgpl_3_0_only": "GNU LGPL v3 (kun denne versjonen)",
+      "lgpl_3_0_or_later": "GNU LGPL v3 eller senere",
+      "mit": "MIT",
+      "mpl_2_0": "Mozilla Public License 2.0",
       "older_licenses": "Eldre lisenser"
     },
     "links": {
@@ -809,9 +887,107 @@
       "cc_by_sa": "https://creativecommons.org/licenses/by-sa/{{version}}/deed.no"
     },
     "read_more_about_license": "Les mer om {{license}}",
+    "rules": {
+      "commercial_use": {
+        "description": "Koden kan brukes til kommersielle formål.",
+        "label": "Kommersiell bruk",
+        "term": "commercial use"
+      },
+      "disclose_source": {
+        "description": "Kildekoden må gjøres tilgjengelig når koden distribueres.",
+        "label": "Del kildekoden",
+        "term": "disclose source"
+      },
+      "disclose_source_for_file": {
+        "description": "Kildekode for filene som er under lisensen, må gjøres tilgjengelig ved distribusjon.",
+        "label": "Del kildekoden (filnivå)",
+        "term": "disclose source"
+      },
+      "disclose_source_for_library": {
+        "description": "Kildekoden til selve biblioteket må gjøres tilgjengelig ved distribusjon.",
+        "label": "Del kildekoden (biblioteket)",
+        "term": "disclose source"
+      },
+      "distribution": {
+        "description": "Koden kan videredeles, i original eller endret form.",
+        "label": "Distribusjon",
+        "term": "distribution"
+      },
+      "document_changes": {
+        "description": "Vesentlige endringer i koden må dokumenteres.",
+        "label": "Oppgi endringer",
+        "term": "state changes"
+      },
+      "include_copyright": {
+        "description": "En kopi av lisensen og opphavsrettsmerknaden må følge med koden.",
+        "label": "Lisens- og opphavsrettsmerknad",
+        "term": "license and copyright notice"
+      },
+      "liability": {
+        "description": "Forfatterne kan ikke holdes ansvarlige for skader eller tap.",
+        "label": "Ansvarsfraskrivelse",
+        "term": "liability"
+      },
+      "modifications": {
+        "description": "Koden kan endres og bearbeides.",
+        "label": "Endring",
+        "term": "modification"
+      },
+      "network_use_disclose": {
+        "description": "Brukere som samhandler med koden over nettverk, har rett til å få kildekoden.",
+        "label": "Nettverksbruk er distribusjon",
+        "term": "network use is distribution"
+      },
+      "non_endorsement": {
+        "description": "Bidragsyternes navn kan ikke brukes til å promotere avledede produkter uten samtykke.",
+        "label": "Ingen bruk av navn i markedsføring",
+        "term": "non-endorsement"
+      },
+      "patent_use": {
+        "description": "Bidragsyterne gir uttrykkelig lisens til sine patenter som dekkes av bidraget.",
+        "label": "Patentbruk",
+        "term": "patent use"
+      },
+      "private_use": {
+        "description": "Koden kan brukes og endres privat, uten forpliktelser.",
+        "label": "Privat bruk",
+        "term": "private use"
+      },
+      "same_license": {
+        "description": "Bearbeidelser må distribueres under samme lisens.",
+        "label": "Samme lisens",
+        "term": "same license"
+      },
+      "same_license_for_file": {
+        "description": "Endrede filer forblir under lisensen; de kan kombineres med filer under andre lisenser.",
+        "label": "Samme lisens (filnivå)",
+        "term": "same license, file-based"
+      },
+      "same_license_for_library": {
+        "description": "Endringer i selve biblioteket må dele lisens; programmer som bare bruker biblioteket, kan ha en annen.",
+        "label": "Samme lisens (biblioteket)",
+        "term": "same license, library-based"
+      },
+      "same_license_with_compatibility": {
+        "description": "Bearbeidelser distribueres under EUPL eller en lisens fra kompatibilitetslisten i lisensens vedlegg.",
+        "label": "Samme eller kompatibel lisens",
+        "term": "same license, with compatibility list"
+      },
+      "trademark_use": {
+        "description": "Lisensen gir ingen rett til å bruke navn, logo eller varemerker.",
+        "label": "Ingen varemerkerettigheter",
+        "term": "trademark use"
+      },
+      "warranty": {
+        "description": "Koden leveres «som den er», uten noen form for garanti.",
+        "label": "Ingen garanti",
+        "term": "warranty"
+      }
+    },
     "terms_of_use_under_the_copyright_act": "<h1>$t(licenses.labels.copyright_act)</h1><p>Disse bruksvilkårene beskriver lovlig bruk av materiale som er gjort tilgjengelig i Nasjonalt vitenarkiv og som er merket med «generelle bruksvilkår».</p><ul><li>Du kan fritt lese og lenke til materialet.<ul><li>Du kan fritt lese materialet og dele lenke til det, for eksempel i e-post, eller på en nettside.</li></ul></li><li>Du kan sitere fra materialet i tråd med god skikk og så langt formålet tilsier det, jf. åndsverkloven § 29.<ul><li>Sitatet må settes inn i en relevant sammenheng og ikke endre verkets karakter.</li><li>Oppgi alltid kilde og opphaver, så langt det er praktisk mulig, jf. § 5.</li></ul></li><li>Du kan lage kopier til privat bruk, inkludert deling i nær personkrets og til personlig yrkesmessig bruk.  Med «privat bruk» menes at kopien kun skal brukes i en begrenset krets eller av deg selv, og altså ikke deles med allmennheten eller brukes kommersielt. Dette kan for eksempel være:<ul><li>Privat bruk: for eksempel laste ned en artikkel for å senere bruke eller dele den med en venn eller et familiemedlem.</li><li>Privat yrkesmessig bruk: for eksempel laste ned en artikkel for å forberede en forelesning, eller ta med et dokument hjem for selvstudium.</li></ul></li></ul><strong>Når må du ha tillatelse?</strong><p>Dersom du ønsker å bruke materialet på annen måte – for eksempel publisere det et annet sted, bruke det i nye publikasjoner, eller gjøre hele verket tilgjengelig utenfor NVA – må du innhente tillatelse fra rettighetshaver. Slike handlinger omfattes av opphavspersonens enerett etter åndsverkloven § 3.</p><strong>Er du i tvil?</strong><p>Hvis du er usikker på om du har rett til å bruke materialet slik du planlegger, anbefales det å kontakte rettighetshaver – eller din institusjon for veiledning.</p><hr/><p>Dersom du er rettighetshaver til et åndsverk som har fått denne lisensen og er uenig i at materialet kan brukes som beskrevet over, så må du ta kontakt med utgiveren (institusjonen eller tidsskriftet) som har publisert det.</p><p>Dersom det ikke er mulig å kontakte utgiveren, kan du ta kontakt med tjenestelevandøren for NVA, Sikt: <link1>Henvendelse om opphavsrett</link1>.</p>"
   },
   "linked_book_missing_isbn_description": "<p>Dette resultatet vil ikke bli kandidat for rapportering til Norsk vitenskapsindeks (NVI) siden den tilknyttede boken mangler ISBN.</p><p>Oppgi ISBN ved å velge «Gå til bok» og deretter redigere boken.</p>",
+  "loading_kbs_assessment": "Laster KBS-vurdering",
   "log": {
     "hidden_file_added": "Skjult fil lagt til",
     "hidden_files_on_registration_one": "Registreringen har {{count}} skjult fil",
@@ -989,6 +1165,8 @@
     "roles": {
       "app_admin": "Systemadministrator",
       "app_admin_description": "Registrerer nye institusjoner i tjenesten og tildeler rollen Administrator.",
+      "clinical_trial_admin": "KBS-administrator",
+      "clinical_trial_admin_description": "Kan se og behandle KBS-vurderinger for alle prosjekter.",
       "creator": "Registrator",
       "creator_description": "Kan registrere publikasjoner og andre ressurser.",
       "curator": "Kurator",
@@ -1019,6 +1197,7 @@
   "no_search_results_found_with_search": "<span><icon /><heading>Ingen treff</heading></span><p>Vi fant dessverre ikke noe som passer med søket ditt.</p>",
   "no_search_results_list_default": "<p>Tips til søk:</p><ul><li>Fjern en eller flere avgrensninger i søket</li><li>Sjekk at søkeordet er skrevet korrekt</li><li>Prøv en annen skriveform av søkeordet</li><li>Prøv med et synonym</li><li>Oversett søkeordet til bokmål, nynorsk eller engelsk</li></ul>",
   "no_search_results_list_person": "<p>Tips til søk:</p><ul><li>Fjern en eller flere avgrensninger i søket</li><li>Sjekk at navnet er skrevet korrekt</li><li>Prøv en annen skrivemåte</li><li>Prøv med eller uten mellomnavn</li></ul>",
+  "norway": "Norge",
   "number_of_candidates": "Antall kandidater",
   "nvi_admin_publication_points_numbers": "<p><b>{{approvals}} resultat</b> er godkjent av alle, og de gir <b>{{publication_points}} publiseringspoeng.</b><link></p>",
   "nvi_admin_reporting_status_numbers": "<p><b>{{num_results}} resultat</b> er kandidater for rapportering. Det er <b>{{percentage}}%</b> av antall resultat rapportert i {{previous_year}}.</p>",
@@ -1038,6 +1217,7 @@
   "nvi_year": "NVI-år",
   "only_academic_chapter_category_available": "Kun Vitenskapelig kapittel er tilgjengelig for denne listen",
   "only_book_and_report_categories_available": "Kun bok- og rapportkategorier er tilgjengelige for denne listen",
+  "only_project_manager_can_change_approval": "Bare prosjektleder kan legge til, bytte eller fjerne godkjenningen.",
   "overview_over_administrators": "Oversikt over administratorer",
   "overwrite": "Overskriv",
   "owner_institution": "Eierinstitusjon",
@@ -1165,6 +1345,7 @@
   "publication_points_description": "Tabellen viser kandidater ved hver institusjon som er godkjent per nå og hvilke som mangler godkjenning av samarbeidende institusjoner.",
   "publication_points_description_more": "Kandidatene er lagt på den eller de enhetene hvor de er registrert. En kandidat kan være registrert på flere enheter. Kandidater i eventuell tvist vises ikke.",
   "published_result": "Publisert resultat",
+  "recruitment_period": "Rekrutteringsperiode",
   "reference": "Referanse",
   "reference_format": "Referanseformat",
   "reference_format_bibtex": "BibTeX",
@@ -1350,6 +1531,7 @@
       "institution_prefers_cc_by": "Din institusjon har en <0>rettighetspolitikk</0> som anbefaler CC-BY.",
       "institution_rights_policy_opt_out_instructions": "Om du ønsker å reservere deg fra institusjonens rettighetspolitikk, så må du sjekke om dette kan gjøres ved din institusjon. Kontakt kuratorstøtte.",
       "license": "Lisens",
+      "license_no_longer_valid": "Lisensen er ikke lenger gyldig for denne kategorien.",
       "licenses": "Lisenser",
       "link_to_resource": "Lenke til ressurs",
       "mark_if_funder_requires_rrs": "Om denne publikasjonen er finansiert av en aktør som pålegger deg å følge RRS (ref. Plan S), så markerer du det her.",
@@ -1365,6 +1547,8 @@
       "resource_has_no_files_or_links": "Ressursen har ingen filer eller lenker å publisere",
       "resource_is_a_reference": "Ressursen er en referanse og har ingen filer eller lenker å publisere",
       "show_all_older_versions": "Vis alle tidligere versjoner",
+      "show_full_license_list": "Vis full lisensliste",
+      "source_code_license_info": "<p>Lisensen informerer brukere om hvordan de kan gjenbruke det tilgjengeliggjorte materialet.</p>",
       "version_helper_text": "<p>Last opp akseptert versjon, dersom publisert versjon ikke er åpent publisert med en <ccLink>Creative Commons-lisens</ccLink>.</p><heading>Akseptert versjon (authors accepted manuscript, AAM)</heading> <p>Forfatters siste versjon etter fagfellevurdering, slik den er sendt til forlaget. Denne versjonen har ikke forlagets sidetall og grafiske stil, eller eventuelle redaksjonelle omskrivinger, som den publiserte versjonen har.</p><heading>Publisert versjon (version of records, VOR)</heading> <p>Artikkelen slik den presenteres i et tidsskrift. Denne versjonen vil inkludere redaksjonelle forbedringer, og forlagets grafiske profil. Vanligvis tilgjengelig på en utgivers nettsted, i PDF-format. Du må velge den samme Creative Commons-lisensen som artikkelen er publisert med.</p>"
     },
     "heading": {
@@ -1753,6 +1937,7 @@
         },
         "web_link": "Lenke"
       },
+      "cannot_select_category_when_file_license_is_locked": "Du kan ikke velge denne kategorien fordi resultatet har en fil du ikke kan endre, med en lisens som ikke kan brukes for den. Ta kontakt med kurator om kategorien er feil.",
       "cannot_select_degree_when_non_degree_has_open_file": "Du kan ikke velge studentoppgave når det er en åpen fil på resultatet fra før. Slett filen før du endrer kategori om kategorien er feil.",
       "cannot_select_non_degree_when_degree_has_open_file": "Du kan ikke velge annet enn studentoppgave når det er en åpen fil på gjeldende studentoppgave. Slett filen før du endrer kategori om kategorien er feil.",
       "change_registration_type": "Bytte registreringstype?",
@@ -1925,6 +2110,7 @@
     "year_published": "Publiseringsår"
   },
   "rejected": "Avvist",
+  "related_approval": "Relatert godkjenning",
   "reporting_period_text": "<p>Start- og sluttdato styrer når perioden åpnes og lukkes.</p><p>Når sluttdato er passert, lukkes perioden, og NVI-kuratorer kan ikke lenger kontrollere kandidater.</p><p>Endre sluttdato for å gjenåpne perioden. Når sluttdato er passert, kan perioden rapporteres.</p>",
   "reporting_status": "Rapporteringsstatus",
   "reporting_status_description": "<p>Tabellen viser antall kandidater for din institusjon og behandlingsstatus på disse.</p> <p>Kandidatene er lagt på den eller de enhetene hvor de er registrert. En kandidat kan være registrert på flere enheter. Kandidater i eventuell tvist vises ikke.</p>",
@@ -2009,6 +2195,7 @@
     "year_from": "Fra år",
     "year_to": "Til år"
   },
+  "search_for_approval_title_or_id": "Søk på tittel eller ID",
   "search_in_national_research_publication": "Søk i over 2 millioner publikasjoner fra forskere fra universiteter, høyskoler og forskningsinstitusjoner over hele landet.",
   "sector": "Sektor",
   "select_curator": "Velg kurator",
@@ -2038,9 +2225,13 @@
   "sort_by_sector_desc": "Sektor (Å-A)",
   "sort_by_total_number_asc": "Totalt antall (stigende)",
   "sort_by_total_number_desc": "Totalt antall (synkende)",
+  "sponsor": "Sponsor",
   "start_merging": "Start sammenslåing",
+  "start_with_approval": "Start med godkjenning",
+  "start_with_approval_description": "Hvis prosjektet har en godkjenning, så kan du starte med den og få noen felt ferdig utfylt.",
   "status_for_period": "Status for periode",
   "status_on_nvi_period": "Status på NVI-periode",
+  "study_period": "Studieperiode",
   "tasks": {
     "correction_list": "Retteliste",
     "dialogue": {

@@ -8,8 +8,12 @@ import { page } from 'vitest/browser';
 import { RootState } from '../../../redux/store';
 import { setPartialUser } from '../../../redux/userSlice';
 import { mainTheme } from '../../../themes/mainTheme';
+import { UrlPathTemplate } from '../../urlPaths';
 import { makeUser } from '../factories/user';
 import { renderWithProviders } from '../harness/renderWithProviders';
+
+/** What the probe shows when the store holds no user, which two tests below look for. */
+const noUserText = 'nobody';
 
 /**
  * Helper for setting up a basic app with providers so we can test the harness by reading the values back through the
@@ -31,7 +35,7 @@ const ProviderProbe = () => {
       <dt>Path</dt>
       <dd>{location.pathname}</dd>
       <dt>Given name</dt>
-      <dd>{givenName || 'nobody'}</dd>
+      <dd>{givenName || noUserText}</dd>
       <dt>Retry</dt>
       <dd>{String(retry)}</dd>
     </dl>
@@ -54,9 +58,9 @@ describe('renderWithProviders', () => {
   });
 
   test('renders at the given route', async () => {
-    await renderWithProviders(<ProviderProbe />, { route: '/min-side' });
+    await renderWithProviders(<ProviderProbe />, { route: UrlPathTemplate.MyPage });
 
-    await expect.element(getValueOf('/min-side')).toBeVisible();
+    await expect.element(getValueOf(UrlPathTemplate.MyPage)).toBeVisible();
   });
 
   test('renders at the root when no route is given', async () => {
@@ -74,7 +78,7 @@ describe('renderWithProviders', () => {
   test('starts the store from its initial state when nothing is preloaded', async () => {
     await renderWithProviders(<ProviderProbe />);
 
-    await expect.element(getValueOf('nobody')).toBeVisible();
+    await expect.element(getValueOf(noUserText)).toBeVisible();
   });
 
   test('hands back the store it rendered with, so a test can dispatch to it', async () => {
@@ -92,7 +96,7 @@ describe('renderWithProviders', () => {
   test('starts from a fresh store, so the test before cannot be seen', async () => {
     await renderWithProviders(<ProviderProbe />);
 
-    await expect.element(getValueOf('nobody')).toBeVisible();
+    await expect.element(getValueOf(noUserText)).toBeVisible();
   });
 
   test('turns query retries off, so a failing request settles at once', async () => {

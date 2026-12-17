@@ -44,7 +44,7 @@ import { DoiRequestMessagesColumn } from '../../messages/components/DoiRequestMe
 import { TicketMessageList } from '../../messages/components/MessageList';
 import { TicketTypeTag } from '../../messages/components/TicketTypeTag';
 import { getTicketColor } from '../../messages/utils';
-import { TaskAccordionSummary } from './styles';
+import { TaskAccordionSummary } from '../../../components/action-panels/styles';
 import { TicketAssignee } from './TicketAssignee';
 
 interface DoiRequestAccordionProps {

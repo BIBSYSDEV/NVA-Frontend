@@ -56,21 +56,17 @@ const makeAuthSession = (attributes: CustomUserAttributes) =>
 const signedOutSession = { tokens: undefined } as AuthSession;
 
 /**
- * Signs the app in, as the default user unless the test names somebody else, by deciding what the mocked
- * `fetchAuthSession` answers. Call it before rendering, since the app asks who is signed in once while it starts.
+ * Decides who the mocked `fetchAuthSession` answers with: the default user unless the test names somebody else. Call it
+ * before rendering, since the app asks who is signed in once while it starts.
  *
  * @param attributes The claims of the user to be.
  */
-export const signIn = (attributes: CustomUserAttributes = defaultUserAttributes) => {
+export const setSignedInUser = (attributes: CustomUserAttributes = defaultUserAttributes) => {
   vi.mocked(fetchAuthSession).mockResolvedValue(makeAuthSession(attributes));
 };
 
-/**
- * Leaves the app with nobody signed in, the way it finds a visitor, by deciding what the mocked `fetchAuthSession`
- * answers. It is not Amplify's `signOut`, which the app calls to end a session — this only changes the answer the next
- * render starts from.
- */
-export const signOut = () => {
+/** Leaves the mocked `fetchAuthSession` answering with nobody, the way the app finds a visitor. */
+export const setSignedOut = () => {
   vi.mocked(fetchAuthSession).mockResolvedValue(signedOutSession);
 };
 

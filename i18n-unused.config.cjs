@@ -12,7 +12,9 @@ module.exports = {
     'editor.curators.role.',
     `editor.institution.channel_claims.access_policies.`,
     'health_project_types.',
+    'licenses.deed.version_note.',
     'licenses.labels.',
+    'licenses.rules.',
     'my_page.messages.ticket_types.',
     'my_page.messages.types.',
     'privacy.disclosure_of_data.',
@@ -48,6 +50,20 @@ module.exports = {
     'feedback.error.login_failed',
     'feedback.error.login_failed_try_bankid',
     'feedback.error.login_not_completed',
+    // `LicenseRuleGroup` values passed to `t()` via a template literal:
+    'licenses.deed.conditions',
+    'licenses.deed.limitations',
+    'licenses.deed.permissions',
+    // `ApprovalRegion` values passed directly to `t()`:
+    'eea',
+    'norway',
+    // Used as `progressTitleKey` in export formats (resolved via `t(progressTitleKey)`):
+    'exporting_bibtex',
+    'exporting_csv',
+    'exporting_json_ld',
+    // Key picked by a ternary in `<Trans i18nKey={...}>`:
+    'registration.files_and_license.file_and_license_info',
+    'registration.files_and_license.source_code_license_info',
   ],
   translationContextSeparator: '__',
 };
