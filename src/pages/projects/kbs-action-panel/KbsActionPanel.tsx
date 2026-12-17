@@ -1,7 +1,7 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HealthAndSafetyOutlinedIcon from '@mui/icons-material/HealthAndSafetyOutlined';
 import { Accordion, AccordionDetails, Typography } from '@mui/material';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useFetchClinicalTrial } from '../../../api/hooks/useFetchClinicalTrial';
 import { useUpdateClinicalTrial } from '../../../api/hooks/useUpdateClinicalTrial';
@@ -39,14 +39,21 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
   const showQuestion = !isAssessed || isAnsweringAgain;
 
   // NOTE: Every one of these buttons removes itself by switching the view, which leaves keyboard focus on nothing
-  // and sends the next Tab back to the top of the page. Focus is therefore moved to the panel, which stays put.
-  // It is moved in the handlers rather than on render, so that the panel does not take focus on page load
+  // and sends the next Tab back to the top of the page. Focus is therefore moved to the panel, which stays put
   const panelRef = useRef<HTMLDivElement>(null);
-  const focusPanel = () => panelRef.current?.focus();
+  const [shouldFocusPanel, setShouldFocusPanel] = useState(false);
+  const requestPanelFocus = () => setShouldFocusPanel(true);
+
+  useEffect(() => {
+    if (shouldFocusPanel) {
+      panelRef.current?.focus();
+      setShouldFocusPanel(false);
+    }
+  }, [shouldFocusPanel]);
 
   const askAgain = () => {
     setIsAnsweringAgain(true);
-    focusPanel();
+    requestPanelFocus();
   };
 
   const saveAnswer = (reportable: ClinicalTrialReportable) =>
@@ -55,7 +62,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
       {
         onSuccess: () => {
           setIsAnsweringAgain(false);
-          focusPanel();
+          requestPanelFocus();
         },
       }
     );
@@ -74,7 +81,12 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
         <Typography sx={{ fontWeight: 'bold', flexGrow: 1 }}>{t('kbs')}</Typography>
         {hasFetchedAnswer && <KbsStatusChip tag={getClinicalTrialTag(clinicalTrial, inclusions.reportStatus)} />}
       </TaskAccordionSummary>
-      <AccordionDetails ref={panelRef} tabIndex={-1} aria-busy={clinicalTrialQuery.isPending}>
+      <AccordionDetails
+        ref={panelRef}
+        tabIndex={-1}
+        role="group"
+        aria-label={t('kbs')}
+        aria-busy={clinicalTrialQuery.isPending}>
         {clinicalTrialQuery.isPending && <KbsAssessmentFormSkeleton />}
         {clinicalTrialQuery.isError && !hasFetchedAnswer && (
           <Typography>{t('feedback.error.get_clinical_trial')}</Typography>
@@ -104,7 +116,7 @@ export const KbsActionPanel = ({ projectIdentifier }: KbsActionPanelProps) => {
             organizations={clinicalTrial.organizations}
             inclusions={inclusions}
             onRemove={askAgain}
-            onSubmitted={focusPanel}
+            onSubmitted={requestPanelFocus}
           />
         )}
       </AccordionDetails>
