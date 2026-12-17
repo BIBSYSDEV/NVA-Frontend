@@ -24,5 +24,8 @@ phases:
   build:
     commands:
       - npm run build
-      - npm run test:vitest
+      # NOTE: The build above is the mock data app the Cypress tests run against, which is what VITE_USE_MOCK is set
+      # for. The browser tests decide for themselves who is signed in, and `App` never dispatches the mock user, so
+      # they run with it off.
+      - VITE_USE_MOCK=false npm run test:vitest
       - npm run test:cypress:ci
