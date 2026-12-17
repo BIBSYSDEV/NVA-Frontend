@@ -10,10 +10,6 @@ interface KbsAssessmentFormProps {
   onSave: (answer: ClinicalTrialReportable) => void;
 }
 
-/**
- * Form where the project manager answers whether the project must be reported to KBS.
- * The answer can be changed later, so the saved answer stays selected until another one is chosen and saved.
- */
 export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessmentFormProps) => {
   const { t } = useTranslation();
   const answerLabelId = useId();
@@ -63,7 +59,7 @@ export const KbsAssessmentForm = ({ savedAnswer, isSaving, onSave }: KbsAssessme
         variant="contained"
         color="secondary"
         loading={isSaving}
-        disabled={!answer || answer === savedAnswer}
+        disabled={!answer}
         onClick={() => answer && onSave(answer)}
         data-testid={dataTestId.kbsActionPanel.saveButton}
         sx={{ alignSelf: 'center' }}>

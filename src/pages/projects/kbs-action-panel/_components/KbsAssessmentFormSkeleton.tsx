@@ -1,10 +1,6 @@
 import { Box, Skeleton } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-/**
- * Placeholder with the same shape as {@link KbsAssessmentForm}, so the panel keeps its size while the saved answer
- * is being fetched
- */
 export const KbsAssessmentFormSkeleton = () => {
   const { t } = useTranslation();
 

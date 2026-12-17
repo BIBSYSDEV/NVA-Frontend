@@ -1,11 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { isAxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { setNotification } from '../../redux/notificationSlice';
-import { ClinicalTrial } from '../../types/clinical-trial.types';
+import { ClinicalTrial, ClinicalTrialAssessment } from '../../types/clinical-trial.types';
 import { createClinicalTrial, updateClinicalTrial } from '../clinical-trial-api';
-import { WithEtag } from '../etag-helpers';
+import { isConcurrentWriteError, WithEtag } from '../etag-helpers';
 import { clinicalTrialQueryKey } from './useFetchClinicalTrial';
 
 /**
@@ -24,23 +23,18 @@ export const useUpdateClinicalTrial = (
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (clinicalTrial: ClinicalTrial) =>
+    mutationFn: (assessment: ClinicalTrialAssessment) =>
       savedClinicalTrial
-        ? updateClinicalTrial(projectIdentifier, { value: clinicalTrial, etag: savedClinicalTrial.etag })
-        : createClinicalTrial(projectIdentifier, clinicalTrial),
+        ? updateClinicalTrial(projectIdentifier, { value: assessment, etag: savedClinicalTrial.etag })
+        : createClinicalTrial(projectIdentifier, assessment),
     onSuccess: async () => {
       dispatch(setNotification({ message: t('feedback.success.update_clinical_trial'), variant: 'success' }));
       await queryClient.invalidateQueries({ queryKey: [clinicalTrialQueryKey, projectIdentifier] });
     },
     onError: async (error) => {
-      // NOTE: 409 means someone else answered first, so the create should have been an update, and 412 that they
-      // changed the answer after it was fetched. Both are worth saying out loud, since the save did not fail for
-      // a technical reason
-      const answerWasSavedByOther =
-        isAxiosError(error) && (error.response?.status === 409 || error.response?.status === 412);
       dispatch(
         setNotification({
-          message: answerWasSavedByOther
+          message: isConcurrentWriteError(error)
             ? t('feedback.error.clinical_trial_changed')
             : t('feedback.error.update_clinical_trial'),
           variant: 'error',
