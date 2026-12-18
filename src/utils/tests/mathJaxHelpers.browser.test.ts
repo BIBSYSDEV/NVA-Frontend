@@ -39,6 +39,13 @@ describe('typesetMathJax', () => {
     expect(element.querySelectorAll('mjx-container')).toHaveLength(2);
   });
 
+  it('typesets glyphs that MathJax loads on demand', async () => {
+    const element = createElement('Defined on \\(\\mathbb{R}\\)', mathJaxContentClassName);
+    await typesetMathJax([element]);
+    // U+211D is the double-struck R, which is in a glyph module outside the default set
+    expect(element.querySelector('mjx-container mjx-c.mjx-c211D')).not.toBeNull();
+  });
+
   it('leaves formulas outside the given elements as written', async () => {
     const element = createElement('Title \\(x^2\\)', mathJaxContentClassName);
     const otherText = 'Name \\(x^2\\)';
