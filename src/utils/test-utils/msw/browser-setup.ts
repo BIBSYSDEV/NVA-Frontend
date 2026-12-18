@@ -1,6 +1,7 @@
 import { HttpNetworkFrame } from 'msw/experimental';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { worker } from './browser';
+import { waitForRequestsToBeRecorded } from './request-barrier';
 import { failForUnhandledRequests, refuseUnhandledRequest } from './unhandled-requests';
 
 // NOTE: In the browser the worker intercepts everything the page fetches, not only calls to the API. Holding all of it
@@ -21,12 +22,9 @@ beforeAll(async () => {
   });
 });
 
-// NOTE: A test may add a handler of its own with worker.use(). Without this reset that handler would still be in place
-// in the next test, which fails depending on the order the tests ran in.
-//
-// NOTE: The reset comes first, since the report throws. Leaving the handlers behind would turn one missing handler into
-// a second failure in the test after it.
-afterEach(() => {
+// NOTE: waitForRequestsToBeRecorded is used to ensure all requests already made are finished before completing the run.
+afterEach(async () => {
+  await waitForRequestsToBeRecorded();
   worker.resetHandlers();
   failForUnhandledRequests();
 });

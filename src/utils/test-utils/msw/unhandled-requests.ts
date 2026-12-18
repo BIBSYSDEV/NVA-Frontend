@@ -3,7 +3,7 @@ import { expect } from 'vitest';
 interface UnhandledRequest {
   method: string;
   url: string;
-  /** The test that was running when the request went out, which is not always the one that has to report it. */
+  /** The test that was running when the page was told about the request. */
   testName: string;
 }
 
@@ -14,9 +14,6 @@ const currentTestName = () => expect.getState().currentTestName ?? 'no test';
 
 /**
  * Remembers a request no handler answered, so that {@link failForUnhandledRequests} can report it.
- *
- * NOTE: The test name is taken here rather than when it is reported. A request made late in a test can arrive after it
- * has finished, and would otherwise be blamed on whichever test came next.
  */
 export const recordUnhandledRequest = ({ method, url }: Request) => {
   unhandledRequests.push({ method, url, testName: currentTestName() });

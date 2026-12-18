@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { expectUnhandledRequests } from '../test-utils/msw/unhandled-requests';
 import { getElementsWithMathJax, mathJaxContentClassName, typesetMathJax } from '../mathJaxHelpers';
 
 const createElement = (text: string, className?: string) => {
@@ -33,6 +34,14 @@ describe('getElementsWithMathJax', () => {
 });
 
 describe('typesetMathJax', () => {
+  // NOTE: Typesetting sends MathJax to a public CDN for the webfonts it draws glyphs with. Nothing here asserts on the
+  // glyphs, and answering with a stand-in font would only quiet the requests rather than make the tests mean more, so
+  // they are left unanswered on purpose. Which test asks for which font depends on what the browser already has, so
+  // both tests have to allow it.
+  beforeEach(() => {
+    expectUnhandledRequests();
+  });
+
   it('typesets formulas in the given elements', async () => {
     const element = createElement('Title \\(\\sqrt{25} = 5\\) and \\(a \\bmod b\\)', mathJaxContentClassName);
     await typesetMathJax([element]);
