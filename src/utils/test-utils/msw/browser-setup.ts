@@ -6,8 +6,9 @@ import { failForUnhandledRequests, refuseUnhandledRequest } from './unhandled-re
 
 // NOTE: In the browser the worker intercepts everything the page fetches, not only calls to the API. Holding all of it
 // to the policy would fail every test before it ran, so only a request leaving the page's origin counts. That is also
-// why `VITE_API_HOST` is set in `.env.test`: without it `API_URL` is empty, the app's own requests are relative, and an
-// unhandled one would look like one of the page's own.
+// why `VITE_API_HOST` has to be set in `.env.test`: with an empty `API_URL` the app's own requests would be relative,
+// and an unhandled one would look like one of the page's own. `urls.ts` stops the run when it is missing rather than
+// let that happen quietly.
 const isRequestLeavingPage = (request: Request) => new URL(request.url).origin !== location.origin;
 
 beforeAll(async () => {
@@ -22,11 +23,12 @@ beforeAll(async () => {
   });
 });
 
-// NOTE: waitForRequestsToBeRecorded is used to ensure all requests already made are recorded before the test is over.
-// It comes before the reset, so that a request the test's own worker.use() handler was meant to answer still finds it.
+// NOTE: A test may add a handler of its own with worker.use(). Without this reset that handler would still be in place
+// in the next test, which fails depending on the order the tests ran in.
 //
-// NOTE: Both the reset and the report are in the finally, since waiting is a new place this can throw. Leaving either
-// one undone would carry a handler, or an unreported request, into the test after this one.
+// NOTE: The wait comes first, so a request the test's own handler was meant to answer still finds it. Both the reset
+// and the report are in the finally, since the wait is a place this can throw, and leaving either one undone would
+// carry a handler, or an unreported request, into the test after this one.
 afterEach(async () => {
   try {
     await waitForRequestsToBeRecorded();

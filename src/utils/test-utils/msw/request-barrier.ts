@@ -13,6 +13,13 @@ const barrierUrl = `${apiBaseUrl}/request-barrier`;
  */
 export const barrierHandler = http.get(barrierUrl, () => new HttpResponse(null, { status: 204 }));
 
+/**
+ * Waits until the page has been told about every request the worker has already taken in.
+ *
+ * The page, not the worker, decides whether a request is handled: the worker posts the request over and waits for an
+ * answer, and that is where it is recorded. So a request the test never waited for can be recorded after the next test
+ * has started, and be blamed on it.
+ */
 export const waitForRequestsToBeRecorded = async () => {
   await fetch(barrierUrl);
 };

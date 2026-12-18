@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { expectUnhandledRequests, failForUnhandledRequests, recordUnhandledRequest } from '../msw/unhandled-requests';
+import { allowUnhandledRequests, failForUnhandledRequests, recordUnhandledRequest } from '../msw/unhandled-requests';
 import { unhandledUrl } from '../msw/urls';
 
 // NOTE: This one is its own fixture. The report is expected to carry the name of the test that made the request, so
@@ -24,14 +24,14 @@ describe('the unhandled request policy', () => {
   });
 
   test('keeps quiet when the test is meant to leave a request unanswered', () => {
-    expectUnhandledRequests();
+    allowUnhandledRequests();
     recordUnhandledRequest(new Request(unhandledUrl));
 
     expect(failForUnhandledRequests).not.toThrow();
   });
 
   // NOTE: Without this, one missing handler would fail every test after it as well
-  test('forgets only fails once for each unhandled request', () => {
+  test('fails only once for each unhandled request', () => {
     recordUnhandledRequest(new Request(unhandledUrl));
     expect(failForUnhandledRequests).toThrow();
 

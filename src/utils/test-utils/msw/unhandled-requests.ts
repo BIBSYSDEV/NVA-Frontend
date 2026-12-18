@@ -30,9 +30,9 @@ export const refuseUnhandledRequest = (request: Request): never => {
 };
 
 /**
- * Lets the current test send requests no handler covers, for the tests of this policy itself.
+ * Lets the current test leave requests unanswered, so the report keeps quiet about them.
  */
-export const expectUnhandledRequests = () => {
+export const allowUnhandledRequests = () => {
   testAllowedToLeaveRequestsUnhandled = currentTestName();
 };
 
@@ -53,6 +53,6 @@ export const failForUnhandledRequests = () => {
 
   throw new Error(
     `No msw handler answered these requests:\n${lines.join('\n')}\n` +
-      'Add a handler for the endpoint, or call expectUnhandledRequests() in a test that means to leave one unanswered.'
+      'Add a handler for the endpoint, or call allowUnhandledRequests() in a test that means to leave one unanswered.'
   );
 };

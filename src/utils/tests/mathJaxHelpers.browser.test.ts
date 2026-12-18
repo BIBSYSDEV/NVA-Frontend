@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { expectUnhandledRequests } from '../test-utils/msw/unhandled-requests';
+import { allowUnhandledRequests } from '../test-utils/msw/unhandled-requests';
 import { getElementsWithMathJax, mathJaxContentClassName, typesetMathJax } from '../mathJaxHelpers';
 
 const createElement = (text: string, className?: string) => {
@@ -39,7 +39,7 @@ describe('typesetMathJax', () => {
   // they are left unanswered on purpose. Which test asks for which font depends on what the browser already has, so
   // both tests have to allow it.
   beforeEach(() => {
-    expectUnhandledRequests();
+    allowUnhandledRequests();
   });
 
   it('typesets formulas in the given elements', async () => {

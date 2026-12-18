@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { describe, expect, test } from 'vitest';
-import { expectUnhandledRequests } from '../msw/unhandled-requests';
+import { allowUnhandledRequests } from '../msw/unhandled-requests';
 import { unhandledUrl } from '../msw/urls';
 
 /**
@@ -13,7 +13,7 @@ import { unhandledUrl } from '../msw/urls';
  */
 describe('the shared msw setup', () => {
   test('refuses a request that no handler covers', async () => {
-    expectUnhandledRequests();
+    allowUnhandledRequests();
 
     await expect(axios.get(unhandledUrl)).rejects.toThrow('status code 500');
   });
