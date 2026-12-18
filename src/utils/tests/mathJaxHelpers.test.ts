@@ -15,7 +15,7 @@ describe('stringIncludesMathJax', () => {
     expect(stringIncludesMathJax()).toBe(false);
   });
 
-  it('ignores a lone dollar sign, which is not an inline delimiter in MathJax 3', () => {
+  it('ignores a lone dollar sign, which is not an inline delimiter in MathJax', () => {
     expect(stringIncludesMathJax('Funded by a $2M grant')).toBe(false);
     expect(stringIncludesMathJax('Costs are given in $ throughout')).toBe(false);
   });

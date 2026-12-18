@@ -2,7 +2,7 @@
 export const mathJaxContentClassName = 'mathjax-content';
 
 /**
- * The formula markers MathJax 3 recognizes by default. A lone '$' is not one of them, so text with
+ * The formula markers MathJax recognizes by default. A lone '$' is not one of them, so text with
  * a single '$' or a stray '\' has no formula to typeset.
  */
 const mathJaxRegex = /\\\(|\\\[|\$\$|\\begin\{/;
@@ -32,7 +32,7 @@ const loadMathJaxDocument = () => {
 export const typesetMathJax = async (elements: HTMLElement[]) => {
   try {
     const { typesetElements } = await loadMathJaxDocument();
-    typesetElements(elements);
+    await typesetElements(elements);
   } catch {
     // Ignore failures (invalid TeX, chunk unavailable, etc.) so one bad run cannot block later ones
   }

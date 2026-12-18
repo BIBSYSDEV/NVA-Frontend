@@ -4,9 +4,9 @@ import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { msw } from 'msw/vite';
-import { defineConfig } from 'vite';
+import { readFile } from 'node:fs/promises';
+import { defineConfig, type Plugin } from 'vite';
 import checker from 'vite-plugin-checker';
-import mathJaxPackage from 'mathjax-full/package.json';
 import { configDefaults } from 'vitest/config';
 
 const largeLibraries = [
@@ -35,14 +35,29 @@ const testUtilsFolderGlob = `${testUtilsFolder}/**`;
 const testFilesFolder = 'src/utils/testfiles';
 const entryFile = 'src/index.tsx';
 
-export default defineConfig({
-  define: {
-    // NOTE: MathJax expects its bundler to set its version. Without it, MathJax reads package.json with eval('require').
-    PACKAGE_VERSION: JSON.stringify(mathJaxPackage.version),
+const mathJaxFontFolder = '/node_modules/@mathjax/mathjax-newcm-font/';
+const sourceMappingUrlComment = /^\/\/# sourceMappingURL=.*$/m;
+
+// NOTE: The MathJax font package ships source maps without the sources they point to. Since it is not pre-bundled
+// (see optimizeDeps), the dev server would warn about every file it serves. Loading the files without them avoids that.
+const loadMathJaxFontWithoutSourceMaps = (): Plugin => ({
+  name: 'load-mathjax-font-without-source-maps',
+  apply: 'serve',
+  async load(id) {
+    const filePath = id.split('?')[0];
+    if (!filePath.includes(mathJaxFontFolder) || !filePath.endsWith('.js')) {
+      return null;
+    }
+    const code = await readFile(filePath, 'utf-8');
+    return { code: code.replace(sourceMappingUrlComment, ''), map: null };
   },
+});
+
+export default defineConfig({
   plugins: [
     babel({ presets: [reactCompilerPreset()] }),
     react(),
+    loadMathJaxFontWithoutSourceMaps(),
     // NOTE: Skip type and lint checks in Vitest, since the checker's error overlay would interfere with browser tests
     !process.env.VITEST &&
       checker({
@@ -59,6 +74,11 @@ export default defineConfig({
   },
   preview: {
     port: 3000,
+  },
+  optimizeDeps: {
+    // NOTE: mathJaxDocument.ts imports the font's glyph modules by their node_modules path. Pre-bundling MathJax
+    // would give those modules a separate copy of the font, so their glyphs would never reach the one in use.
+    exclude: ['@mathjax/src', '@mathjax/mathjax-newcm-font'],
   },
   build: {
     outDir: 'build',
