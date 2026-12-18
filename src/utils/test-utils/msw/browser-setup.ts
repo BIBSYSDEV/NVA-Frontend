@@ -22,11 +22,18 @@ beforeAll(async () => {
   });
 });
 
-// NOTE: waitForRequestsToBeRecorded is used to ensure all requests already made are finished before completing the run.
+// NOTE: waitForRequestsToBeRecorded is used to ensure all requests already made are recorded before the test is over.
+// It comes before the reset, so that a request the test's own worker.use() handler was meant to answer still finds it.
+//
+// NOTE: Both the reset and the report are in the finally, since waiting is a new place this can throw. Leaving either
+// one undone would carry a handler, or an unreported request, into the test after this one.
 afterEach(async () => {
-  await waitForRequestsToBeRecorded();
-  worker.resetHandlers();
-  failForUnhandledRequests();
+  try {
+    await waitForRequestsToBeRecorded();
+  } finally {
+    worker.resetHandlers();
+    failForUnhandledRequests();
+  }
 });
 
 afterAll(() => {

@@ -13,6 +13,11 @@ beforeAll(() => {
       if (frame instanceof HttpNetworkFrame) {
         refuseUnhandledRequest(frame.data.request);
       }
+
+      // NOTE: Only a frame that is not an http request gets this far, since refuseUnhandledRequest always throws.
+      // Throwing here too is what keeps the promise above: msw lets a frame through when the callback returns without
+      // throwing
+      throw new Error('No msw handler covers this connection');
     },
   });
 });
