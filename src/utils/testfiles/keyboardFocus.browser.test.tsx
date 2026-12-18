@@ -28,9 +28,10 @@ const tabKey = 'Tab';
 const focusAssertionPattern = /toHaveFocus/;
 const containAssertionPattern = /toContainElement/;
 const removedAssertionPattern = /toBeInTheDocument/;
-// NOTE: A failing expect.element waits for a missing element until the test times out,
-// so failing cases get a short test timeout
-const failingCaseTestOptions = { timeout: 2000 };
+// NOTE: These five tests wait for an assertion that is meant never to come true, so each of them spends most of the
+// budget below and raising it makes the whole run slower. What it buys is margin on a loaded machine, where the wait
+// can outlast a budget that is too tight, so keep it only as high as it has to be.
+const failingCaseTestOptions = { timeout: 3000 };
 
 const DialogWithTrigger = () => {
   const [open, setOpen] = useState(false);
